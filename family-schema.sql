@@ -1,0 +1,75 @@
+CREATE TABLE IF NOT EXISTS family_users (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  display_name VARCHAR(80) NOT NULL,
+  username VARCHAR(64) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  role ENUM('senior', 'family') NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS family_sessions (
+  token_hash CHAR(64) NOT NULL PRIMARY KEY,
+  user_id INT UNSIGNED NOT NULL,
+  expires_at DATETIME NOT NULL,
+  FOREIGN KEY (user_id) REFERENCES family_users(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS family_invites (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  owner_id INT UNSIGNED NOT NULL,
+  code_hash CHAR(64) NOT NULL UNIQUE,
+  expires_at DATETIME NOT NULL,
+  used_at DATETIME NULL,
+  FOREIGN KEY (owner_id) REFERENCES family_users(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS family_links (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  owner_id INT UNSIGNED NOT NULL,
+  family_id INT UNSIGNED NOT NULL,
+  status ENUM('pending', 'active', 'revoked') NOT NULL DEFAULT 'pending',
+  sharing_enabled BOOLEAN NOT NULL DEFAULT FALSE,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY family_pair (owner_id, family_id),
+  FOREIGN KEY (owner_id) REFERENCES family_users(id) ON DELETE CASCADE,
+  FOREIGN KEY (family_id) REFERENCES family_users(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS family_shared_tutorials (
+  owner_id INT UNSIGNED NOT NULL,
+  tutorial_id VARCHAR(128) NOT NULL,
+  step_index INT UNSIGNED NULL,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (owner_id, tutorial_id),
+  FOREIGN KEY (owner_id) REFERENCES family_users(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS family_recommendations (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  link_id INT UNSIGNED NOT NULL,
+  tutorial_id VARCHAR(128) NOT NULL,
+  status ENUM('pending', 'accepted', 'ignored') NOT NULL DEFAULT 'pending',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (link_id) REFERENCES family_links(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS family_permission_audit (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  owner_id INT UNSIGNED NOT NULL,
+  actor_id INT UNSIGNED NOT NULL,
+  event_type VARCHAR(40) NOT NULL,
+  subject_id INT UNSIGNED NULL,
+  detail VARCHAR(128) NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX owner_time (owner_id, created_at),
+  FOREIGN KEY (owner_id) REFERENCES family_users(id),
+  FOREIGN KEY (actor_id) REFERENCES family_users(id)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS learning_history (
+  user_id INT UNSIGNED NOT NULL PRIMARY KEY,
+  enabled BOOLEAN NOT NULL DEFAULT FALSE,
+  entries JSON NOT NULL,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES family_users(id) ON DELETE CASCADE
+) ENGINE=InnoDB;

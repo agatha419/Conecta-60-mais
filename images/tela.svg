@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 340" role="img">
+  <rect x="93" y="12" width="174" height="316" rx="25" fill="#234b3e"/>
+  <rect x="100" y="19" width="160" height="302" rx="20" fill="#fff"/>
+  <rect x="148" y="26" width="64" height="7" rx="3.5" fill="#234b3e"/>
+  <text x="117" y="65" font-family="sans-serif" font-size="16" font-weight="bold" fill="#344f42">Configurações</text>
+  <rect x="113" y="83" width="134" height="28" rx="7" fill="#eef3ef"/>
+  <text x="124" y="101" font-family="sans-serif" font-size="11" fill="#657a6c">⌕  Buscar</text>
+  <circle cx="125" cy="139" r="9" fill="#bdcfc2"/>
+  <rect x="143" y="135" width="68" height="7" rx="3" fill="#dbe6dd"/>
+  <rect x="110" y="163" width="140" height="47" rx="8" fill="#fff4df" stroke="#d68242" stroke-width="3"/>
+  <rect x="117" y="174" width="24" height="24" rx="6" fill="#d8e9dc"/>
+  <text x="154" y="193" font-family="sans-serif" font-size="15" font-weight="bold" fill="#344f42">Tela</text>
+  <text x="225" y="193" font-family="sans-serif" font-size="18" fill="#6b7d70">›</text>
+  <circle cx="125" cy="238" r="9" fill="#e5c4a8"/>
+  <rect x="143" y="234" width="76" height="7" rx="3" fill="#dbe6dd"/>
+  <circle cx="125" cy="273" r="9" fill="#c7d8df"/>
+  <rect x="143" y="269" width="60" height="7" rx="3" fill="#dbe6dd"/>
+  <path d="M286 172l-29 12" stroke="#bd6939" stroke-width="4" stroke-linecap="round"/>
+  <path d="M262 173l-7 12 13 3" fill="none" stroke="#bd6939" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="278" y="161" font-family="sans-serif" font-size="12" font-weight="bold" fill="#9c512b">TOQUE</text>
+</svg>

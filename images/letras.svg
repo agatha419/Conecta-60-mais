@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 340" role="img">
+  <rect x="93" y="12" width="174" height="316" rx="25" fill="#234b3e"/>
+  <rect x="100" y="19" width="160" height="302" rx="20" fill="#fff"/>
+  <rect x="148" y="26" width="64" height="7" rx="3.5" fill="#234b3e"/>
+  <text x="116" y="65" font-family="sans-serif" font-size="15" font-weight="bold" fill="#344f42">Tamanho do texto</text>
+  <rect x="114" y="87" width="132" height="99" rx="9" fill="#eef5ef"/>
+  <text x="180" y="127" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#344f42">Assim fica</text>
+  <text x="180" y="152" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#344f42">mais fácil ler.</text>
+  <rect x="110" y="207" width="140" height="69" rx="9" fill="#fff4df" stroke="#d68242" stroke-width="3"/>
+  <text x="120" y="250" font-family="sans-serif" font-size="15" fill="#536e5c">A</text>
+  <text x="221" y="252" font-family="sans-serif" font-size="25" fill="#344f42">A</text>
+  <path d="M143 244h67" stroke="#a8c1ad" stroke-width="5" stroke-linecap="round"/>
+  <path d="M143 244h45" stroke="#287456" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="188" cy="244" r="9" fill="#287456" stroke="white" stroke-width="3"/>
+  <path d="M283 215l-35 15" stroke="#bd6939" stroke-width="4" stroke-linecap="round"/>
+  <path d="M253 220l-7 12 13 3" fill="none" stroke="#bd6939" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="274" y="205" font-family="sans-serif" font-size="12" font-weight="bold" fill="#9c512b">AJUSTE</text>
+</svg>

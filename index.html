@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f8f5">
+  <title>Conecta 60+ | Aprender no seu ritmo</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <script defer src="tutorials.js"></script>
+  <script defer src="safety-lessons.js"></script>
+  <script defer src="catalog.js"></script>
+  <script defer src="assistant.js"></script>
+  <script defer src="family.js"></script>
+  <script defer src="firebase.bundle.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#inicio" aria-label="Conecta 60+, início">
+        <span class="brand-mark" aria-hidden="true">c<span>+</span></span>
+        <span>conecta <strong>60+</strong><small>tecnologia mais perto de você</small></span>
+      </a>
+      <div class="text-size" aria-label="Tamanho do texto">
+        <span>Texto</span>
+        <button type="button" id="font-smaller" aria-label="Diminuir tamanho do texto" title="Diminuir tamanho do texto">A−</button>
+        <button type="button" id="font-larger" aria-label="Aumentar tamanho do texto" title="Aumentar tamanho do texto">A+</button>
+      </div>
+    </div>
+  </header>
+  <main id="app" tabindex="-1"></main>
+  <footer><span class="footer-mark" aria-hidden="true">✳</span> Conecta 60+ <span class="footer-divider">|</span> Aprender é para toda a vida.<details class="privacy-settings"><summary>Privacidade das estatísticas</summary><p>Se você autorizar, dados de uso e informações do dispositivo serão enviados ao Google Analytics. Não enviamos os tutoriais compartilhados ou o conteúdo da área familiar como eventos.</p><label><input id="analytics-consent" type="checkbox"> Permitir estatísticas de uso</label><p id="analytics-status" role="status" aria-live="polite"></p><p>Desativar interrompe novas estatísticas neste navegador, mas não apaga dados já enviados.</p></details></footer>
+</body>
+</html>

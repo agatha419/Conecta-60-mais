@@ -1,0 +1,31 @@
+{
+  "name": "conecta-60-mais",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node family-server.js",
+    "build:firebase": "esbuild firebase-client.js --bundle --platform=browser --format=iife --minify --outfile=firebase.bundle.js",
+    "admin:create": "node admin-setup.js",
+    "admin:import": "node admin-seed.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "cookie-parser": "^1.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "firebase": "11.10.0",
+    "helmet": "^8.1.0",
+    "lucide": "0.468.0",
+    "multer": "^2.5.0",
+    "mysql2": "^3.14.0",
+    "sharp": "^0.35.5"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.65.0"
+  },
+  "overrides": {
+    "@grpc/grpc-js": "1.14.7"
+  }
+}

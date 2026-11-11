@@ -1,0 +1,74 @@
+'use strict';
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const crypto = require('node:crypto');
+const bcrypt = require('bcryptjs');
+const sharp = require('sharp');
+const { chromium } = require('playwright-core');
+
+test('administrador revisa, publica e despublica um tutorial pela interface', async () => {
+  assert.match(process.env.DB_NAME || '', /_test$/, 'Use um banco de testes separado.');
+  const { app, pool } = require('../family-server');
+  const suffix = crypto.randomBytes(5).toString('hex');
+  const username = `admin_${suffix}`;
+  const title = `Tutorial ${suffix}`;
+  await pool.execute('INSERT INTO admin_users (username, password_hash) VALUES (?, ?)', [username, await bcrypt.hash('senha-administrativa-teste', 12)]);
+  const server = await new Promise((resolve) => { const instance = app.listen(0, '127.0.0.1', () => resolve(instance)); });
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', headless: true });
+  const page = await browser.newPage({ viewport: { width: 375, height: 812 } });
+  try {
+    await page.route('https://**', (route) => route.abort());
+    await page.goto(`${base}/admin`, { waitUntil: 'domcontentloaded' });
+    await page.getByLabel('Usuário administrativo').fill(username);
+    await page.getByLabel('Senha').fill('senha-administrativa-teste');
+    await page.getByRole('button', { name: 'Entrar', exact: true }).click();
+    await page.getByRole('button', { name: 'Novo tutorial' }).click();
+    await page.getByLabel('Título', { exact: true }).fill(title);
+    await page.getByLabel('Categoria').fill('Comunicação');
+    await page.getByLabel('Descrição', { exact: true }).fill('Um exemplo de tutorial.');
+    await page.getByLabel('Tarefa ensinada').fill(title);
+    await page.getByLabel('Sistema operacional').selectOption('Android');
+    await page.getByLabel('Última revisão').fill('2026-11-11');
+    await page.getByLabel('Título da etapa').fill('Primeiro passo');
+    await page.getByLabel('Instrução', { exact: true }).fill('Faça uma ação simples.');
+    await page.getByLabel('Texto do áudio').fill('Faça uma ação simples.');
+    const image = await sharp({ create: { width: 10, height: 10, channels: 3, background: '#ffaa55' } }).png().toBuffer();
+    await page.locator('input[type="file"]').setInputFiles({ name: 'imagem.png', mimeType: 'image/png', buffer: image });
+    await page.getByText('Imagem adicionada. Informe sua descrição.').waitFor();
+    await page.getByLabel('Descrição da imagem para acessibilidade').fill('Ilustração de exemplo');
+    await page.getByRole('button', { name: 'Visualizar prévia' }).click();
+    assert.equal(await page.getByRole('heading', { name: 'Primeiro passo' }).isVisible(), true);
+    assert.equal(await page.locator('.admin-preview img').evaluate((element) => element.complete && element.naturalWidth > 0), true);
+    await page.getByRole('button', { name: 'Voltar ao editor' }).click();
+    await page.getByLabel('Status').selectOption('published');
+    await page.getByRole('button', { name: 'Salvar tutorial' }).click();
+    await page.getByText('Tutorial cadastrado.').waitFor();
+    const item = page.locator('.admin-item').filter({ hasText: title });
+    assert.equal(await item.getByText(/Publicado/).isVisible(), true);
+    const publicPage = await browser.newPage();
+    await publicPage.route('https://**', (route) => route.abort());
+    await publicPage.goto(base, { waitUntil: 'domcontentloaded' });
+    await publicPage.locator('[data-action="search"]').click();
+    await publicPage.getByRole('button', { name: 'Comunicação', exact: true }).click();
+    await publicPage.locator('.search-result').filter({ hasText: title }).click();
+    await publicPage.getByText('Samsung', { exact: true }).click();
+    await publicPage.getByText('Android', { exact: true }).click();
+    await publicPage.getByRole('button', { name: 'Ver meu tutorial' }).click();
+    assert.equal(await publicPage.getByRole('heading', { name: 'Primeiro passo' }).isVisible(), true);
+    await item.getByRole('button', { name: 'Editar' }).click();
+    await page.getByLabel('Status').selectOption('outdated');
+    await page.getByRole('button', { name: 'Salvar tutorial' }).click();
+    await page.getByText('Tutorial atualizado.').waitFor();
+    await publicPage.reload({ waitUntil: 'domcontentloaded' });
+    await publicPage.locator('[data-action="search"]').click();
+    assert.equal(await publicPage.locator('.search-result').filter({ hasText: title }).count(), 0);
+    const viewport = await page.evaluate(() => ({ width: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth }));
+    assert.equal(viewport.width, viewport.scroll);
+  } finally {
+    await browser.close();
+    await new Promise((resolve) => server.close(resolve));
+    await pool.end();
+  }
+});
