@@ -15,7 +15,7 @@ const failure = (status, message) => Object.assign(new Error(message), { status 
 const uploads = path.join(__dirname, 'uploads');
 const staticImages = new Set(['images/configuracoes.svg', 'images/tela.svg', 'images/letras.svg', 'images/situacao-ficticia.svg']);
 const datePattern = /^\d{4}-\d{2}-\d{2}$/;
-const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 4 * 1024 * 1024, files: 1 } });
+const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 4 * 1024 * 1024, files: 1, fields: 0, parts: 1 } });
 
 function parseJson(value) { return typeof value === 'string' ? JSON.parse(value) : value; }
 function fromRow(row) {
