@@ -76,15 +76,18 @@ Você ajuda pessoas idosas a usar o celular com autonomia. Responda em portuguê
                 '/app.js' = @('app.js', 'text/javascript; charset=utf-8')
                 '/assistant.js' = @('assistant.js', 'text/javascript; charset=utf-8')
                 '/family.js' = @('family.js', 'text/javascript; charset=utf-8')
+                '/accessibility.js' = @('accessibility.js', 'text/javascript; charset=utf-8')
                 '/firebase.bundle.js' = @('firebase.bundle.js', 'text/javascript; charset=utf-8')
                 '/tutorials.js' = @('tutorials.js', 'text/javascript; charset=utf-8')
                 '/safety-lessons.js' = @('safety-lessons.js', 'text/javascript; charset=utf-8')
+                '/news-activity.js' = @('news-activity.js', 'text/javascript; charset=utf-8')
                 '/catalog.js' = @('catalog.js', 'text/javascript; charset=utf-8')
                 '/styles.css' = @('styles.css', 'text/css; charset=utf-8')
                 '/images/configuracoes.svg' = @('images/configuracoes.svg', 'image/svg+xml')
                 '/images/tela.svg' = @('images/tela.svg', 'image/svg+xml')
                 '/images/letras.svg' = @('images/letras.svg', 'image/svg+xml')
                 '/images/situacao-ficticia.svg' = @('images/situacao-ficticia.svg', 'image/svg+xml')
+                '/images/senhas.svg' = @('images/senhas.svg', 'image/svg+xml')
             }
             $file = $files[$request.Url.AbsolutePath]
             if (-not $file) { Send-Json $response 404 @{ error = 'Página não encontrada.' }; continue }

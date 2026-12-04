@@ -21,7 +21,27 @@ A tela inicial oferece orientações sobre aplicativos e golpes e acesso ao modo
 
 Em **Aprenda a se proteger**, oito situações fictícias ajudam a reconhecer sinais de alerta e praticar decisões. Elas também aparecem na categoria Segurança da busca. As escolhas não são registradas, e o conteúdo é educativo: não analisa mensagens reais nem detecta golpes. A leitura das situações e explicações depende da voz disponível no navegador. Os exemplos podem ser atualizados em `safety-lessons.js`.
 
-O progresso só é guardado quando a pessoa seleciona **Salvar progresso**. O identificador do tutorial, a etapa e os dados informados do aparelho ficam no armazenamento local do navegador. Salvar novamente substitui o ponto anterior; avançar não o atualiza automaticamente. Use **Quero continuar aprendendo** para retomar o ponto salvo e **Apagar progresso salvo** para removê-lo. O ponto salvo permanece mesmo após concluir, até ser substituído ou apagado. Dados salvos por versões anteriores continuam disponíveis. Se o armazenamento estiver desativado ou for apagado, a retomada não estará disponível. Abrir o arquivo diretamente e acessar pelo servidor usam armazenamentos separados.
+A tela **Aprenda a se proteger na internet** também oferece orientações sobre criar e guardar senhas e verificar notícias, além de uma explicação em **Preciso de ajuda**. Ela não solicita nem armazena senhas e não determina se uma notícia é verdadeira.
+
+Em **Descobrir se uma notícia pode ser falsa**, a área **Antes de compartilhar, confira!** apresenta seis passos para avaliar fonte, data, conteúdo, outras fontes, imagens e mensagens alarmantes. Os sinais de alerta, por si só, não provam que uma informação seja falsa.
+
+Na atividade de notícias, mensagens, fontes e evidências são inventadas e identificadas como fictícias; os resultados ilustram como pensar sobre confirmação, desmentido e ausência de confirmação, não são verificações de fatos reais. A atividade não recebe mensagens para análise. As instruções podem ser ouvidas quando houver voz disponível no navegador.
+
+Nos tutoriais e atividades de segurança, **Salvar progresso** ou **Marcar como concluído** registra apenas o identificador do conteúdo, a etapa e a conclusão neste navegador, em armazenamento separado do progresso dos tutoriais de celular. As respostas e o dispositivo escolhido não são salvos, e esses registros não são enviados nem compartilhados com familiares. Na tela de segurança, use **Continuar aprendendo** para reabrir ou apagar cada registro. Ao retomar, escolha novamente o dispositivo ou a resposta, se necessário. Se o armazenamento estiver indisponível ou for apagado, o progresso não poderá ser recuperado; origens diferentes usam armazenamentos separados.
+
+Em **Criar e proteger minhas senhas**, o tutorial interativo usa apenas exemplos fictícios de senhas fracas e uma atividade de escolha de características. Não digite senhas reais no aplicativo nem use os exemplos como senhas. As respostas da atividade ficam temporariamente na memória da página e não são salvas.
+
+Em **Aprender a guardar minhas senhas com segurança**, há um guia para o Gerenciador de senhas do Google com orientações gerais e opções para Android, iPhone e computador com Chrome. Os caminhos podem variar conforme a versão e não são verificados no aparelho. O guia **Esqueci minha senha. O que faço?** também está disponível nas áreas de criar e guardar senhas. Ambos são apenas educativos: não acessam contas, não recuperam nem armazenam senhas ou códigos e não substituem a ajuda oficial de cada serviço. Referências: [Ajuda do Google Chrome sobre senhas](https://support.google.com/chrome/answer/95606?hl=pt-BR) e [ajuda do Google sobre gerenciador padrão](https://support.google.com/accounts/answer/17301064?hl=pt-BR).
+
+Nos tutoriais de celular, o progresso só é guardado quando a pessoa seleciona **Salvar progresso**. O identificador do tutorial, a etapa e os dados informados do aparelho ficam no armazenamento local do navegador. Salvar novamente substitui o ponto anterior; avançar não o atualiza automaticamente. Use **Quero continuar aprendendo** para retomar o ponto salvo e **Apagar progresso salvo** para removê-lo. O ponto salvo permanece mesmo após concluir, até ser substituído ou apagado. Dados salvos por versões anteriores continuam disponíveis. Se o armazenamento estiver desativado ou for apagado, a retomada não estará disponível. Abrir o arquivo diretamente e acessar pelo servidor usam armazenamentos separados.
+
+## Acessibilidade
+
+O menu **Acessibilidade** aparece no aplicativo e no painel administrativo. Ele permite ajustar o texto, ativar alto contraste e ligar ou desligar o áudio. As escolhas permanecem durante a navegação na mesma aba. Marque **Salvar preferências neste navegador** para mantê-las em visitas futuras; desmarcar remove a cópia salva. Se o navegador bloquear o armazenamento, as preferências podem valer apenas na tela atual.
+
+O conteúdo narrado também está disponível em texto. Use Tab para navegar, Enter ou Espaço para acionar os controles e o primeiro link para ir diretamente ao conteúdo. O aplicativo respeita a preferência do sistema por movimento reduzido. O áudio depende da Web Speech API; se não estiver disponível, as instruções escritas continuam acessíveis.
+
+Os testes automatizados verificam regras WCAG com axe, foco, teclado, contraste, ampliação e larguras de 320 a 1440 pixels. Esses testes não substituem a avaliação manual com leitores de tela e pessoas usuárias.
 
 O servidor destina-se apenas ao uso local, sem autenticação, e não deve ser publicado na internet. Os ícones e as fontes são carregados pela internet; sem conexão, as instruções e os controles continuam funcionando com a fonte de reserva. A leitura em voz alta depende da Web Speech API e das vozes disponíveis no navegador e no dispositivo.
 
@@ -33,12 +53,25 @@ O aplicativo envia apenas o evento `app_open` explicitamente, sem conteúdo de t
 
 O código do Firebase fica em `firebase-client.js`; após alterá-lo, execute `npm install` e `npm run build:firebase` para atualizar `firebase.bundle.js`. Esse vínculo não configura Firebase Authentication, Firestore ou Storage, nem migra contas e dados existentes do MySQL. A área familiar continua usando sua API e suas permissões atuais.
 
+### Publicar o site estático
+
+O Firebase Hosting publica apenas o site estático: tutoriais locais, progresso no navegador e orientações de segurança. A área familiar, o painel administrativo, o catálogo do banco e a ajuda por IA exigem o servidor e não estão disponíveis nessa publicação.
+
+Na pasta do projeto, com o Firebase CLI instalado, entre em uma conta autorizada no projeto `conecta-60-mais` e publique:
+
+```powershell
+firebase login
+firebase deploy --only hosting
+```
+
+O deploy prepara automaticamente `hosting-public/` com uma lista explícita de arquivos públicos. Arquivos inesperados nessa pasta interrompem a publicação para evitar exposição acidental; revise e remova-os antes de tentar novamente. Não coloque credenciais ou dados privados nessa pasta. O endereço publicado aparece na saída do comando. O deploy pode substituir a versão atual do site no Hosting desse projeto.
+
 ## Família e apoio
 
 A área familiar exige o servidor Node.js e um banco MySQL ou MariaDB. O servidor PowerShell e a abertura direta do HTML mantêm os tutoriais, mas não fornecem contas familiares. Para a área familiar:
 
 1. Instale Node.js 22 ou superior e MySQL 8 ou MariaDB. Crie o banco `conecta60` com `utf8mb4` e uma conta de banco exclusiva para a aplicação.
-2. Aplique `family-schema.sql` e `admin-schema.sql` no banco com uma conta autorizada a criar tabelas. No Windows, uma opção para cada arquivo é `Get-Content -Raw -Encoding UTF8 family-schema.sql | mysql --default-character-set=utf8mb4 -u SEU_USUARIO -p conecta60`; substitua o nome do arquivo para aplicar o segundo esquema e digite a senha diretamente no terminal quando solicitada. Para a execução diária, use uma conta com apenas os privilégios necessários de leitura, inserção, atualização e exclusão nas tabelas do módulo.
+2. Faça backup do banco existente. Aplique `family-schema.sql`, `admin-schema.sql` e `rest-schema.sql`, nessa ordem, com uma conta autorizada a criar tabelas. No Windows, uma opção para cada arquivo é `Get-Content -Raw -Encoding UTF8 family-schema.sql | mysql --default-character-set=utf8mb4 -u SEU_USUARIO -p conecta60`; substitua o nome do arquivo para aplicar os demais esquemas e digite a senha diretamente no terminal quando solicitada. Para a execução diária, use uma conta com apenas os privilégios necessários de leitura, inserção, atualização e exclusão nas tabelas do módulo.
 3. Execute `npm install`. Configure `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` e `DB_PASSWORD` no ambiente. Para não exibir a senha ao digitá-la no PowerShell:
 
 ```powershell
@@ -49,10 +82,12 @@ $env:DB_USER = 'conecta'
 $senhaBanco = Read-Host 'Senha do banco' -AsSecureString
 $ponteiroBanco = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($senhaBanco)
 try { $env:DB_PASSWORD = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($ponteiroBanco) } finally { [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($ponteiroBanco) }
-npm start
 ```
 
-4. Abra http://127.0.0.1:8788. O servidor Node também mantém os tutoriais e a ajuda por IA; para esta última, configure `OPENAI_API_KEY` conforme a seção anterior. Contas diferentes podem ser testadas em perfis ou janelas privadas separadas do navegador.
+4. Antes de `npm start`, execute `npm run db:migrate` com as mesmas variáveis de banco. A migração é transacional e idempotente: importa os tutoriais locais que ainda não existem, cria as relações e copia o histórico, sem remover os dados originais. Se houver histórico incompatível, a operação é revertida e informa o usuário a revisar; não apague os dados para contornar o erro. Execute a migração com o servidor parado e mantenha backup do banco e da pasta `uploads/`.
+5. Execute `npm start` e abra http://127.0.0.1:8788. O servidor Node também mantém os tutoriais e a ajuda por IA; para esta última, configure `OPENAI_API_KEY` conforme a seção anterior. Contas diferentes podem ser testadas em perfis ou janelas privadas separadas do navegador.
+
+A documentação de rotas e exemplos para Postman está em `API.md`. Nenhum banco existente foi alterado automaticamente por essa atualização; execute os esquemas e a migração explicitamente após o backup.
 
 Cada pessoa cria uma conta própria. A pessoa que aprende cria um código de convite e o entrega por um meio confiável; o familiar solicita o vínculo e ela confirma o nome antes de aceitá-lo. O vínculo não autoriza compartilhamento: a pessoa deve escolher cada tutorial e ativar a autorização para cada familiar. A etapa só é enviada se a caixa correspondente for marcada e existir um progresso salvo no mesmo navegador. Ao atualizar o progresso local, é preciso compartilhá-lo novamente. As recomendações dependem de vínculo ativo e podem ser aceitas ou ignoradas. A pessoa pode consultar e retirar os tutoriais escolhidos, desativar permissões ou desvincular; mudanças são registradas no banco. Desvincular impede novos acessos, mas não apaga informações que alguém já tenha visto ou copiado. As escolhas anteriores ficam na conta da pessoa que aprende até serem retiradas.
 

@@ -71,7 +71,8 @@ test('contas, consentimento e revogação são aplicados no servidor', async () 
     assert.equal((await request(clients.senior, 'POST', `/api/family/recommendations/${state.body.recommendations[1].id}/decision`, { decision: 'ignored' })).status, 200);
     assert.equal((await request(clients.senior, 'POST', '/api/family/shared/remove', { tutorialId: 'aumentar-letras' })).status, 200);
     assert.deepEqual((await request(clients.family, 'GET', `/api/family/links/${link.id}/shared`)).body.shared, []);
-    assert.equal((await request(clients.senior, 'POST', `/api/family/links/${link.id}/sharing`, { enabled: false })).status, 200);
+    assert.equal((await request(clients.stranger, 'POST', `/api/family/consents/${link.id}/revoke`, {})).status, 403);
+    assert.equal((await request(clients.senior, 'POST', `/api/family/consents/${link.id}/revoke`, {})).status, 200);
     assert.equal((await request(clients.family, 'GET', `/api/family/links/${link.id}/shared`)).status, 403);
     assert.equal((await request(clients.senior, 'POST', `/api/family/links/${link.id}/revoke`, {})).status, 200);
     assert.equal((await request(clients.family, 'GET', `/api/family/links/${link.id}/shared`)).status, 403);

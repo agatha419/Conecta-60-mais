@@ -62,7 +62,8 @@ test('arquivo local mantém instruções e explica limitação do Analytics', as
     await page.getByText('Para usar estatísticas, abra o aplicativo pelo servidor local.').waitFor();
     assert.equal(await page.locator('#analytics-consent').isChecked(), false);
     assert.equal(await page.locator('[data-action="practice"]').count(), 1);
-    for (let count = 0; count < 4; count++) await page.getByRole('button', { name: 'Aumentar tamanho do texto' }).click();
+    await page.locator('.accessibility-settings summary').click();
+    for (let count = 0; count < 4; count++) await page.locator('[data-setting="larger"]').click();
     const viewport = await page.evaluate(() => ({ width: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth }));
     assert.equal(viewport.width, viewport.scroll);
   } finally {

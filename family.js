@@ -20,6 +20,7 @@
     }
     function show() {
       if (!container.isConnected) return;
+      const restoreHeadingFocus = container.contains(document.activeElement) && document.activeElement.matches('h1');
       let content;
       if (view.page === 'unavailable') {
         content = `<div class="family-empty"><h2>Área de família indisponível</h2><p>O serviço de contas precisa estar configurado e conectado ao banco de dados. Seus tutoriais continuam disponíveis.</p></div>`;
@@ -29,8 +30,10 @@
       } else {
         content = `<div class="family-account"><span>${icon('user-round')} ${escapeHtml(view.user.display_name)} <small>${view.user.role === 'senior' ? 'Pessoa que aprende' : 'Familiar ou apoio'}</small></span><button class="button secondary" data-family-action="logout">${icon('log-out')} Sair da conta</button></div>${view.user.role === 'senior' ? seniorDashboard() : familyDashboard()}`;
       }
-      container.innerHTML = `${heading}${note}<div class="family-message" role="status" aria-live="polite">${escapeHtml(view.message)}</div>${content}`;
+      container.innerHTML = `${heading}${note}<div class="family-message" role="status" aria-live="polite" tabindex="-1">${escapeHtml(view.message)}</div>${content}`;
       if (window.lucide) window.lucide.createIcons();
+      if (view.message && view.message !== 'Carregando...') container.querySelector('.family-message').focus({ preventScroll: true });
+      else if (restoreHeadingFocus) { const title = container.querySelector('h1'); title.tabIndex = -1; title.focus({ preventScroll: true }); }
     }
     function seniorDashboard() {
       const links = view.data.links.map((link) => `<li class="family-row"><div><strong>${escapeHtml(link.display_name)}</strong><span>${link.status === 'pending' ? 'Aguardando sua confirmação' : link.sharing_enabled ? 'Compartilhamento autorizado' : 'Compartilhamento desativado'}</span></div><div class="family-row-actions">${link.status === 'pending' ? `<button class="button primary" data-family-action="approve" data-id="${link.id}">Confirmar vínculo</button>` : `<button class="button secondary" data-family-action="sharing" data-id="${link.id}" data-enabled="${!link.sharing_enabled}">${link.sharing_enabled ? 'Desativar compartilhamento' : 'Autorizar compartilhamento'}</button>`}<button class="button secondary" data-family-action="revoke" data-id="${link.id}">${link.status === 'pending' ? 'Recusar pedido' : 'Desvincular'}</button></div></li>`).join('');
@@ -55,6 +58,7 @@
         view.data = data; view.catalog = catalog.tutorials;
         if (view.user.role === 'family') Object.keys(view.sharedByLink).forEach((id) => { if (!data.links.some((link) => String(link.id) === id && link.status === 'active' && link.sharing_enabled)) delete view.sharedByLink[id]; });
       }
+      if (view.message === 'Carregando...') view.message = '';
       show();
     }
     async function perform(button, callback) {

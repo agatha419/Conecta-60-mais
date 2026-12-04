@@ -65,6 +65,15 @@ test('painel exige administrador e publica apenas conteúdo validado', async () 
     assert.equal((await visible()).find((item) => item.id === id).steps[0].image, image);
     assert.equal((await visible()).find((item) => item.id === id).brand, 'Samsung');
     assert.equal((await request('GET', image, undefined, false)).status, 200);
+    const adminCookie = cookie;
+    const learnerName = `aluno_${crypto.randomBytes(5).toString('hex')}`;
+    assert.equal((await request('POST', '/api/family/register', { name: 'Pessoa teste', username: learnerName, password: 'senha-de-teste-123', role: 'senior' }, false)).status, 201);
+    assert.equal((await request('POST', '/api/family/login', { username: learnerName, password: 'senha-de-teste-123' }, false)).status, 200);
+    const learnerId = (await (await request('GET', '/api/family/me')).json()).user.id;
+    assert.equal((await request('POST', '/api/family/learning/settings', { userId: learnerId, enabled: true })).status, 200);
+    assert.equal((await request('PUT', `/api/family/progress/${id}`, { step: 0, inProgress: true, completed: false, device: { brand: 'Samsung', model: '', os: 'Android', version: '' } })).status, 200);
+    cookie = adminCookie;
+    assert.equal((await request('PUT', `/api/admin/tutorials/${id}`, { ...tutorial, status: 'draft', steps: [] })).status, 409);
     tutorial.status = 'outdated';
     assert.equal((await request('PUT', `/api/admin/tutorials/${id}`, tutorial)).status, 200);
     assert.equal((await visible()).some((item) => item.id === id), false);

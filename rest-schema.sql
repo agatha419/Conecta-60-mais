@@ -1,0 +1,60 @@
+CREATE TABLE IF NOT EXISTS categorias (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  nome VARCHAR(80) NOT NULL UNIQUE,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS dispositivos (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  marca VARCHAR(100) NOT NULL DEFAULT '',
+  modelo VARCHAR(100) NOT NULL DEFAULT '',
+  sistema_operacional VARCHAR(16) NOT NULL,
+  versao VARCHAR(100) NOT NULL DEFAULT '',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY dispositivo_unico (marca, modelo, sistema_operacional, versao)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS compatibilidade_tutorial (
+  tutorial_id VARCHAR(64) NOT NULL PRIMARY KEY,
+  categoria_id INT UNSIGNED NULL,
+  dispositivo_id INT UNSIGNED NULL,
+  nivel VARCHAR(16) NOT NULL,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  FOREIGN KEY (tutorial_id) REFERENCES managed_tutorials(id),
+  FOREIGN KEY (categoria_id) REFERENCES categorias(id),
+  FOREIGN KEY (dispositivo_id) REFERENCES dispositivos(id)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS etapas_tutorial (
+  tutorial_id VARCHAR(64) NOT NULL,
+  ordem SMALLINT UNSIGNED NOT NULL,
+  titulo VARCHAR(160) NOT NULL,
+  instrucao TEXT NOT NULL,
+  texto_audio TEXT NOT NULL,
+  imagem VARCHAR(180) NOT NULL,
+  imagem_alt VARCHAR(500) NOT NULL,
+  ajuda TEXT NOT NULL,
+  PRIMARY KEY (tutorial_id, ordem),
+  FOREIGN KEY (tutorial_id) REFERENCES managed_tutorials(id)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS progresso_usuario (
+  usuario_id INT UNSIGNED NOT NULL,
+  tutorial_id VARCHAR(64) NOT NULL,
+  dispositivo_id INT UNSIGNED NOT NULL,
+  etapa_atual SMALLINT UNSIGNED NOT NULL,
+  iniciado BOOLEAN NOT NULL,
+  concluido BOOLEAN NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (usuario_id, tutorial_id),
+  FOREIGN KEY (usuario_id) REFERENCES family_users(id),
+  FOREIGN KEY (tutorial_id) REFERENCES managed_tutorials(id),
+  FOREIGN KEY (dispositivo_id) REFERENCES dispositivos(id)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS schema_migrations (
+  id VARCHAR(100) NOT NULL PRIMARY KEY,
+  applied_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;

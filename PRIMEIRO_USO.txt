@@ -1,0 +1,266 @@
+╔════════════════════════════════════════════════════════════════════════╗
+║                                                                        ║
+║                   🚀 PRIMEIRO USO - GUIA RÁPIDO 🚀                     ║
+║                                                                        ║
+║                      LANDING PAGE CONECTA 60+                         ║
+║                                                                        ║
+╚════════════════════════════════════════════════════════════════════════╝
+
+Bem-vindo! Esta é a sua checklist de primeiro uso. Siga estes passos
+em ordem para começar.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⏱️ TEMPO ESTIMADO: 15 minutos
+
+❌ Mínimo recomendado: 5 minutos (apenas abrir e testar)
+✓ Recomendado: 15 minutos (ler guia + testar)
+✓✓ Completo: 1 hora (ler toda documentação)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+PASSO 1 - EXPLORAR DOCUMENTAÇÃO (5 min)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+☐ Abra: INDICE_RAPIDO.txt (esta pasta)
+  └─ Leia visão geral de 2 minutos
+  
+☐ Abra: README_LANDING_PAGE.md
+  └─ Leia índice de arquivos (3 minutos)
+
+TEMPO: 5 minutos
+PRÓXIMO: Passo 2
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+PASSO 2 - ABRIR PÁGINA NO NAVEGADOR (3 min)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+☐ Windows (PowerShell):
+  └─ start landing-page.html
+
+☐ macOS:
+  └─ open landing-page.html
+
+☐ Linux:
+  └─ xdg-open landing-page.html
+
+A página deve abrir no seu navegador padrão.
+
+TESTE:
+  ✓ Scroll pela página (veja as seções)
+  ✓ Clique em "Quero Participar" (abre modal)
+  ✓ Teste o menu hamburger em mobile (redimensione janela)
+  ✓ Clique em links de navegação
+
+TEMPO: 3 minutos
+PRÓXIMO: Passo 3
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+PASSO 3 - VERIFICAR NO MOBILE (2 min)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+☐ Abra landing-page.html no seu celular
+  └─ Coloque URL no navegador do celular
+  └─ Ou escaneie QR code (se disponível)
+
+☐ TESTE:
+  ✓ Menu funciona
+  ✓ Botões são clicáveis
+  ✓ Texto é legível
+  ✓ Imagens carregam
+  ✓ Modal abre
+
+TEMPO: 2 minutos
+PRÓXIMO: Passo 4 (ou 5 se apenas testar)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+PASSO 4 - CUSTOMIZAR CONTEÚDO (5 min) [OPCIONAL]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+☐ Abra landing-page.html em editor de texto (Notepad, VSCode, etc)
+
+☐ Encontre e altere:
+
+  1. TÍTULO (linha ~15):
+     <title>Conecta 60+ - Conectando pessoas...</title>
+     
+  2. DESCRIÇÃO (linha ~18):
+     <meta name="description" content="...">
+     
+  3. TEXTOS NO BANNER:
+     Procure por "Depois dos 60"
+     
+  4. TEXTOS NAS SEÇÕES:
+     Procure por "Conecta 60+"
+
+☐ SALVE O ARQUIVO
+
+☐ RECARREGUE A PÁGINA NO NAVEGADOR (F5)
+
+TEMPO: 5 minutos
+PRÓXIMO: Passo 5
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+PASSO 5 - CONSULTE DOCUMENTAÇÃO (conforme necessário)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Se precisa de mais informações:
+
+DÚVIDA: "Como mudo cores?"
+├─ Leia: EXEMPLOS_CUSTOMIZACAO.md (Seção 1)
+└─ Tempo: 5 minutos
+
+DÚVIDA: "Como adiciono vídeos?"
+├─ Leia: EXEMPLOS_CUSTOMIZACAO.md (Seção 2)
+└─ Tempo: 5 minutos
+
+DÚVIDA: "Como integro com backend?"
+├─ Leia: EXEMPLOS_CUSTOMIZACAO.md (Seção 13)
+└─ Tempo: 10 minutos
+
+DÚVIDA: "Como publico o site?"
+├─ Leia: SETUP_DEPLOYMENT.md
+└─ Tempo: 20 minutos
+
+DÚVIDA: "Qual é o checklist antes de publicar?"
+├─ Leia: CHECKLIST_VERIFICACAO.md
+└─ Tempo: 30 minutos
+
+DÚVIDA: "Qual é a estrutura completa?"
+├─ Leia: LANDING_PAGE_GUIA.md
+└─ Tempo: 20 minutos
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✨ PRÓXIMAS AÇÕES RECOMENDADAS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+HOJE:
+  ☐ Testar página no navegador
+  ☐ Testar no celular
+  ☐ Ler README_LANDING_PAGE.md
+
+ESTA SEMANA:
+  ☐ Substituir imagens placeholder
+  ☐ Atualizar textos com dados reais
+  ☐ Testar acessibilidade (tab, screen reader)
+  ☐ Testar todos os links
+
+PRÓXIMA SEMANA:
+  ☐ Configurar backend para formulários
+  ☐ Adicionar Google Analytics
+  ☐ Escolher plataforma de deploy
+
+MÊS QUE VÊEM:
+  ☐ Fazer deploy em produção
+  ☐ Monitorar performance
+  ☐ Coletar feedback de usuários
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📚 GUIA DE DOCUMENTAÇÃO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Arquivo                        Tempo   Para quem?
+─────────────────────────────────────────────────────────────────
+README_LANDING_PAGE.md         5 min   Todos (comece por aqui)
+LANDING_PAGE_GUIA.md          15 min   Desenvolvedores
+EXEMPLOS_CUSTOMIZACAO.md      30 min   Desenvolvedores (15 exemplos)
+RESUMO_LANDING_PAGE.md        10 min   Gerentes/Stakeholders
+CHECKLIST_VERIFICACAO.md      30 min   QA/Testers (antes de launch)
+SETUP_DEPLOYMENT.md           20 min   DevOps/Developers
+INDICE_RAPIDO.txt             2 min    Todos (referência rápida)
+
+TOTAL: Leitura completa ~1,5 horas
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+❓ TROUBLESHOOTING RÁPIDO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+P: "A página não carrega"
+R: Verificar se landing-page.html existe no mesmo diretório
+
+P: "Estilos não aparecem"
+R: Verificar se landing-styles.css está no mesmo diretório
+
+P: "JavaScript não funciona"
+R: Abrir DevTools (F12) e procurar erros no Console
+
+P: "Menu mobile não funciona"
+R: Verificar se landing-script.js carregou (F12 > Console)
+
+P: "Modal não abre"
+R: Certificar que botão tem atributo: data-modal="participar"
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 CHECKLIST DE PRIMEIRO USO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+BÁSICO (5 min):
+  ☐ Leu INDICE_RAPIDO.txt
+  ☐ Leu README_LANDING_PAGE.md
+  ☐ Abriu landing-page.html
+
+FUNCIONAL (10 min):
+  ☐ Página carrega sem erros
+  ☐ Menu funciona
+  ☐ Botões funcionam
+  ☐ Modal abre
+  ☐ Formulário valida
+
+RESPONSIVO (5 min):
+  ☐ Testou em desktop (1920px)
+  ☐ Testou em tablet (768px)
+  ☐ Testou em mobile (375px)
+
+ACESSIBILIDADE (5 min):
+  ☐ Navegou com teclado (Tab)
+  ☐ Teste com zoom (Ctrl + +)
+  ☐ Verificou contraste (boa legibilidade)
+
+TOTAL: ☐ Tudo passando!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✨ PRÓXIMO PASSO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Depois de completar os 5 passos:
+
+1. Se vai CUSTOMIZAR:
+   → Leia EXEMPLOS_CUSTOMIZACAO.md para 15 exemplos prontos
+
+2. Se vai PUBLICAR:
+   → Siga SETUP_DEPLOYMENT.md para escolher plataforma
+
+3. Se vai VERIFICAR:
+   → Use CHECKLIST_VERIFICACAO.md para garantir qualidade
+
+4. Se precisa de AJUDA:
+   → Consulte LANDING_PAGE_GUIA.md para guia completo
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ TUDO PRONTO!
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Sua landing page está 100% funcional e pronta para usar.
+
+Comece pelo PASSO 1 acima e siga em ordem.
+
+Tempo estimado: 15 minutos para completar tudo.
+
+Dúvidas? Consulte a documentação incluída!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Desenvolvido com ❤️ para CONECTA 60+
+Versão 1.0 | Dezembro 2024
+
+╚════════════════════════════════════════════════════════════════════════╝

@@ -15,6 +15,8 @@ test('servidor autenticado usa ícones locais e restringe scripts externos', asy
     assert.match(page.headers.get('content-security-policy'), /script-src 'self'/);
     assert.ok(!page.headers.get('content-security-policy').includes('unpkg.com'));
     assert.equal((await fetch(`${base}/vendor/lucide.min.js`)).status, 200);
+    assert.equal((await fetch(`${base}/news-activity.js`)).status, 200);
+    assert.equal((await fetch(`${base}/images/senhas.svg`)).status, 200);
     assert.equal((await fetch(`${base}/family-server.js`)).status, 404);
   } finally {
     await new Promise((resolve) => server.close(resolve));

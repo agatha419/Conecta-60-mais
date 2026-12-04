@@ -11,6 +11,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const { createAdminRouter, fromRow, uploads } = require('./admin-router');
+const { syncProgress } = require('./rest-store');
 
 const port = Number(process.env.PORT || 8788);
 const publicOrigin = process.env.PUBLIC_ORIGIN ? new URL(process.env.PUBLIC_ORIGIN).origin : null;
@@ -21,6 +22,8 @@ const pool = mysql.createPool({ host: dbHost, port: Number(process.env.DB_PORT |
 const app = express();
 const context = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(__dirname, 'tutorials.js'), 'utf8'), context, { timeout: 1000 });
+const searchContext = { window: { TUTORIALS: [], SAFETY_LESSONS: [] } };
+vm.runInNewContext(fs.readFileSync(path.join(__dirname, 'catalog.js'), 'utf8'), searchContext, { timeout: 1000 });
 const baseTutorials = context.window.TUTORIALS;
 let tutorials = baseTutorials;
 const tutorialById = (id) => tutorials.find((tutorial) => tutorial.id === id);
@@ -92,6 +95,38 @@ app.use('/api/admin', createAdminRouter(pool, Boolean(publicOrigin)));
 const authLimit = rateLimit({ windowMs: 15 * 60 * 1000, limit: 20, standardHeaders: true, legacyHeaders: false, message: { error: 'Muitas tentativas. Aguarde um pouco e tente novamente.' } });
 const inviteLimit = rateLimit({ windowMs: 15 * 60 * 1000, limit: 30, standardHeaders: true, legacyHeaders: false, message: { error: 'Muitas tentativas. Aguarde um pouco e tente novamente.' } });
 
+app.get('/api/tutorials', wrap(async (request, response) => {
+  const query = {};
+  for (const field of ['search', 'brand', 'os', 'model', 'version', 'category']) {
+    const value = request.query[field];
+    if (value !== undefined && (typeof value !== 'string' || value.length > 100)) throw bad(400, 'Confira os filtros informados.');
+    query[field] = value ? value.trim() : '';
+  }
+  if (query.os && !['Android', 'iOS'].includes(query.os)) throw bad(400, 'O sistema deve ser Android ou iOS.');
+  const normalize = (value) => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR');
+  const all = await refreshTutorials();
+  searchContext.window.TUTORIALS = all;
+  const matchingTasks = new Set(searchContext.window.TutorialCatalog.search(query.search).map((item) => item.task));
+  const items = all.filter((item) => {
+    return matchingTasks.has(item.task) && (!query.category || normalize(item.category) === normalize(query.category)) && (!query.os || item.operatingSystem === query.os) && (!query.brand || !item.brand || normalize(item.brand) === normalize(query.brand)) && (!query.model || !item.model || normalize(item.model) === normalize(query.model)) && (!query.version || !item.version || normalize(item.version) === normalize(query.version));
+  }).map((item) => ({ id: item.id, title: item.title, description: item.description, task: item.task, category: item.category, difficulty: item.difficulty, operatingSystem: item.operatingSystem, brand: item.brand, model: item.model, version: item.version, compatibility: item.compatibility, lastReviewed: item.lastReviewed, stepCount: item.steps.length }));
+  response.json({ tutorials: items });
+}));
+app.get('/api/tutorials/:id', wrap(async (request, response) => {
+  const item = (await refreshTutorials()).find((tutorial) => tutorial.id === request.params.id);
+  if (!item) throw bad(404, 'Tutorial não encontrado.');
+  response.json({ tutorial: item });
+}));
+app.get('/api/tutorials/:id/steps', wrap(async (request, response) => {
+  const item = (await refreshTutorials()).find((tutorial) => tutorial.id === request.params.id);
+  if (!item) throw bad(404, 'Tutorial não encontrado.');
+  response.json({ tutorialId: item.id, steps: item.steps.map((step, index) => ({ order: index + 1, ...step })) });
+}));
+app.get('/api/categories', wrap(async (request, response) => {
+  const [rows] = await pool.query("SELECT DISTINCT c.id, c.nome AS name FROM categorias c JOIN compatibilidade_tutorial ct ON ct.categoria_id = c.id JOIN managed_tutorials t ON t.id = ct.tutorial_id WHERE t.status = 'published' ORDER BY c.nome");
+  response.json({ categories: rows });
+}));
+
 app.post('/api/family/register', authLimit, wrap(async (request, response) => {
   if (request.user) throw bad(409, 'Saia da conta atual antes de criar outra.');
   const { name, username, password, role } = request.body || {};
@@ -123,40 +158,84 @@ app.get('/api/family/learning', requireRole('senior'), wrap(async (request, resp
   const entries = rows.length ? (typeof rows[0].entries === 'string' ? JSON.parse(rows[0].entries) : rows[0].entries) : [];
   response.json({ userId: request.user.id, enabled: Boolean(rows[0]?.enabled), entries });
 }));
+async function setLearningConsent(userId, enabled) {
+  await transaction(async (connection) => {
+    await connection.execute('INSERT INTO learning_history (user_id, enabled, entries) VALUES (?, ?, ?) ON DUPLICATE KEY UPDATE enabled = VALUES(enabled)', [userId, enabled, '[]']);
+    await audit(connection, userId, userId, enabled ? 'learning_enabled' : 'learning_disabled');
+  });
+}
 app.post('/api/family/learning/settings', requireRole('senior'), wrap(async (request, response) => {
   if (typeof request.body.enabled !== 'boolean' || request.body.userId !== request.user.id) throw bad(400, 'Confira sua escolha e sua conta.');
-  await transaction(async (connection) => {
-    await connection.execute('INSERT INTO learning_history (user_id, enabled, entries) VALUES (?, ?, ?) ON DUPLICATE KEY UPDATE enabled = VALUES(enabled)', [request.user.id, request.body.enabled, '[]']);
-    await audit(connection, request.user.id, request.user.id, request.body.enabled ? 'learning_enabled' : 'learning_disabled');
-  });
+  await setLearningConsent(request.user.id, request.body.enabled);
   response.json({ enabled: request.body.enabled });
 }));
-app.post('/api/family/learning/entry', requireRole('senior'), wrap(async (request, response) => {
-  const { userId, entry } = request.body || {};
+async function saveLearning(request, entry) {
   const tutorial = entry && typeof entry.tutorialId === 'string' && tutorialById(entry.tutorialId);
   const validText = (value) => typeof value === 'string' && value.length <= 100;
-  if (userId !== request.user.id || !tutorial || !Number.isInteger(entry.step) || entry.step < 0 || entry.step >= tutorial.steps.length || typeof entry.inProgress !== 'boolean' || typeof entry.completed !== 'boolean' || (!entry.inProgress && !entry.completed) || !validText(entry.brand) || !validText(entry.os) || !validText(entry.model) || !validText(entry.version) || entry.os !== tutorial.operatingSystem) throw bad(400, 'Não foi possível salvar este progresso.');
+  if (!tutorial || !Number.isInteger(entry.step) || entry.step < 0 || entry.step >= tutorial.steps.length || typeof entry.inProgress !== 'boolean' || typeof entry.completed !== 'boolean' || (!entry.inProgress && !entry.completed) || !validText(entry.brand) || !validText(entry.os) || !validText(entry.model) || !validText(entry.version) || entry.os !== tutorial.operatingSystem) throw bad(400, 'Não foi possível salvar este progresso.');
   const safeEntry = { tutorialId: tutorial.id, brand: entry.brand, os: entry.os, model: entry.model, version: entry.version, step: entry.step, inProgress: entry.inProgress, completed: entry.completed };
   await transaction(async (connection) => {
+    const [current] = await connection.execute('SELECT status, operating_system, steps FROM managed_tutorials WHERE id = ? FOR UPDATE', [tutorial.id]);
+    if (!current.length || current[0].status !== 'published') throw bad(404, 'Tutorial não encontrado.');
+    const currentSteps = typeof current[0].steps === 'string' ? JSON.parse(current[0].steps) : current[0].steps;
+    if (entry.os !== current[0].operating_system || entry.step >= currentSteps.length) throw bad(409, 'O tutorial mudou. Atualize a página antes de salvar o progresso.');
     const [rows] = await connection.execute('SELECT enabled, entries FROM learning_history WHERE user_id = ? FOR UPDATE', [request.user.id]);
     if (!rows.length || !rows[0].enabled) throw bad(403, 'O salvamento na conta não está autorizado.');
     const entries = typeof rows[0].entries === 'string' ? JSON.parse(rows[0].entries) : rows[0].entries;
     const others = entries.filter((item) => item.tutorialId !== tutorial.id);
     if (others.length >= 100) throw bad(400, 'O histórico está cheio. Remova um tutorial antes de continuar.');
     await connection.execute('UPDATE learning_history SET entries = ? WHERE user_id = ?', [JSON.stringify([...others, safeEntry]), request.user.id]);
+    await syncProgress(connection, request.user.id, safeEntry);
   });
+}
+app.post('/api/family/learning/entry', requireRole('senior'), wrap(async (request, response) => {
+  const { userId, entry } = request.body || {};
+  if (userId !== request.user.id) throw bad(400, 'Confira sua conta.');
+  await saveLearning(request, entry);
   response.json({ message: 'Progresso salvo na conta.' });
 }));
-app.post('/api/family/learning/remove', requireRole('senior'), wrap(async (request, response) => {
-  const { userId, tutorialId } = request.body || {};
-  if (userId !== request.user.id || typeof tutorialId !== 'string' || !tutorialById(tutorialId)) throw bad(400, 'Tutorial ou conta inválidos.');
+async function removeLearning(userId, tutorialId) {
+  if (typeof tutorialId !== 'string' || !tutorialId || tutorialId.length > 64) throw bad(400, 'Tutorial inválido.');
   await transaction(async (connection) => {
-    const [rows] = await connection.execute('SELECT entries FROM learning_history WHERE user_id = ? FOR UPDATE', [request.user.id]);
+    const [rows] = await connection.execute('SELECT entries FROM learning_history WHERE user_id = ? FOR UPDATE', [userId]);
     if (!rows.length) return;
     const entries = typeof rows[0].entries === 'string' ? JSON.parse(rows[0].entries) : rows[0].entries;
-    await connection.execute('UPDATE learning_history SET entries = ? WHERE user_id = ?', [JSON.stringify(entries.filter((item) => item.tutorialId !== tutorialId)), request.user.id]);
+    await connection.execute('UPDATE learning_history SET entries = ? WHERE user_id = ?', [JSON.stringify(entries.filter((item) => item.tutorialId !== tutorialId)), userId]);
+    await connection.execute('DELETE FROM progresso_usuario WHERE usuario_id = ? AND tutorial_id = ?', [userId, tutorialId]);
   });
+}
+app.post('/api/family/learning/remove', requireRole('senior'), wrap(async (request, response) => {
+  const { userId, tutorialId } = request.body || {};
+  if (userId !== request.user.id) throw bad(400, 'Confira sua conta.');
+  await removeLearning(request.user.id, tutorialId);
   response.json({ message: 'Progresso removido da conta.' });
+}));
+app.get('/api/family/progress', requireRole('senior'), wrap(async (request, response) => {
+  const [rows] = await pool.execute('SELECT p.tutorial_id, p.etapa_atual, p.iniciado, p.concluido, p.updated_at, d.marca, d.modelo, d.sistema_operacional, d.versao FROM progresso_usuario p JOIN dispositivos d ON d.id = p.dispositivo_id WHERE p.usuario_id = ? ORDER BY p.updated_at DESC', [request.user.id]);
+  response.json({ progress: rows.map((row) => ({ tutorialId: row.tutorial_id, step: row.etapa_atual, inProgress: Boolean(row.iniciado), completed: Boolean(row.concluido), updatedAt: row.updated_at, device: { brand: row.marca, model: row.modelo, os: row.sistema_operacional, version: row.versao }, title: tutorialById(row.tutorial_id)?.title || null })) });
+}));
+app.get('/api/family/progress/completed', requireRole('senior'), wrap(async (request, response) => {
+  const [rows] = await pool.execute('SELECT tutorial_id, etapa_atual, updated_at FROM progresso_usuario WHERE usuario_id = ? AND concluido = TRUE ORDER BY updated_at DESC', [request.user.id]);
+  response.json({ tutorials: rows.map((row) => ({ tutorialId: row.tutorial_id, step: row.etapa_atual, updatedAt: row.updated_at, title: tutorialById(row.tutorial_id)?.title || null })) });
+}));
+app.put('/api/family/progress/:id', requireRole('senior'), wrap(async (request, response) => {
+  const body = request.body || {};
+  const device = body.device || {};
+  await saveLearning(request, { tutorialId: request.params.id, step: body.step, inProgress: body.inProgress, completed: body.completed, brand: device.brand, model: device.model, os: device.os, version: device.version });
+  response.json({ message: 'Progresso salvo na conta.' });
+}));
+app.delete('/api/family/progress/:id', requireRole('senior'), wrap(async (request, response) => {
+  await removeLearning(request.user.id, request.params.id);
+  response.json({ message: 'Progresso removido da conta.' });
+}));
+app.get('/api/family/consents', requireRole('senior'), wrap(async (request, response) => {
+  const [links] = await pool.execute('SELECT l.id, u.display_name, l.sharing_enabled FROM family_links l JOIN family_users u ON u.id = l.family_id WHERE l.owner_id = ? AND l.status = \'active\' ORDER BY l.id', [request.user.id]);
+  const [history] = await pool.execute('SELECT enabled FROM learning_history WHERE user_id = ?', [request.user.id]);
+  response.json({ learningEnabled: Boolean(history[0]?.enabled), family: links.map((link) => ({ linkId: link.id, name: link.display_name, enabled: Boolean(link.sharing_enabled) })) });
+}));
+app.post('/api/family/consents/history/revoke', requireRole('senior'), wrap(async (request, response) => {
+  await setLearningConsent(request.user.id, false);
+  response.json({ message: 'Salvamento na conta desativado. Os registros existentes permanecem até você removê-los.' });
 }));
 app.get('/api/family/catalog', requireRole(), wrap(async (request, response) => {
   const seen = new Set();
@@ -208,16 +287,23 @@ app.post('/api/family/links/:id/approve', requireRole('senior'), wrap(async (req
   });
   response.json({ message: 'Vínculo confirmado. O compartilhamento continua desativado.' });
 }));
+async function setFamilyConsent(userId, id, enabled) {
+  await transaction(async (connection) => {
+    const [links] = await connection.execute('SELECT id FROM family_links WHERE id = ? AND owner_id = ? AND status = \'active\' FOR UPDATE', [id, userId]);
+    if (!links.length) throw bad(404, 'Vínculo não encontrado.');
+    await connection.execute('UPDATE family_links SET sharing_enabled = ? WHERE id = ?', [enabled, id]);
+    await audit(connection, userId, userId, enabled ? 'sharing_enabled' : 'sharing_disabled', id);
+  });
+}
 app.post('/api/family/links/:id/sharing', requireRole('senior'), wrap(async (request, response) => {
   const id = numericId(request.params.id);
   if (typeof request.body.enabled !== 'boolean') throw bad(400, 'Escolha se deseja compartilhar.');
-  await transaction(async (connection) => {
-    const [links] = await connection.execute('SELECT id FROM family_links WHERE id = ? AND owner_id = ? AND status = \'active\' FOR UPDATE', [id, request.user.id]);
-    if (!links.length) throw bad(404, 'Vínculo não encontrado.');
-    await connection.execute('UPDATE family_links SET sharing_enabled = ? WHERE id = ?', [request.body.enabled, id]);
-    await audit(connection, request.user.id, request.user.id, request.body.enabled ? 'sharing_enabled' : 'sharing_disabled', id);
-  });
+  await setFamilyConsent(request.user.id, id, request.body.enabled);
   response.json({ message: request.body.enabled ? 'Compartilhamento autorizado para este familiar.' : 'Compartilhamento desativado para este familiar.' });
+}));
+app.post('/api/family/consents/:id/revoke', requireRole('senior'), wrap(async (request, response) => {
+  await setFamilyConsent(request.user.id, numericId(request.params.id), false);
+  response.json({ message: 'Compartilhamento desativado para este familiar.' });
 }));
 app.post('/api/family/links/:id/revoke', requireRole(), wrap(async (request, response) => {
   const id = numericId(request.params.id);
@@ -292,7 +378,7 @@ app.post('/api/ajuda', wrap(async (request, response) => {
   response.json({ answer });
 }));
 
-const publicFiles = ['app.js', 'assistant.js', 'catalog.js', 'safety-lessons.js', 'family.js', 'admin.js', 'firebase.bundle.js', 'styles.css', 'images/configuracoes.svg', 'images/tela.svg', 'images/letras.svg', 'images/situacao-ficticia.svg'];
+const publicFiles = ['app.js', 'assistant.js', 'catalog.js', 'safety-lessons.js', 'news-activity.js', 'family.js', 'admin.js', 'accessibility.js', 'firebase.bundle.js', 'styles.css', 'images/configuracoes.svg', 'images/tela.svg', 'images/letras.svg', 'images/situacao-ficticia.svg', 'images/senhas.svg'];
 const indexHtml = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8').replace('https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js', '/vendor/lucide.min.js').replace('</footer>', '<p><a href="/admin">Área administrativa</a></p></footer>');
 app.get(['/', '/index.html'], (request, response) => response.type('html').send(indexHtml));
 app.get('/admin', (request, response) => response.sendFile(path.join(__dirname, 'admin.html')));
@@ -317,6 +403,9 @@ app.use((error, request, response, next) => {
 });
 
 if (require.main === module) {
-  Promise.all([pool.query('SELECT 1 FROM family_users LIMIT 1'), refreshTutorials()]).then(() => app.listen(port, '127.0.0.1', () => console.log(`Conecta 60+: http://127.0.0.1:${port}`))).catch(() => { console.error('Não foi possível conectar ao banco. Confira a configuração e aplique family-schema.sql e admin-schema.sql.'); process.exitCode = 1; });
+  Promise.all([pool.query('SELECT 1 FROM family_users LIMIT 1'), refreshTutorials(), pool.execute('SELECT id FROM schema_migrations WHERE id = ?', ['rest-relations-v1'])]).then((results) => {
+    if (!results[2][0].length) throw new Error('Migração pendente.');
+    app.listen(port, '127.0.0.1', () => console.log(`Conecta 60+: http://127.0.0.1:${port}`));
+  }).catch(async () => { console.error('Não foi possível iniciar. Confira o banco, aplique os três esquemas e execute npm run db:migrate.'); await pool.end(); process.exitCode = 1; });
 }
 module.exports = { app, pool };

@@ -22,8 +22,16 @@
     else if (state.page === 'list') content = list();
     else if (state.page === 'preview') content = preview();
     else content = editor();
-    root.innerHTML = `<div class="admin-status" role="status">${escape(state.message)}</div>${content}`.replace(/src="\/media\/([a-f0-9]{64}\.webp)"/g, 'src="/api/admin/media/$1"');
+    root.innerHTML = `<div class="admin-status" role="status" tabindex="-1">${escape(state.message)}</div>${content}`.replace(/src="\/media\/([a-f0-9]{64}\.webp)"/g, 'src="/api/admin/media/$1"');
+    root.querySelectorAll('.admin-image input[type="file"]').forEach((input) => {
+      input.classList.add('sr-only');
+      const label = document.createElement('span'); label.className = 'button secondary admin-file-button'; label.setAttribute('aria-hidden', 'true'); label.textContent = 'Escolher imagem'; input.after(label);
+    });
+    if (state.page === 'preview' && state.model?.steps[state.previewStep]?.audioText && state.model.steps[state.previewStep].audioText !== state.model.steps[state.previewStep].text) {
+      const transcript = document.createElement('p'); transcript.textContent = `Texto do áudio: ${state.model.steps[state.previewStep].audioText}`; root.querySelector('.admin-preview > div')?.append(transcript);
+    }
     if (window.lucide) window.lucide.createIcons();
+    if (state.message) root.querySelector('.admin-status').focus({ preventScroll: true });
   }
   function list() {
     return `<div class="admin-toolbar"><div class="admin-heading"><span class="kicker">CONTEÚDO</span><h1>Tutoriais</h1><p>Organize, revise e publique as orientações.</p></div><div class="admin-actions"><button class="button primary" data-admin="new">${icon('plus')} Novo tutorial</button><button class="button secondary" data-admin="logout">${icon('log-out')} Sair</button></div></div><div class="admin-list">${state.tutorials.length ? state.tutorials.map((tutorial) => `<div class="admin-item"><div><strong>${escape(tutorial.title || 'Sem título')}</strong><span>${escape(tutorial.category || 'Sem categoria')} · ${escape(labels[tutorial.status])} · Revisão: ${escape(tutorial.lastReviewed || 'não informada')}</span><span>${tutorial.steps.filter((step) => !step.image).length ? `${tutorial.steps.filter((step) => !step.image).length} etapa(s) precisam de imagem` : 'Imagens informadas'}</span></div><button class="button secondary" data-admin="edit" data-id="${escape(tutorial.id)}">${icon('pencil')} Editar</button></div>`).join('') : '<p>Nenhum tutorial cadastrado.</p>'}</div>`;
@@ -99,9 +107,11 @@
     if (action === 'back-editor') state.page = 'edit';
     if (action === 'preview-previous') state.previewStep--;
     if (action === 'preview-next') state.previewStep++;
-    if (action === 'preview-audio') { if ('speechSynthesis' in window) { window.speechSynthesis.cancel(); const speech = new SpeechSynthesisUtterance(state.model.steps[state.previewStep].audioText); speech.lang = 'pt-BR'; speech.rate = 0.85; window.speechSynthesis.speak(speech); } else { state.message = 'O áudio não está disponível neste navegador.'; show(); } return; }
+    if (action === 'preview-audio') { if (!window.ConectaAccessibility.get().audioEnabled) { state.message = 'Ative o áudio nas opções de acessibilidade para ouvir.'; show(); } else if ('speechSynthesis' in window && 'SpeechSynthesisUtterance' in window) { window.speechSynthesis.cancel(); const speech = new SpeechSynthesisUtterance(state.model.steps[state.previewStep].audioText); speech.lang = 'pt-BR'; speech.rate = 0.85; window.speechSynthesis.speak(speech); } else { state.message = 'O áudio não está disponível neste navegador.'; show(); } return; }
     if (action === 'logout') { run(button, async () => { const result = await api('/logout', 'POST', {}); state.admin = null; state.model = null; state.page = 'login'; state.message = result.message; show(); }); return; }
-    state.message = ''; show(); window.scrollTo(0, 0);
+    state.message = ''; show();
+    const target = action === 'add-step' ? root.querySelector('.admin-step:last-child input') : action === 'up' || action === 'down' ? root.querySelector(`[data-admin="${action}"][data-index="${Number(button.dataset.index) + (action === 'up' ? -1 : 1)}"]:not(:disabled)`) : null;
+    if (target) target.focus(); else { const heading = root.querySelector('h1'); if (heading) { heading.tabIndex = -1; heading.focus({ preventScroll: true }); } window.scrollTo(0, 0); }
   });
   api('/me').then(async (result) => { state.admin = result.admin; if (state.admin) { await refresh(); state.page = 'list'; } show(); }).catch(() => { state.message = 'O serviço administrativo está indisponível.'; show(); });
 })();

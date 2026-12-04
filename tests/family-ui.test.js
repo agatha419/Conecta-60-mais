@@ -82,7 +82,8 @@ test('pessoa e familiar controlam vínculo e compartilhamento pela interface', a
     assert.equal(await family.locator('.family-shared-view').count(), 0);
     await senior.getByRole('button', { name: 'Desvincular' }).click();
     await senior.getByText('Vínculo encerrado e acesso ao compartilhamento revogado.').waitFor();
-    for (let count = 0; count < 4; count++) await senior.getByRole('button', { name: 'Aumentar tamanho do texto' }).click();
+    await senior.locator('.accessibility-settings summary').click();
+    for (let count = 0; count < 4; count++) await senior.locator('[data-setting="larger"]').click();
     const viewport = await senior.evaluate(() => ({ width: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth }));
     assert.equal(viewport.width, viewport.scroll);
   } finally {

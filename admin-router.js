@@ -8,6 +8,7 @@ const fs = require('node:fs/promises');
 const path = require('node:path');
 const multer = require('multer');
 const sharp = require('sharp');
+const { syncTutorial } = require('./rest-store');
 
 const digest = (value) => crypto.createHash('sha256').update(value).digest('hex');
 const wrap = (handler) => (request, response, next) => Promise.resolve(handler(request, response, next)).catch(next);
@@ -136,8 +137,12 @@ async function save(pool, adminId, id, tutorial, create) {
     else {
       const [existing] = await connection.execute('SELECT id FROM managed_tutorials WHERE id = ? FOR UPDATE', [id]);
       if (!existing.length) throw failure(404, 'Tutorial não encontrado.');
+      const [progress] = await connection.execute('SELECT usuario_id FROM progresso_usuario WHERE tutorial_id = ? AND etapa_atual >= ? LIMIT 1', [id, tutorial.steps.length]);
+      const [shared] = await connection.execute('SELECT owner_id FROM family_shared_tutorials WHERE tutorial_id = ? AND step_index >= ? LIMIT 1', [id, tutorial.steps.length]);
+      if (progress.length || shared.length) throw failure(409, 'Não é possível remover etapas com progresso ou compartilhamento registrado.');
       await connection.execute('UPDATE managed_tutorials SET title=?, description=?, task=?, category=?, difficulty=?, brand=?, model=?, operating_system=?, system_version=?, compatibility=?, status=?, last_review=?, keywords=?, steps=? WHERE id=?', [...values, id]);
     }
+    await syncTutorial(connection, id, tutorial);
     await connection.execute('INSERT INTO admin_audit (admin_id, tutorial_id, action) VALUES (?, ?, ?)', [adminId, id, create ? 'created' : `saved_${tutorial.status}`]);
     await connection.commit();
   } catch (error) { await connection.rollback(); throw error; }

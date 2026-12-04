@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CONECTA 60+ - Conectando pessoas, experiências e possibilidades para pessoas com 60+ anos">
+    <meta name="keywords" content="idosos, inclusão digital, comunidade, conexão, aprendizado">
+    <title>CONECTA 60+ - Conectando Pessoas, Experiências e Possibilidades</title>
+    <link rel="stylesheet" href="landing-styles.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/feather-icons@4.28.0/dist/feather.min.css">
+</head>
+<body>
+    <!-- CABEÇALHO -->
+    <header class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo">
+                <span class="logo-mark">60+</span>
+                <div class="logo-text">
+                    <strong>CONECTA 60+</strong>
+                    <small>Conexões que transformam</small>
+                </div>
+            </div>
+            <nav class="navbar-menu" id="navbarMenu">
+                <a href="#inicio" class="nav-link">Início</a>
+                <a href="#sobre" class="nav-link">Sobre</a>
+                <a href="#funcionalidades" class="nav-link">Atividades</a>
+                <a href="#comunidade" class="nav-link">Comunidade</a>
+                <a href="#contato" class="nav-link">Contato</a>
+            </nav>
+            <button class="navbar-cta" onclick="document.getElementById('modal-participar').style.display='block'">
+                Quero Participar
+            </button>
+            <button class="navbar-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- BANNER PRINCIPAL -->
+    <section class="banner" id="inicio">
+        <div class="banner-content">
+            <div class="banner-text">
+                <h1 class="banner-title">Depois dos 60, novas conexões e possibilidades!</h1>
+                <p class="banner-subtitle">Um espaço feito para conectar pessoas, compartilhar experiências, aprender coisas novas e viver momentos especiais.</p>
+                <div class="banner-buttons">
+                    <button class="btn btn-primary btn-large" onclick="document.getElementById('sobre').scrollIntoView({behavior: 'smooth'})">
+                        Conheça o Conecta 60+
+                    </button>
+                    <button class="btn btn-secondary btn-large" onclick="document.getElementById('modal-participar').style.display='block'">
+                        Faça Parte da Comunidade
+                    </button>
+                </div>
+            </div>
+            <div class="banner-image">
+                <img src="images/idosos-selfie.jpg" alt="Grupo de idosos felizes interagindo e sorrindo" class="banner-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO: O QUE É O CONECTA 60+ -->
+    <section class="about" id="sobre">
+        <div class="container">
+            <div class="section-header">
+                <h2>O que é o CONECTA 60+?</h2>
+                <div class="header-divider"></div>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-text">
+                    <p class="about-intro">
+                        O <strong>CONECTA 60+</strong> é uma iniciativa criada para aproximar pessoas com 60 anos ou mais, proporcionando oportunidades de convivência, aprendizado, troca de experiências e participação social.
+                    </p>
+                    <p class="about-description">
+                        Mais do que um projeto, é um espaço de <strong>conexão, acolhimento e valorização da pessoa idosa</strong>, incentivando a autonomia, a inclusão digital e o envelhecimento ativo e saudável.
+                    </p>
+                    <p class="about-closing">
+                        Acreditamos que cada fase da vida traz novas oportunidades, e aos 60+ você merece estar conectado, valorizado e inserido socialmente.
+                    </p>
+                </div>
+                
+                <div class="about-visual">
+                    <div class="about-card">
+                        <div class="about-icon">🎯</div>
+                        <h3>Nossa Missão</h3>
+                        <p>Promover inclusão, autonomia e bem-estar digital para pessoas com 60+ anos.</p>
+                    </div>
+                    <div class="about-card">
+                        <div class="about-icon">💡</div>
+                        <h3>Nossa Visão</h3>
+                        <p>Um mundo onde tecnologia aproxima pessoas e cria oportunidades de crescimento.</p>
+                    </div>
+                    <div class="about-card">
+                        <div class="about-icon">❤️</div>
+                        <h3>Nossos Valores</h3>
+                        <p>Respeito, inclusão, acolhimento e empoderamento digital.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO: POR QUE PARTICIPAR -->
+    <section class="benefits">
+        <div class="container">
+            <div class="section-header">
+                <h2>Por que participar?</h2>
+                <p class="section-subtitle">Descubra os benefícios de fazer parte de nossa comunidade</p>
+                <div class="header-divider"></div>
+            </div>
+
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">📱</div>
+                    <h3>Aprender Tecnologia</h3>
+                    <p>Desenvolva habilidades digitais no seu próprio ritmo, com tutoriais simples e suporte dedicado.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">👥</div>
+                    <h3>Conhecer Pessoas</h3>
+                    <p>Conecte-se com pessoas que compartilham seus interesses e experiências de vida.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🎓</div>
+                    <h3>Compartilhar Conhecimento</h3>
+                    <p>Transmita sua experiência e sabedoria acumulada durante seus anos de vida.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🌍</div>
+                    <h3>Ampliar Conexões</h3>
+                    <p>Mantenha-se conectado com família, amigos e novas amizades em qualquer lugar.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🎯</div>
+                    <h3>Viver Plenamente</h3>
+                    <p>Aproveite atividades, eventos e oportunidades de crescimento pessoal.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">🛡️</div>
+                    <h3>Segurança Garantida</h3>
+                    <p>Um espaço seguro, inclusivo e respeitoso, pensado especialmente para você.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO: FUNCIONALIDADES -->
+    <section class="funcionalidades" id="funcionalidades">
+        <div class="container">
+            <div class="section-header">
+                <h2>O que você pode fazer no CONECTA 60+?</h2>
+                <p class="section-subtitle">Recursos criados para facilitar sua experiência digital</p>
+                <div class="header-divider"></div>
+            </div>
+
+            <div class="funcionalidades-grid">
+                <div class="feature-item">
+                    <div class="feature-number">01</div>
+                    <h3>Tutoriais Passo a Passo</h3>
+                    <p>Aprenda a usar seu celular, aplicativos e internet com vídeos simples e fáceis de acompanhar.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-number">02</div>
+                    <h3>Comunidade Ativa</h3>
+                    <p>Participe de grupos, compartilhe experiências e construa amizades duradouras.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-number">03</div>
+                    <h3>Proteger-se de Golpes</h3>
+                    <p>Aprenda a identificar fraudes, proteger seus dados e navegar com segurança.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-number">04</div>
+                    <h3>Suporte Dedicado</h3>
+                    <p>Equipe sempre pronta para ajudar quando você tiver dúvidas ou dificuldades.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-number">05</div>
+                    <h3>Eventos e Atividades</h3>
+                    <p>Participe de webinars, lives, encontros e experiências compartilhadas.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-number">06</div>
+                    <h3>Certificados e Reconhecimento</h3>
+                    <p>Obtenha certificados ao completar cursos e seja reconhecido por suas conquistas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO: DEPOIMENTOS -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2>Histórias que Inspiram</h2>
+                <p class="section-subtitle">Veja como o CONECTA 60+ está transformando vidas</p>
+                <div class="header-divider"></div>
+            </div>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">
+                        "Depois de tanto tempo sem usar tecnologia, consegui aprender tudo de forma tão simples! Agora converso com meus netos pelo WhatsApp todos os dias."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">M</div>
+                        <div>
+                            <strong>Maria Silva</strong>
+                            <small>67 anos</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">
+                        "Conheci pessoas incríveis na comunidade. Fizemos um grupo e nos encontramos regularmente. É como ter uma segunda família!"
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">J</div>
+                        <div>
+                            <strong>João Santos</strong>
+                            <small>72 anos</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">
+                        "Descobri conteúdos sobre segurança que me ajudaram a proteger minha família. Agora sei identificar golpes e avisar meus filhos."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">A</div>
+                        <div>
+                            <strong>Ana Oliveira</strong>
+                            <small>65 anos</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO: COMUNIDADE -->
+    <section class="community" id="comunidade">
+        <div class="container">
+            <div class="section-header">
+                <h2>Junte-se à Nossa Comunidade</h2>
+                <p class="section-subtitle">Milhares de pessoas já estão conectadas e aprendendo juntas</p>
+                <div class="header-divider"></div>
+            </div>
+
+            <div class="community-stats">
+                <div class="stat-item">
+                    <div class="stat-number">+10K</div>
+                    <div class="stat-label">Membros Ativos</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">+200</div>
+                    <div class="stat-label">Tutoriais</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">+50</div>
+                    <div class="stat-label">Eventos/Mês</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Suporte</div>
+                </div>
+            </div>
+
+            <div class="community-cta">
+                <h3>Pronto para começar sua jornada digital?</h3>
+                <button class="btn btn-primary btn-large" onclick="document.getElementById('modal-participar').style.display='block'">
+                    Cadastre-se Agora
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO: FAQ -->
+    <section class="faq">
+        <div class="container">
+            <div class="section-header">
+                <h2>Perguntas Frequentes</h2>
+                <p class="section-subtitle">Tire suas dúvidas sobre como participar</p>
+                <div class="header-divider"></div>
+            </div>
+
+            <div class="faq-container">
+                <details class="faq-item">
+                    <summary class="faq-question">Qual é a idade mínima para participar?</summary>
+                    <div class="faq-answer">
+                        <p>O CONECTA 60+ é destinado a pessoas com 60 anos ou mais. Contudo, flexibilizamos para pessoas próximas dessa faixa etária que desejam aprender.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary class="faq-question">É necessário ter experiência com tecnologia?</summary>
+                    <div class="faq-answer">
+                        <p>Não! Começamos do zero. Nossos tutoriais são pensados para quem nunca usou smartphone ou internet. Aprendemos no seu ritmo.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary class="faq-question">Quanto custa participar?</summary>
+                    <div class="faq-answer">
+                        <p>O CONECTA 60+ é totalmente gratuito! Nossa missão é democratizar o acesso à tecnologia para pessoas 60+.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary class="faq-question">Como faço para participar?</summary>
+                    <div class="faq-answer">
+                        <p>Basta clicar em "Quero Participar" ou "Cadastre-se Agora", preencher um formulário simples com seus dados, e pronto! Você terá acesso a todos os recursos.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary class="faq-question">Meus dados estão seguros?</summary>
+                    <div class="faq-answer">
+                        <p>Sim! Usamos as melhores práticas de segurança para proteger seus dados pessoais. Sua privacidade é nossa prioridade.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary class="faq-question">Posso participar com meus amigos?</summary>
+                    <div class="faq-answer">
+                        <p>Absolutamente! Incentivamos a participação em grupos. Convide seus amigos para aprender juntos e fazer novas amizades.</p>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO: CONTATO -->
+    <section class="contact" id="contato">
+        <div class="container">
+            <div class="section-header">
+                <h2>Entre em Contato</h2>
+                <p class="section-subtitle">Dúvidas? Queremos ouvir você!</p>
+                <div class="header-divider"></div>
+            </div>
+
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">📧</div>
+                        <div>
+                            <h4>Email</h4>
+                            <p><a href="mailto:contato@conecta60.com.br">contato@conecta60.com.br</a></p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div>
+                            <h4>Telefone</h4>
+                            <p><a href="tel:+551140001234">(11) 4000-1234</a></p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div>
+                            <h4>Localização</h4>
+                            <p>São Paulo, SP - Brasil</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">🕐</div>
+                        <div>
+                            <h4>Atendimento</h4>
+                            <p>Segunda a Sexta: 9h às 18h</p>
+                        </div>
+                    </div>
+                </div>
+
+                <form class="contact-form" onsubmit="handleSubmit(event)">
+                    <div class="form-group">
+                        <input type="text" placeholder="Seu Nome" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="Seu Email" required>
+                    </div>
+                    <div class="form-group">
+                        <select required>
+                            <option value="">Selecione um assunto</option>
+                            <option value="duvida">Dúvida</option>
+                            <option value="sugestao">Sugestão</option>
+                            <option value="problema">Problema Técnico</option>
+                            <option value="outro">Outro</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <textarea placeholder="Sua mensagem..." rows="6" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-large">Enviar Mensagem</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>CONECTA 60+</h4>
+                    <p>Conectando pessoas, experiências e possibilidades para uma vida digital plena e segura.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Links Rápidos</h4>
+                    <ul>
+                        <li><a href="#inicio">Início</a></li>
+                        <li><a href="#sobre">Sobre</a></li>
+                        <li><a href="#funcionalidades">Atividades</a></li>
+                        <li><a href="#contato">Contato</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Redes Sociais</h4>
+                    <div class="social-links">
+                        <a href="#" class="social-link">Facebook</a>
+                        <a href="#" class="social-link">Instagram</a>
+                        <a href="#" class="social-link">YouTube</a>
+                        <a href="#" class="social-link">WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 CONECTA 60+. Todos os direitos reservados. | <a href="#">Privacidade</a> | <a href="#">Termos de Uso</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL: PARTICIPAR -->
+    <div id="modal-participar" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="document.getElementById('modal-participar').style.display='none'">&times;</span>
+            <h2>Junte-se ao CONECTA 60+</h2>
+            <p>Preencha os dados abaixo para começar sua jornada digital conosco.</p>
+            <form class="modal-form" onsubmit="handleSignup(event)">
+                <div class="form-group">
+                    <input type="text" placeholder="Seu Nome Completo" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="Seu Email" required>
+                </div>
+                <div class="form-group">
+                    <input type="tel" placeholder="Seu Telefone" required>
+                </div>
+                <div class="form-group">
+                    <input type="date" required>
+                </div>
+                <label class="checkbox">
+                    <input type="checkbox" required>
+                    <span>Concordo com os termos de privacidade</span>
+                </label>
+                <button type="submit" class="btn btn-primary btn-large">Cadastrar-se</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="landing-script.js"></script>
+</body>
+</html>

@@ -6,11 +6,13 @@
   <title>Administração | Conecta 60+</title>
   <link rel="stylesheet" href="/styles.css">
   <script defer src="/vendor/lucide.min.js"></script>
+  <script defer src="/accessibility.js"></script>
   <script defer src="/admin.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#admin-app">Ir para o conteúdo</a>
   <header class="topbar"><div class="topbar-inner"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">c<span>+</span></span><span>conecta <strong>60+</strong><small>administração de conteúdo</small></span></a><a class="back-link" href="/">Voltar ao aplicativo</a></div></header>
-  <main class="admin-main"><div id="admin-app" aria-live="polite"></div></main>
+  <main class="admin-main"><div id="admin-app" tabindex="-1"></div></main>
   <footer>Conecta 60+ <span class="footer-divider">|</span> Administração de tutoriais</footer>
 </body>
 </html>
