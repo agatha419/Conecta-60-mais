@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste - Conecta 60+</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f0f7ff 0%, #e8f4ff 100%);
+            padding: 2rem;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: #0066cc;
+            margin-bottom: 2rem;
+            text-align: center;
+            font-size: 2.5rem;
+        }
+
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .test-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 102, 204, 0.1);
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .test-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 102, 204, 0.2);
+        }
+
+        .test-card h2 {
+            color: #0066cc;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .test-card p {
+            color: #666;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .test-link {
+            display: inline-block;
+            background: linear-gradient(135deg, #0066cc 0%, #0052a3 100%);
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .test-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 102, 204, 0.3);
+        }
+
+        .status {
+            margin-top: 2rem;
+            padding: 2rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 102, 204, 0.1);
+        }
+
+        .status h2 {
+            color: #0066cc;
+            margin-bottom: 1rem;
+        }
+
+        .status-item {
+            padding: 0.8rem;
+            margin-bottom: 0.5rem;
+            background: #f0f7ff;
+            border-left: 4px solid #2d9d78;
+            border-radius: 5px;
+        }
+
+        .status-item.error {
+            border-left-color: #d9534f;
+            background: #fff0f0;
+        }
+
+        .emoji {
+            font-size: 1.5rem;
+            margin-right: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Teste - Conecta 60+</h1>
+        
+        <div class="test-grid">
+            <div class="test-card">
+                <h2>🏠 Home</h2>
+                <p>Página inicial com apresentação do Conecta 60+</p>
+                <a href="home.html" class="test-link">Abrir Home →</a>
+            </div>
+
+            <div class="test-card">
+                <h2>📚 Tutoriais</h2>
+                <p>Galeria de tutoriais em vídeo com filtros por categoria</p>
+                <a href="tutoriais.html" class="test-link">Abrir Tutoriais →</a>
+            </div>
+
+            <div class="test-card">
+                <h2>🤖 Assistente IA</h2>
+                <p>Chat inteligente com respostas personalizadas</p>
+                <a href="assistente.html" class="test-link">Abrir Assistente →</a>
+            </div>
+
+            <div class="test-card">
+                <h2>👤 Minha Conta</h2>
+                <p>Perfil e gerenciamento de preferências</p>
+                <a href="conta.html" class="test-link">Abrir Conta →</a>
+            </div>
+
+            <div class="test-card">
+                <h2>📄 Apresentação</h2>
+                <p>Página com descrição completa do projeto</p>
+                <a href="apresentacao.html" class="test-link">Abrir Apresentação →</a>
+            </div>
+
+            <div class="test-card">
+                <h2>📖 Guia Rápido</h2>
+                <p>Instruções de como usar e customizar</p>
+                <a href="GUIA-RAPIDO.md" class="test-link">Ver Guia →</a>
+            </div>
+        </div>
+
+        <div class="status">
+            <h2>✅ Status do Projeto</h2>
+            
+            <div class="status-item">
+                <span class="emoji">✓</span>
+                <strong>Home</strong> - Página inicial com barra lateral
+            </div>
+
+            <div class="status-item">
+                <span class="emoji">✓</span>
+                <strong>Tutoriais</strong> - Integrado com youtube-tutorials.js (5 tutoriais)
+            </div>
+
+            <div class="status-item">
+                <span class="emoji">✓</span>
+                <strong>Assistente IA</strong> - Chat com 9 tópicos de respostas
+            </div>
+
+            <div class="status-item">
+                <span class="emoji">✓</span>
+                <strong>Minha Conta</strong> - Perfil com 6 seções de gerenciamento
+            </div>
+
+            <div class="status-item">
+                <span class="emoji">✓</span>
+                <strong>Apresentação</strong> - Descrição completa do projeto
+            </div>
+
+            <div class="status-item">
+                <span class="emoji">✓</span>
+                <strong>Responsivo</strong> - Mobile, tablet e desktop
+            </div>
+
+            <div class="status-item">
+                <span class="emoji">✓</span>
+                <strong>Acessível</strong> - WCAG AA compliant
+            </div>
+
+            <div class="status-item">
+                <span class="emoji">✓</span>
+                <strong>Barra Lateral</strong> - Navegação consistente em todas páginas
+            </div>
+
+            <h3 style="color: #0066cc; margin-top: 2rem; margin-bottom: 1rem;">🎯 Como Usar:</h3>
+            <div class="status-item">
+                <span class="emoji">1️⃣</span>
+                Abra um terminal/PowerShell
+            </div>
+            <div class="status-item">
+                <span class="emoji">2️⃣</span>
+                Digite: <code>npm install -g live-server</code> (uma única vez)
+            </div>
+            <div class="status-item">
+                <span class="emoji">3️⃣</span>
+                Vá até a pasta: <code>cd "C:\Users\almoxarifado\Desktop\conecta 60 mais"</code>
+            </div>
+            <div class="status-item">
+                <span class="emoji">4️⃣</span>
+                Digite: <code>live-server</code>
+            </div>
+            <div class="status-item">
+                <span class="emoji">5️⃣</span>
+                A página abrirá automaticamente em http://localhost:8080/teste.html
+            </div>
+        </div>
+    </div>
+</body>
+</html>

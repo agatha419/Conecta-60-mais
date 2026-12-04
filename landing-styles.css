@@ -374,7 +374,7 @@ body {
 
 .benefits {
     padding: 100px 30px;
-    background: linear-gradient(135deg, var(--bg-light) 0%, var(--white) 100%);
+    background: linear-gradient(135deg, #ffffff 0%, #f0f7ff 100%);
 }
 
 .benefits-grid {
@@ -467,7 +467,7 @@ body {
 
 .testimonials {
     padding: 100px 30px;
-    background: linear-gradient(135deg, var(--bg-light) 0%, var(--white) 100%);
+    background: linear-gradient(135deg, #ffffff 0%, #f0f7ff 100%);
 }
 
 .testimonials-grid {
@@ -667,7 +667,7 @@ body {
 
 .contact {
     padding: 100px 30px;
-    background: linear-gradient(135deg, var(--bg-light) 0%, var(--white) 100%);
+    background: linear-gradient(135deg, #ffffff 0%, #f0f7ff 100%);
 }
 
 .contact-content {

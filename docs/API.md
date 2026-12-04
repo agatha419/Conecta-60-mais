@@ -4,7 +4,7 @@
 
 Requisitos: Node.js 22 ou superior, MySQL 8 ou MariaDB e um banco com `utf8mb4`. Preserve um backup antes de migrar uma base existente. Crie o banco e uma conta de banco próprias conforme sua instalação; não coloque credenciais no código nem nos exemplos compartilhados.
 
-Aplique `family-schema.sql`, `admin-schema.sql` e `rest-schema.sql`, nessa ordem. Os scripts usam `CREATE TABLE IF NOT EXISTS` e não removem tabelas existentes. Os usuários e sessões continuam em `family_users` e `family_sessions`; administradores em `admin_users` e `admin_sessions`; vínculos e consentimentos em `family_links` e `learning_history`. Tutoriais continuam em `managed_tutorials`. As tabelas `categorias`, `dispositivos`, `compatibilidade_tutorial`, `etapas_tutorial` e `progresso_usuario` adicionam relacionamentos com chaves estrangeiras. Os dados familiares e o histórico não são copiados para contas de terceiros.
+Aplique `database/family-schema.sql`, `database/admin-schema.sql` e `database/rest-schema.sql`, nessa ordem. Os scripts usam `CREATE TABLE IF NOT EXISTS` e não removem tabelas existentes. Os usuários e sessões continuam em `family_users` e `family_sessions`; administradores em `admin_users` e `admin_sessions`; vínculos e consentimentos em `family_links` e `learning_history`. Tutoriais continuam em `managed_tutorials`. As tabelas `categorias`, `dispositivos`, `compatibilidade_tutorial`, `etapas_tutorial` e `progresso_usuario` adicionam relacionamentos com chaves estrangeiras. Os dados familiares e o histórico não são copiados para contas de terceiros.
 
 Configure as variáveis `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD` e, para banco remoto, `DB_TLS_CA`. Há um exemplo de configuração sem exibir a senha no `README.md`. Execute:
 

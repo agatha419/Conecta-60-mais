@@ -10,7 +10,7 @@ O tutorial sem IA pode ser aberto diretamente em `index.html`. Para usar a ajuda
 $chave = Read-Host 'Cole sua chave da API OpenAI' -AsSecureString
 $ponteiro = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($chave)
 try { $env:OPENAI_API_KEY = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($ponteiro) } finally { [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($ponteiro) }
-powershell -NoProfile -ExecutionPolicy Bypass -File .\server.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\server.ps1
 ```
 
 Abra http://localhost:8787, escolha o aparelho e, durante uma etapa, selecione **Preciso de ajuda**. A chave fica no processo do servidor e não é enviada ao navegador. Não compartilhe a chave em conversas ou no código. A API exige uma chave válida, acesso à internet e uma conta OpenAI com faturamento configurado; as chamadas podem gerar custos. Por padrão é usado `gpt-4o-mini`; para alterar, defina `$env:OPENAI_MODEL` antes de iniciar. Para encerrar, pressione Ctrl+C no terminal. Em caso de conflito de porta, acrescente `-Port 8788` ao comando e acesse http://localhost:8788.
@@ -71,7 +71,7 @@ O deploy prepara automaticamente `hosting-public/` com uma lista explícita de a
 A área familiar exige o servidor Node.js e um banco MySQL ou MariaDB. O servidor PowerShell e a abertura direta do HTML mantêm os tutoriais, mas não fornecem contas familiares. Para a área familiar:
 
 1. Instale Node.js 22 ou superior e MySQL 8 ou MariaDB. Crie o banco `conecta60` com `utf8mb4` e uma conta de banco exclusiva para a aplicação.
-2. Faça backup do banco existente. Aplique `family-schema.sql`, `admin-schema.sql` e `rest-schema.sql`, nessa ordem, com uma conta autorizada a criar tabelas. No Windows, uma opção para cada arquivo é `Get-Content -Raw -Encoding UTF8 family-schema.sql | mysql --default-character-set=utf8mb4 -u SEU_USUARIO -p conecta60`; substitua o nome do arquivo para aplicar os demais esquemas e digite a senha diretamente no terminal quando solicitada. Para a execução diária, use uma conta com apenas os privilégios necessários de leitura, inserção, atualização e exclusão nas tabelas do módulo.
+2. Faça backup do banco existente. Aplique `database\family-schema.sql`, `database\admin-schema.sql` e `database\rest-schema.sql`, nessa ordem, com uma conta autorizada a criar tabelas. No Windows, uma opção para cada arquivo é `Get-Content -Raw -Encoding UTF8 database\family-schema.sql | mysql --default-character-set=utf8mb4 -u SEU_USUARIO -p conecta60`; substitua o nome do arquivo para aplicar os demais esquemas e digite a senha diretamente no terminal quando solicitada. Para a execução diária, use uma conta com apenas os privilégios necessários de leitura, inserção, atualização e exclusão nas tabelas do módulo.
 3. Execute `npm install`. Configure `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` e `DB_PASSWORD` no ambiente. Para não exibir a senha ao digitá-la no PowerShell:
 
 ```powershell

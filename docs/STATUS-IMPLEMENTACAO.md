@@ -14,7 +14,7 @@
 ├── youtube-player.js                 ✅ [Componente de renderização]
 ├── README-VIDEOS.md                  ✅ [Guia rápido de uso]
 ├── TUTORIAL-VIDEOS-YOUTUBE.md        ✅ [Documentação técnica completa]
-├── EXEMPLO-INTEGRACAO-VIDEOS.js      ✅ [Exemplos prontos para copiar]
+├── ../examples/EXEMPLO-INTEGRACAO-VIDEOS.js      ✅ [Exemplos prontos para copiar]
 ├── IMPLEMENTACAO-VIDEOS-YOUTUBE.md   ✅ [Resumo técnico]
 └── 📂 tests/
     └── youtube-videos.test.js        ✅ [Suite de testes]
@@ -45,7 +45,7 @@
 
 ### 1️⃣ INTEGRAR AO APP.JS (5-10 minutos)
 
-Consulte `EXEMPLO-INTEGRACAO-VIDEOS.js` para adicionar:
+Consulte `../examples/EXEMPLO-INTEGRACAO-VIDEOS.js` para adicionar:
 - 1 linha de state: `selectedVideo: null`
 - 1 linha na renderização: `state.screen === 'videos' ? videosPage() : ...`
 - 1 função: `videosPage()`
@@ -84,12 +84,12 @@ Edite `youtube-tutorials.js` e adicione novos objetos:
 
 ### Comece por aqui:
 1. **README-VIDEOS.md** - Guia rápido (5 min)
-2. **EXEMPLO-INTEGRACAO-VIDEOS.js** - Código pronto (10 min)
+2. **../examples/EXEMPLO-INTEGRACAO-VIDEOS.js** - Código pronto (10 min)
 3. **TUTORIAL-VIDEOS-YOUTUBE.md** - Referência técnica
 
 ### Para referência rápida:
 - Como adicionar vídeos → README-VIDEOS.md ou TUTORIAL-VIDEOS-YOUTUBE.md
-- Como integrar ao app → EXEMPLO-INTEGRACAO-VIDEOS.js
+- Como integrar ao app → ../examples/EXEMPLO-INTEGRACAO-VIDEOS.js
 - Funções disponíveis → youtube-player.js (linhas comentadas)
 
 ---
@@ -199,7 +199,7 @@ const html = window.YouTubePlayer.renderVideosPage(
 Antes de usar em produção:
 
 - [ ] Ler documentação (README-VIDEOS.md)
-- [ ] Integrar ao app.js (EXEMPLO-INTEGRACAO-VIDEOS.js)
+- [ ] Integrar ao app.js (../examples/EXEMPLO-INTEGRACAO-VIDEOS.js)
 - [ ] Testar no navegador
 - [ ] Testar em mobile
 - [ ] Testar busca e filtros
@@ -217,7 +217,7 @@ Antes de usar em produção:
 R: Abra `youtube-tutorials.js`, copie um objeto existente, modifique os dados e salve.
 
 **P: Como integro ao app.js?**
-R: Veja `EXEMPLO-INTEGRACAO-VIDEOS.js` para código pronto para copiar.
+R: Veja `../examples/EXEMPLO-INTEGRACAO-VIDEOS.js` para código pronto para copiar.
 
 **P: Como faço para buscar vídeos?**
 R: Use `window.YouTubePlayer.searchVideos(videos, 'termo')`
@@ -285,7 +285,7 @@ console.log(video.title);
 const html = window.YouTubePlayer.renderVideoList(window.YOUTUBE_TUTORIALS);
 
 // 4. Integrar ao app.js
-// Veja EXEMPLO-INTEGRACAO-VIDEOS.js
+// Veja ../examples/EXEMPLO-INTEGRACAO-VIDEOS.js
 ```
 
 ---
@@ -295,7 +295,7 @@ const html = window.YouTubePlayer.renderVideoList(window.YOUTUBE_TUTORIALS);
 Dúvidas? Consulte:
 1. `README-VIDEOS.md` - Guia rápido
 2. `TUTORIAL-VIDEOS-YOUTUBE.md` - Documentação
-3. `EXEMPLO-INTEGRACAO-VIDEOS.js` - Exemplos
+3. `../examples/EXEMPLO-INTEGRACAO-VIDEOS.js` - Exemplos
 4. `youtube-player.js` - Funções disponíveis
 
 ---

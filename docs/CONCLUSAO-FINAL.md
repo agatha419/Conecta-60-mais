@@ -31,7 +31,7 @@
 1. **STATUS-IMPLEMENTACAO.md** - Resumo executivo
 2. **README-VIDEOS.md** - Guia de uso rápido
 3. **TUTORIAL-VIDEOS-YOUTUBE.md** - Referência técnica
-4. **EXEMPLO-INTEGRACAO-VIDEOS.js** - Código pronto para integrar
+4. **../examples/EXEMPLO-INTEGRACAO-VIDEOS.js** - Código pronto para integrar
 5. **IMPLEMENTACAO-VIDEOS-YOUTUBE.md** - Relatório detalhado
 6. **INDICE-DOCUMENTACAO.md** - Índice de todos os documentos
 
@@ -114,7 +114,7 @@ const html = window.YouTubePlayer.renderVideoList(window.YOUTUBE_TUTORIALS);
 ```
 
 ### Opção 2: Integração Completa (5 minutos)
-1. Abra `EXEMPLO-INTEGRACAO-VIDEOS.js`
+1. Abra `../examples/EXEMPLO-INTEGRACAO-VIDEOS.js`
 2. Copie as 5 mudanças para `app.js`
 3. Recarregue o app
 4. Clique em "Vídeos"
@@ -135,7 +135,7 @@ conecta 60 mais/
 ├── 📄 STATUS-IMPLEMENTACAO.md ........... ⭐ COMECE AQUI
 ├── 📄 README-VIDEOS.md ................ Guia rápido
 ├── 📄 TUTORIAL-VIDEOS-YOUTUBE.md ..... Referência
-├── 📄 EXEMPLO-INTEGRACAO-VIDEOS.js ... Código pronto
+├── 📄 ../examples/EXEMPLO-INTEGRACAO-VIDEOS.js ... Código pronto
 ├── 📄 IMPLEMENTACAO-VIDEOS-YOUTUBE.md  Relatório
 ├── 📄 INDICE-DOCUMENTACAO.md ......... Índice
 │
@@ -309,7 +309,7 @@ Edite `youtube-tutorials.js`:
 |---|---|
 | Resumo executivo | STATUS-IMPLEMENTACAO.md |
 | Como usar | README-VIDEOS.md |
-| Integração ao app | EXEMPLO-INTEGRACAO-VIDEOS.js |
+| Integração ao app | ../examples/EXEMPLO-INTEGRACAO-VIDEOS.js |
 | Referência técnica | TUTORIAL-VIDEOS-YOUTUBE.md |
 | Relatório completo | IMPLEMENTACAO-VIDEOS-YOUTUBE.md |
 | Índice de tudo | INDICE-DOCUMENTACAO.md |
@@ -331,7 +331,7 @@ console.log('Primeiro vídeo:', video.title);
 const html = window.YouTubePlayer.renderVideoList(window.YOUTUBE_TUTORIALS);
 
 // 4. Integrar ao app
-// Veja EXEMPLO-INTEGRACAO-VIDEOS.js
+// Veja ../examples/EXEMPLO-INTEGRACAO-VIDEOS.js
 ```
 
 ---
@@ -342,7 +342,7 @@ Dúvidas? Consulte:
 1. `STATUS-IMPLEMENTACAO.md` - Resumo
 2. `README-VIDEOS.md` - Guia rápido
 3. `TUTORIAL-VIDEOS-YOUTUBE.md` - Referência
-4. `EXEMPLO-INTEGRACAO-VIDEOS.js` - Código
+4. `../examples/EXEMPLO-INTEGRACAO-VIDEOS.js` - Código
 5. `tests/youtube-videos.test.js` - Testes
 
 ---

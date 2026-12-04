@@ -73,7 +73,7 @@ const videosFaceis = window.YouTubePlayer.filterVideosByCategory(
 - Boas práticas
 - Troubleshooting
 
-### 5. `EXEMPLO-INTEGRACAO-VIDEOS.js`
+### 5. `../examples/EXEMPLO-INTEGRACAO-VIDEOS.js`
 **Descrição**: Exemplo de como integrar vídeos ao `app.js`.
 
 **Contém**:
@@ -111,7 +111,7 @@ console.log('Resultados da busca:', videos);
 ### Passo 3: Integrar ao App (Próximo Passo)
 
 1. Abra `app.js`
-2. Consulte `EXEMPLO-INTEGRACAO-VIDEOS.js` para ver como integrar
+2. Consulte `../examples/EXEMPLO-INTEGRACAO-VIDEOS.js` para ver como integrar
 3. Adicione um botão "Vídeos" ao menu
 4. Implemente a rota `state.screen === 'videos'`
 
@@ -244,7 +244,7 @@ Edite as classes CSS:
 
 Se encontrar problemas ou tiver dúvidas:
 1. Leia `TUTORIAL-VIDEOS-YOUTUBE.md`
-2. Consulte `EXEMPLO-INTEGRACAO-VIDEOS.js`
+2. Consulte `../examples/EXEMPLO-INTEGRACAO-VIDEOS.js`
 3. Verifique o console do navegador para erros
 4. Entre em contato com a equipe de desenvolvimento
 

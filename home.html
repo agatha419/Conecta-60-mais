@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Conecta 60+ - Conectando pessoas, experiências e possibilidades">
+    <meta name="theme-color" content="#0066cc">
+    <title>Conecta 60+ - Home</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #0066cc;
+            --light-blue: #e8f4ff;
+            --white: #ffffff;
+            --dark-gray: #333333;
+            --medium-gray: #666666;
+            --accent-green: #2d9d78;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-gray);
+            background-color: var(--white);
+            margin: 0;
+            padding: 0;
+        }
+
+        /* ========== SIDEBAR NAVIGATION ========== */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 200px;
+            height: 100vh;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #0052a3 100%);
+            padding: 2rem 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            z-index: 999;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo-sidebar {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--white);
+            text-align: center;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .logo-sidebar .plus {
+            color: #ffcc00;
+            font-weight: 900;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            flex: 1;
+        }
+
+        .nav-link {
+            padding: 1rem;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-link span {
+            font-size: 1.5rem;
+        }
+
+        .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            border-color: #ffcc00;
+            transform: translateX(5px);
+        }
+
+        .nav-link.active {
+            background-color: #ffcc00;
+            color: var(--primary-blue);
+        }
+
+        .nav-link.active span {
+            color: var(--primary-blue);
+        }
+
+        /* ========== MAIN CONTENT ========== */
+        main {
+            margin-left: 200px;
+            padding: 2rem;
+            min-height: 100vh;
+        }
+
+        /* ========== HERO SECTION ========== */
+        .hero {
+            background: linear-gradient(135deg, #f0f7ff 0%, #e8f4ff 100%);
+            padding: 4rem 2rem;
+            text-align: center;
+            border-radius: 15px;
+            margin-bottom: 3rem;
+            border: 2px solid var(--primary-blue);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .hero .plus {
+            color: #ffcc00;
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            color: var(--accent-green);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .hero .description {
+            font-size: 1.1rem;
+            color: var(--dark-gray);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ========== SECTIONS ========== */
+        section {
+            margin-bottom: 3rem;
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 102, 204, 0.1);
+        }
+
+        section h2 {
+            font-size: 2rem;
+            color: var(--primary-blue);
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        section h3 {
+            font-size: 1.3rem;
+            color: var(--accent-green);
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        section p {
+            font-size: 1.05rem;
+            color: var(--dark-gray);
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        /* ========== CARDS GRID ========== */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: linear-gradient(135deg, #f0f7ff 0%, #e8f4ff 100%);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary-blue);
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 102, 204, 0.2);
+        }
+
+        .card h4 {
+            color: var(--primary-blue);
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            color: var(--medium-gray);
+            line-height: 1.6;
+        }
+
+        /* ========== ESSENCE BOX ========== */
+        .essence-box {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #0052a3 100%);
+            color: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .essence-box p {
+            font-size: 1.1rem;
+            font-style: italic;
+            line-height: 1.8;
+            color: var(--white);
+            margin: 1rem 0;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 1024px) {
+            .sidebar {
+                width: 150px;
+                padding: 1.5rem 0.8rem;
+            }
+
+            .logo-sidebar {
+                font-size: 1.2rem;
+            }
+
+            .nav-link {
+                font-size: 0.85rem;
+                padding: 0.8rem;
+            }
+
+            .nav-link span {
+                font-size: 1.3rem;
+            }
+
+            main {
+                margin-left: 150px;
+                padding: 1.5rem;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                position: fixed;
+                left: -200px;
+                width: 200px;
+                transition: left 0.3s;
+                z-index: 1000;
+            }
+
+            .sidebar.active {
+                left: 0;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            main {
+                margin-left: 0;
+                padding: 1rem;
+            }
+
+            .hero {
+                padding: 2rem 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1rem;
+            }
+
+            .hero .description {
+                font-size: 1rem;
+            }
+
+            section {
+                padding: 1.5rem;
+            }
+
+            section h2 {
+                font-size: 1.5rem;
+            }
+
+            section h3 {
+                font-size: 1.1rem;
+            }
+
+            section p {
+                font-size: 0.95rem;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+
+            section h2 {
+                font-size: 1.2rem;
+            }
+
+            .card h4 {
+                font-size: 1rem;
+            }
+        }
+
+        /* Menu toggle button (mobile) */
+        .menu-toggle {
+            display: none;
+            position: fixed;
+            top: 1rem;
+            left: 1rem;
+            z-index: 1001;
+            background: var(--primary-blue);
+            color: var(--white);
+            border: none;
+            padding: 0.8rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        /* ========== ACCESSIBILITY ========== */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        .nav-link:focus {
+            outline: 3px solid #ffcc00;
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+    <!-- ========== SIDEBAR ========== -->
+    <aside class="sidebar" id="sidebar">
+        <div class="logo-sidebar">
+            Conecta <span class="plus">60+</span>
+        </div>
+        
+        <nav class="nav-links">
+            <a href="home.html" class="nav-link active">
+                <span>🏠</span>
+                Início
+            </a>
+            <a href="tutoriais.html" class="nav-link">
+                <span>📚</span>
+                Tutoriais
+            </a>
+            <a href="assistente.html" class="nav-link">
+                <span>🤖</span>
+                Assistente IA
+            </a>
+            <a href="conta.html" class="nav-link">
+                <span>👤</span>
+                Minha Conta
+            </a>
+        </nav>
+    </aside>
+
+    <!-- ========== MENU TOGGLE (Mobile) ========== -->
+    <button class="menu-toggle" id="menuToggle">☰ Menu</button>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <main>
+        <!-- ========== HERO SECTION ========== -->
+        <section class="hero">
+            <h1>Conecta <span class="plus">60+</span></h1>
+            <p class="subtitle">Conectando pessoas, experiências e possibilidades.</p>
+            <p class="description">
+                O <strong>Conecta 60+</strong> é uma iniciativa criada para aproximar pessoas com 60 anos ou mais, 
+                proporcionando oportunidades de convivência, aprendizado, troca de experiências e participação ativa na sociedade.
+            </p>
+            <p class="description">
+                Mais do que um projeto, o Conecta 60+ é um espaço de <strong>conexão, acolhimento e valorização</strong> 
+                da pessoa idosa, reconhecendo que envelhecer também é descobrir novas possibilidades, construir amizades, 
+                compartilhar conhecimentos e viver novas experiências.
+            </p>
+        </section>
+
+        <!-- ========== ABOUT SECTION ========== -->
+        <section id="sobre">
+            <h2>Sobre o Conecta 60+</h2>
+            <p>
+                O Conecta 60+ é uma iniciativa dedicada a aproximar pessoas com 60 anos ou mais, 
+                criando oportunidades genuínas de convivência, aprendizado e troca de experiências.
+            </p>
+            <p>
+                Acreditamos que cada pessoa idosa carrega consigo uma riqueza de histórias, conhecimentos 
+                e experiências que merecem ser valorizadas e compartilhadas com a comunidade.
+            </p>
+            <p>
+                Nosso compromisso é criar um espaço seguro, acolhedor e inclusivo onde pessoas 60+ 
+                possam continuar aprendendo, se conectando e vivendo experiências significativas.
+            </p>
+
+            <div class="essence-box">
+                <p>
+                    "Acreditamos que a idade não limita possibilidades. Cada pessoa carrega uma história, 
+                    conhecimentos e sonhos que merecem ser valorizados."
+                </p>
+                <p>
+                    💡 O Conecta 60+ nasce para mostrar que sempre é tempo de aprender, compartilhar, 
+                    se conectar e viver novas experiências.
+                </p>
+                <p style="margin-top: 1.5rem; font-weight: 600;">
+                    <strong>Porque a vida continua cheia de possibilidades depois dos 60!</strong>
+                </p>
+            </div>
+        </section>
+
+        <!-- ========== OBJECTIVES SECTION ========== -->
+        <section id="objetivos">
+            <h2>Qual é o Nosso Objetivo?</h2>
+            <p>
+                Promover o <strong>envelhecimento ativo e saudável</strong>, fortalecendo os vínculos sociais, 
+                incentivando a autonomia, a inclusão digital, o aprendizado contínuo e a participação 
+                da pessoa idosa na comunidade.
+            </p>
+            <p>
+                Queremos que cada participante sinta-se valorizado, pertencente a uma comunidade acolhedora 
+                e tenha acesso a oportunidades que enriqueçam sua vida de forma holística.
+            </p>
+        </section>
+
+        <!-- ========== OFFERS SECTION ========== -->
+        <section id="oferecemos">
+            <h2>O que o Conecta 60+ Oferece?</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <h4>🤝 Conexão e Convivência</h4>
+                    <p>
+                        Oportunidades para conhecer pessoas, fazer amizades genuínas e fortalecer vínculos 
+                        sociais com outras pessoas que compartilham seus interesses.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h4>💻 Inclusão Digital</h4>
+                    <p>
+                        Incentivo ao uso da tecnologia, celulares, aplicativos e ferramentas digitais, 
+                        ajudando você a se manter conectado e atualizado no mundo digital.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h4>📚 Aprendizado</h4>
+                    <p>
+                        Atividades, oficinas, palestras e experiências educativas que estimulam novos 
+                        conhecimentos e mantêm sua mente ativa e engajada.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h4>❤️ Bem-estar e Qualidade de Vida</h4>
+                    <p>
+                        Ações que incentivam o cuidado integral com a saúde física, mental e emocional, 
+                        promovendo um envelhecimento mais saudável e feliz.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h4>⭐ Protagonismo 60+</h4>
+                    <p>
+                        Valorização de suas histórias, experiências, talentos e conhecimentos, reconhecendo 
+                        seu papel importante na sociedade.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h4>🌍 Participação Social</h4>
+                    <p>
+                        Incentivo à integração e à construção de uma sociedade mais inclusiva, respeitosa 
+                        e consciente das contribuições da pessoa idosa.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== TARGET AUDIENCE SECTION ========== -->
+        <section id="para-quem">
+            <h2>Para Quem é o Conecta 60+?</h2>
+            <p style="font-size: 1.15rem; font-weight: 600; text-align: center;">
+                Para <strong>todas as pessoas com 60 anos ou mais</strong> que desejam:
+            </p>
+            <p style="text-align: center; font-size: 1.1rem; line-height: 2;">
+                ✓ Aprender e se atualizar <br>
+                ✓ Compartilhar experiências e conhecimentos <br>
+                ✓ Fazer novas amizades <br>
+                ✓ Descobrir oportunidades <br>
+                ✓ Continuar participando ativamente da sociedade <br>
+                ✓ Viver com propósito, alegria e conexão
+            </p>
+        </section>
+    </main>
+
+    <script>
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const sidebar = document.getElementById('sidebar');
+
+        if (menuToggle) {
+            menuToggle.addEventListener('click', () => {
+                sidebar.classList.toggle('active');
+            });
+        }
+
+        // Close sidebar when clicking on a link (mobile)
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                sidebar.classList.remove('active');
+            });
+        });
+
+        // Set active nav link
+        const currentPage = window.location.pathname.split('/').pop() || 'home.html';
+        document.querySelectorAll('.nav-link').forEach(link => {
+            if (link.getAttribute('href') === currentPage) {
+                link.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Assistente de IA - Conecta 60+">
+    <meta name="theme-color" content="#0066cc">
+    <title>Assistente de IA - Conecta 60+</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #0066cc;
+            --light-blue: #e8f4ff;
+            --white: #ffffff;
+            --dark-gray: #333333;
+            --medium-gray: #666666;
+            --accent-green: #2d9d78;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-gray);
+            background-color: var(--white);
+            margin: 0;
+            padding: 0;
+        }
+
+        /* ========== SIDEBAR NAVIGATION ========== */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 200px;
+            height: 100vh;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #0052a3 100%);
+            padding: 2rem 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            z-index: 999;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo-sidebar {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--white);
+            text-align: center;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .logo-sidebar .plus {
+            color: #ffcc00;
+            font-weight: 900;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            flex: 1;
+        }
+
+        .nav-link {
+            padding: 1rem;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-link span {
+            font-size: 1.5rem;
+        }
+
+        .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            border-color: #ffcc00;
+            transform: translateX(5px);
+        }
+
+        .nav-link.active {
+            background-color: #ffcc00;
+            color: var(--primary-blue);
+        }
+
+        .nav-link.active span {
+            color: var(--primary-blue);
+        }
+
+        /* ========== MAIN CONTENT ========== */
+        main {
+            margin-left: 200px;
+            padding: 2rem;
+            min-height: 100vh;
+            background-color: var(--light-blue);
+        }
+
+        /* ========== HEADER ========== */
+        .page-header {
+            background: linear-gradient(135deg, #ff9500 0%, #ff7700 100%);
+            color: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 800;
+        }
+
+        .page-header p {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* ========== CHAT CONTAINER ========== */
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            height: calc(100vh - 350px);
+            background: var(--white);
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 102, 204, 0.1);
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .message {
+            display: flex;
+            gap: 1rem;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .message.user {
+            justify-content: flex-end;
+        }
+
+        .message-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .message-avatar.bot {
+            background-color: var(--primary-blue);
+            color: var(--white);
+        }
+
+        .message-avatar.user {
+            background-color: var(--accent-green);
+            color: var(--white);
+        }
+
+        .message-content {
+            max-width: 70%;
+            padding: 1rem 1.5rem;
+            border-radius: 15px;
+            word-wrap: break-word;
+        }
+
+        .message.bot .message-content {
+            background-color: #f0f7ff;
+            color: var(--dark-gray);
+            border-left: 4px solid var(--primary-blue);
+        }
+
+        .message.user .message-content {
+            background-color: var(--accent-green);
+            color: var(--white);
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ========== CHAT INPUT ========== */
+        .chat-input-area {
+            padding: 1.5rem;
+            border-top: 2px solid #e0e0e0;
+            background: var(--white);
+            display: flex;
+            gap: 1rem;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 0.5rem;
+            flex: 1;
+        }
+
+        #chatInput {
+            flex: 1;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: border-color 0.3s;
+        }
+
+        #chatInput:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+        }
+
+        .send-btn {
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, #ff9500 0%, #ff7700 100%);
+            color: var(--white);
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .send-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 149, 0, 0.3);
+        }
+
+        .send-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* ========== QUICK ACTIONS ========== */
+        .quick-actions {
+            padding: 2rem;
+            background: var(--white);
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 102, 204, 0.1);
+        }
+
+        .quick-actions h2 {
+            color: var(--primary-blue);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .action-btn {
+            padding: 1rem;
+            background-color: #f0f7ff;
+            border: 2px solid var(--primary-blue);
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--primary-blue);
+            transition: all 0.3s;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        .action-btn:hover {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 1024px) {
+            .sidebar {
+                width: 150px;
+                padding: 1.5rem 0.8rem;
+            }
+
+            .nav-link {
+                font-size: 0.85rem;
+                padding: 0.8rem;
+            }
+
+            .nav-link span {
+                font-size: 1.3rem;
+            }
+
+            main {
+                margin-left: 150px;
+                padding: 1.5rem;
+            }
+
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .message-content {
+                max-width: 80%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                position: fixed;
+                left: -200px;
+                width: 200px;
+                transition: left 0.3s;
+            }
+
+            .sidebar.active {
+                left: 0;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            main {
+                margin-left: 0;
+                padding: 1rem;
+            }
+
+            .chat-container {
+                height: calc(100vh - 300px);
+            }
+
+            .page-header h1 {
+                font-size: 1.5rem;
+            }
+
+            .message-content {
+                max-width: 85%;
+            }
+
+            .chat-messages {
+                padding: 1rem;
+            }
+
+            .actions-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .menu-toggle {
+            display: none;
+            position: fixed;
+            top: 1rem;
+            left: 1rem;
+            z-index: 1001;
+            background: #ff9500;
+            color: var(--white);
+            border: none;
+            padding: 0.8rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .nav-link:focus {
+            outline: 3px solid #ffcc00;
+            outline-offset: 2px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem 2rem;
+            color: var(--medium-gray);
+        }
+
+        .empty-state-emoji {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- ========== SIDEBAR ========== -->
+    <aside class="sidebar" id="sidebar">
+        <div class="logo-sidebar">
+            Conecta <span class="plus">60+</span>
+        </div>
+        
+        <nav class="nav-links">
+            <a href="home.html" class="nav-link">
+                <span>🏠</span>
+                Início
+            </a>
+            <a href="tutoriais.html" class="nav-link">
+                <span>📚</span>
+                Tutoriais
+            </a>
+            <a href="assistente.html" class="nav-link active">
+                <span>🤖</span>
+                Assistente IA
+            </a>
+            <a href="conta.html" class="nav-link">
+                <span>👤</span>
+                Minha Conta
+            </a>
+        </nav>
+    </aside>
+
+    <!-- ========== MENU TOGGLE (Mobile) ========== -->
+    <button class="menu-toggle" id="menuToggle">☰ Menu</button>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <main>
+        <div class="page-header">
+            <h1>🤖 Assistente de IA</h1>
+            <p>Faça suas perguntas e receba respostas úteis e personalizadas</p>
+        </div>
+
+        <!-- ========== CHAT ========== -->
+        <div class="chat-container">
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bot">
+                    <div class="message-avatar bot">🤖</div>
+                    <div class="message-content">
+                        Olá! 👋 Sou seu assistente de IA do Conecta 60+. Estou aqui para ajudá-lo com suas dúvidas sobre tecnologia, bem-estar, e muito mais. Como posso ajudá-lo hoje?
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-input-area">
+                <div class="input-group">
+                    <input 
+                        type="text" 
+                        id="chatInput" 
+                        placeholder="Digite sua pergunta aqui..." 
+                        onkeypress="handleKeyPress(event)"
+                    >
+                    <button class="send-btn" onclick="sendMessage()">Enviar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== QUICK ACTIONS ========== -->
+        <div class="quick-actions">
+            <h2>Perguntas Comuns:</h2>
+            <div class="actions-grid">
+                <button class="action-btn" onclick="askQuestion('Como uso o WhatsApp?')">
+                    Como usar WhatsApp?
+                </button>
+                <button class="action-btn" onclick="askQuestion('Como proteger minha senha?')">
+                    Proteger minha senha
+                </button>
+                <button class="action-btn" onclick="askQuestion('Como fazer uma videochamada?')">
+                    Fazer videochamada
+                </button>
+                <button class="action-btn" onclick="askQuestion('Quais são os benefícios do exercício físico?')">
+                    Benefícios do exercício
+                </button>
+                <button class="action-btn" onclick="askQuestion('Como dormir melhor?')">
+                    Dormir melhor
+                </button>
+                <button class="action-btn" onclick="askQuestion('Como fazer novas amizades?')">
+                    Fazer novas amizades
+                </button>
+                <button class="action-btn" onclick="askQuestion('Como criar um email?')">
+                    Criar email
+                </button>
+                <button class="action-btn" onclick="askQuestion('Como usar o Facebook?')">
+                    Usar Facebook
+                </button>
+                <button class="action-btn" onclick="askQuestion('Como fazer uma boa busca no Google?')">
+                    Buscar no Google
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const respostas = {
+            'whatsapp': 'O WhatsApp é um aplicativo de mensagens super útil! 📱\n\n✅ Como usar:\n1. Baixe na App Store ou Google Play\n2. Abra e permita acesso aos seus contatos\n3. Digite seu número\n4. Pronto! Já pode conversar com amigos e família\n\n💡 Dica: Use o ícone de câmera para videochamadas!',
+            'senha': 'Dicas importantes para proteger suas contas: 🔐\n\n✅ Crie senhas fortes:\n• Misture letras MAIÚSCULAS e minúsculas\n• Adicione números (Ex: 2024)\n• Inclua símbolos (Ex: @, #, !)\n• Mínimo 8 caracteres\n\n✅ Nunca compartilhe sua senha com ninguém!\n\n✅ Ative verificação em 2 etapas quando possível\n\n✅ Mude sua senha a cada 3 meses',
+            'videochamada': 'Ótimo! Fazer videochamadas é fácil! 📹\n\n✅ Opções disponíveis:\n• WhatsApp - toque no ícone 📷\n• Facebook - clique em "Chamar"\n• Google Meet - acesse meet.google.com\n• Skype - download grátis\n\n💡 Dica: Certifique-se que tem boa iluminação e estabilidade de internet',
+            'exercício': 'Exercitar-se traz muitos benefícios! 💪\n\n✅ Benefícios para sua saúde:\n• Fortalece músculos e ossos\n• Melhora a saúde do coração\n• Aumenta energia e disposição\n• Melhora o sono e o humor\n• Reduz riscos de doenças\n\n✅ Recomendação:\n• 30 minutos de atividade diária\n• Pode ser caminhada, natação, dança!\n\n💡 Consulte seu médico antes de começar',
+            'dormir': 'Dormir bem é essencial! 😴\n\n✅ Dicas para dormir melhor:\n• Deite sempre no mesmo horário\n• Evite café, chá e açúcar à noite\n• Desligue celular 1 hora antes\n• Crie um ambiente tranquilo e escuro\n• Leia ou relaxe antes de dormir\n• Exercite-se durante o dia\n• Evite refeições pesadas à noite\n\n💡 Se a insônia persistir, procure um médico',
+            'amizades': 'Fazer novas amizades é maravilhoso! 👫\n\n✅ Dicas para conhecer pessoas:\n• Participe de grupos e atividades\n• Seja genuíno e ouça os outros\n• Participe de eventos comunitários\n• Encontre pessoas com mesmos interesses\n• Seja amigável e aberto\n• Compartilhe suas histórias\n\n✅ No Conecta 60+ você tem várias oportunidades de conexão! 🎉',
+            'email': 'Email é fácil e útil! 📧\n\n✅ Para criar:\n1. Acesse gmail.com\n2. Clique em "Criar uma conta"\n3. Preencha nome e crie uma senha forte\n4. Pronto! Já pode enviar mensagens\n\n✅ Dicas:\n• Organize seus emails em pastas\n• Use a função de pesquisa\n• Fique atento aos emails de phishing\n\n💡 Veja nosso tutorial completo na seção Tutoriais',
+            'facebook': 'Facebook é ótimo para se conectar! 👍\n\n✅ Passo a passo:\n1. Acesse facebook.com\n2. Clique em "Criar nova conta"\n3. Preencha seus dados\n4. Procure amigos e família\n5. Comece a compartilhar!\n\n✅ Dicas:\n• Compartilhe suas fotos\n• Comente nas postagens de amigos\n• Junte-se a grupos de interesse\n\n💡 Veja nosso tutorial para iniciantes',
+            'google': 'Google é o maior buscador do mundo! 🔍\n\n✅ Como fazer buscas eficientes:\n1. Digite sua pergunta normalmente\n2. Pressione ENTER ou clique em Pesquisar\n3. Veja os resultados\n\n✅ Dicas avançadas:\n• Use aspas para frases exatas: "receita de bolo"\n• Use - para excluir: receita -chocolate\n• Use site: para buscar em um site: receita site:bbc.com\n\n💡 Seja específico em suas buscas para melhores resultados',
+            'default': 'Ótima pergunta! 👋\n\nEstou aqui para ajudar com:\n✅ Tecnologia e Apps\n✅ Bem-estar e Saúde\n✅ Dicas de Segurança\n✅ Conexões e Amizades\n✅ Educação Digital\n\nTente uma das perguntas sugeridas abaixo ou continue conversando comigo! 😊'
+        };
+
+        function enviarMensagem(texto) {
+            const chatMessages = document.getElementById('chatMessages');
+            
+            // Mensagem do usuário
+            const userMessage = document.createElement('div');
+            userMessage.className = 'message user';
+            userMessage.innerHTML = `
+                <div class="message-content">${texto}</div>
+                <div class="message-avatar user">👤</div>
+            `;
+            chatMessages.appendChild(userMessage);
+
+            // Buscar resposta
+            let resposta = respostas.default;
+            const textoLower = texto.toLowerCase();
+            
+            if (textoLower.includes('whatsapp')) {
+                resposta = respostas.whatsapp;
+            } else if (textoLower.includes('senha') || textoLower.includes('segurança')) {
+                resposta = respostas.senha;
+            } else if (textoLower.includes('videochamada') || textoLower.includes('video') || textoLower.includes('chamada')) {
+                resposta = respostas.videochamada;
+            } else if (textoLower.includes('exercício') || textoLower.includes('exercicio') || textoLower.includes('saúde') || textoLower.includes('saude')) {
+                resposta = respostas.exercício;
+            } else if (textoLower.includes('dormir') || textoLower.includes('sono') || textoLower.includes('insônia')) {
+                resposta = respostas.dormir;
+            } else if (textoLower.includes('amizade') || textoLower.includes('amigo') || textoLower.includes('amigos')) {
+                resposta = respostas.amizades;
+            } else if (textoLower.includes('email') || textoLower.includes('gmail')) {
+                resposta = respostas.email;
+            } else if (textoLower.includes('facebook')) {
+                resposta = respostas.facebook;
+            } else if (textoLower.includes('google') || textoLower.includes('buscar') || textoLower.includes('pesquisa')) {
+                resposta = respostas.google;
+            }
+
+            // Simular delay de resposta
+            setTimeout(() => {
+                const botMessage = document.createElement('div');
+                botMessage.className = 'message bot';
+                botMessage.innerHTML = `
+                    <div class="message-avatar bot">🤖</div>
+                    <div class="message-content">${resposta.replace(/\n/g, '<br>')}</div>
+                `;
+                chatMessages.appendChild(botMessage);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }, 500);
+
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            if (input.value.trim()) {
+                enviarMensagem(input.value);
+                input.value = '';
+            }
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        function askQuestion(pergunta) {
+            document.getElementById('chatInput').value = pergunta;
+            sendMessage();
+        }
+
+        // Mobile menu
+        const menuToggle = document.getElementById('menuToggle');
+        const sidebar = document.getElementById('sidebar');
+
+        if (menuToggle) {
+            menuToggle.addEventListener('click', () => {
+                sidebar.classList.toggle('active');
+            });
+        }
+
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                sidebar.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>

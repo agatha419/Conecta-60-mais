@@ -25,7 +25,7 @@ Permitir que usuários do Conecta 60+ (especialmente idosos de 60+) aprendam com
 | `youtube-player.js` | Componente de renderização | 180 |
 | `README-VIDEOS.md` | Guia rápido de uso | 250 |
 | `TUTORIAL-VIDEOS-YOUTUBE.md` | Documentação completa | 200 |
-| `EXEMPLO-INTEGRACAO-VIDEOS.js` | Exemplos de integração | 180 |
+| `../examples/EXEMPLO-INTEGRACAO-VIDEOS.js` | Exemplos de integração | 180 |
 | `tests/youtube-videos.test.js` | Testes de funcionalidade | 300 |
 | `IMPLEMENTACAO-VIDEOS-YOUTUBE.md` | Este arquivo | - |
 
@@ -166,7 +166,7 @@ if (action === 'video-select' && window.YOUTUBE_TUTORIALS) {
 }
 ```
 
-**Veja `EXEMPLO-INTEGRACAO-VIDEOS.js` para código completo!**
+**Veja `../examples/EXEMPLO-INTEGRACAO-VIDEOS.js` para código completo!**
 
 ## 📚 Documentação
 
@@ -182,7 +182,7 @@ if (action === 'video-select' && window.YOUTUBE_TUTORIALS) {
 - Funções disponíveis
 - Boas práticas
 
-### EXEMPLO-INTEGRACAO-VIDEOS.js
+### ../examples/EXEMPLO-INTEGRACAO-VIDEOS.js
 - Código pronto para copiar/colar
 - Exemplos de integração
 - Handler de ações
@@ -343,7 +343,7 @@ document.getElementById('container').innerHTML = html;
 ### Se tiver dúvidas:
 1. Consulte `README-VIDEOS.md`
 2. Veja `TUTORIAL-VIDEOS-YOUTUBE.md`
-3. Copie exemplos de `EXEMPLO-INTEGRACAO-VIDEOS.js`
+3. Copie exemplos de `../examples/EXEMPLO-INTEGRACAO-VIDEOS.js`
 4. Execute testes em `tests/youtube-videos.test.js`
 
 ---

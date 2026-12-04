@@ -1,0 +1,18 @@
+{
+  "explorer.compactFolders": true,
+  "explorer.fileNesting.enabled": true,
+  "explorer.fileNesting.expand": false,
+  "explorer.fileNesting.patterns": {
+    "firebase-client.js": "firebase.bundle.js",
+    "family-server.js": "family.js",
+    "admin-setup.js": "admin-seed.js,admin-router.js,admin.js,admin.html",
+    "rest-migrate.js": "rest-store.js",
+    "landing-page.html": "landing-script.js,landing-styles.css",
+    "index.html": "app.js,styles.css,catalog.js,tutorials.js",
+    "package.json": "package-lock.json",
+    "README.md": "API.md"
+  },
+  "files.exclude": {
+    "**/node_modules": true
+  }
+}

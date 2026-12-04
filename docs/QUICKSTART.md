@@ -19,7 +19,7 @@ const html = window.YouTubePlayer.renderVideoList(window.YOUTUBE_TUTORIALS);
 ```
 
 ### Como Integrar (5 min)
-1. Abra: `EXEMPLO-INTEGRACAO-VIDEOS.js`
+1. Abra: `../examples/EXEMPLO-INTEGRACAO-VIDEOS.js`
 2. Copie: 5 mudanças para `app.js`
 3. Recarregue o app
 4. Clique em "Vídeos"
@@ -35,7 +35,7 @@ const html = window.YouTubePlayer.renderVideoList(window.YOUTUBE_TUTORIALS);
 ## 📚 Documentação
 - **STATUS-IMPLEMENTACAO.md** ← COMECE AQUI
 - **README-VIDEOS.md** - Guia rápido
-- **EXEMPLO-INTEGRACAO-VIDEOS.js** - Código pronto
+- **../examples/EXEMPLO-INTEGRACAO-VIDEOS.js** - Código pronto
 - **TUTORIAL-VIDEOS-YOUTUBE.md** - Referência técnica
 
 ---

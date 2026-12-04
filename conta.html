@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Minha Conta - Conecta 60+">
+    <meta name="theme-color" content="#0066cc">
+    <title>Minha Conta - Conecta 60+</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #0066cc;
+            --light-blue: #e8f4ff;
+            --white: #ffffff;
+            --dark-gray: #333333;
+            --medium-gray: #666666;
+            --accent-green: #2d9d78;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-gray);
+            background-color: var(--white);
+            margin: 0;
+            padding: 0;
+        }
+
+        /* ========== SIDEBAR NAVIGATION ========== */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 200px;
+            height: 100vh;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #0052a3 100%);
+            padding: 2rem 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            z-index: 999;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo-sidebar {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--white);
+            text-align: center;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .logo-sidebar .plus {
+            color: #ffcc00;
+            font-weight: 900;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            flex: 1;
+        }
+
+        .nav-link {
+            padding: 1rem;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-link span {
+            font-size: 1.5rem;
+        }
+
+        .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            border-color: #ffcc00;
+            transform: translateX(5px);
+        }
+
+        .nav-link.active {
+            background-color: #ffcc00;
+            color: var(--primary-blue);
+        }
+
+        .nav-link.active span {
+            color: var(--primary-blue);
+        }
+
+        /* ========== MAIN CONTENT ========== */
+        main {
+            margin-left: 200px;
+            padding: 2rem;
+            min-height: 100vh;
+            background-color: var(--light-blue);
+        }
+
+        /* ========== HEADER ========== */
+        .page-header {
+            background: linear-gradient(135deg, #9d4edd 0%, #7b2cbf 100%);
+            color: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 800;
+        }
+
+        .page-header p {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* ========== PROFILE SECTION ========== */
+        .profile-container {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .profile-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 102, 204, 0.1);
+            text-align: center;
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #9d4edd 0%, #7b2cbf 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            margin: 0 auto 1.5rem;
+            color: var(--white);
+        }
+
+        .profile-name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--dark-gray);
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-status {
+            color: var(--accent-green);
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .profile-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid #e0e0e0;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--medium-gray);
+            margin-top: 0.3rem;
+        }
+
+        .edit-btn {
+            background: linear-gradient(135deg, #9d4edd 0%, #7b2cbf 100%);
+            color: var(--white);
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-top: 1.5rem;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .edit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(157, 78, 221, 0.3);
+        }
+
+        /* ========== INFO CARD ========== */
+        .info-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 102, 204, 0.1);
+        }
+
+        .info-card h2 {
+            color: var(--primary-blue);
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .info-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: var(--primary-blue);
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-value {
+            color: var(--dark-gray);
+            font-size: 1rem;
+            padding: 0.8rem;
+            background-color: #f0f7ff;
+            border-radius: 8px;
+            border-left: 3px solid var(--primary-blue);
+        }
+
+        /* ========== SECTIONS GRID ========== */
+        .sections-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .section-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 102, 204, 0.1);
+            transition: all 0.3s;
+        }
+
+        .section-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 102, 204, 0.2);
+        }
+
+        .section-card h3 {
+            color: var(--primary-blue);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .section-card p {
+            color: var(--medium-gray);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .action-link {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .action-link:hover {
+            color: #0052a3;
+        }
+
+        /* ========== MODAL ========== */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            animation: fadeIn 0.3s;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: var(--white);
+            padding: 2.5rem;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            color: var(--dark-gray);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-input,
+        .form-select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: border-color 0.3s;
+        }
+
+        .form-input:focus,
+        .form-select:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+        }
+
+        .form-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn-save {
+            flex: 1;
+            background: linear-gradient(135deg, #9d4edd 0%, #7b2cbf 100%);
+            color: var(--white);
+            border: none;
+            padding: 0.8rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-save:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(157, 78, 221, 0.3);
+        }
+
+        .btn-cancel {
+            flex: 1;
+            background-color: #e0e0e0;
+            color: var(--dark-gray);
+            border: none;
+            padding: 0.8rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-cancel:hover {
+            background-color: #d0d0d0;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 1024px) {
+            .sidebar {
+                width: 150px;
+                padding: 1.5rem 0.8rem;
+            }
+
+            .nav-link {
+                font-size: 0.85rem;
+                padding: 0.8rem;
+            }
+
+            .nav-link span {
+                font-size: 1.3rem;
+            }
+
+            main {
+                margin-left: 150px;
+                padding: 1.5rem;
+            }
+
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .profile-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                position: fixed;
+                left: -200px;
+                width: 200px;
+                transition: left 0.3s;
+            }
+
+            .sidebar.active {
+                left: 0;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            main {
+                margin-left: 0;
+                padding: 1rem;
+            }
+
+            .page-header h1 {
+                font-size: 1.5rem;
+            }
+
+            .profile-container {
+                grid-template-columns: 1fr;
+            }
+
+            .sections-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                padding: 1.5rem;
+            }
+        }
+
+        .menu-toggle {
+            display: none;
+            position: fixed;
+            top: 1rem;
+            left: 1rem;
+            z-index: 1001;
+            background: #9d4edd;
+            color: var(--white);
+            border: none;
+            padding: 0.8rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .nav-link:focus {
+            outline: 3px solid #ffcc00;
+            outline-offset: 2px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ========== SIDEBAR ========== -->
+    <aside class="sidebar" id="sidebar">
+        <div class="logo-sidebar">
+            Conecta <span class="plus">60+</span>
+        </div>
+        
+        <nav class="nav-links">
+            <a href="home.html" class="nav-link">
+                <span>🏠</span>
+                Início
+            </a>
+            <a href="tutoriais.html" class="nav-link">
+                <span>📚</span>
+                Tutoriais
+            </a>
+            <a href="assistente.html" class="nav-link">
+                <span>🤖</span>
+                Assistente IA
+            </a>
+            <a href="conta.html" class="nav-link active">
+                <span>👤</span>
+                Minha Conta
+            </a>
+        </nav>
+    </aside>
+
+    <!-- ========== MENU TOGGLE (Mobile) ========== -->
+    <button class="menu-toggle" id="menuToggle">☰ Menu</button>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <main>
+        <div class="page-header">
+            <h1>👤 Minha Conta</h1>
+            <p>Gerencie suas informações e preferências</p>
+        </div>
+
+        <!-- ========== PROFILE SECTION ========== -->
+        <div class="profile-container">
+            <div class="profile-card">
+                <div class="profile-avatar">👨‍🦳</div>
+                <div class="profile-name">João Silva</div>
+                <div class="profile-status">✅ Perfil Completo</div>
+                
+                <div class="profile-stats">
+                    <div class="stat">
+                        <div class="stat-number">12</div>
+                        <div class="stat-label">Tutoriais</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">5</div>
+                        <div class="stat-label">Certificados</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">8</div>
+                        <div class="stat-label">Amigos</div>
+                    </div>
+                </div>
+
+                <button class="edit-btn" onclick="openEditModal()">✏️ Editar Perfil</button>
+            </div>
+
+            <div class="info-card">
+                <h2>Informações Pessoais</h2>
+                
+                <div class="info-group">
+                    <div class="info-label">Email:</div>
+                    <div class="info-value">joao.silva@email.com</div>
+                </div>
+
+                <div class="info-group">
+                    <div class="info-label">Telefone:</div>
+                    <div class="info-value">(11) 98765-4321</div>
+                </div>
+
+                <div class="info-group">
+                    <div class="info-label">Data de Nascimento:</div>
+                    <div class="info-value">15 de Março de 1960</div>
+                </div>
+
+                <div class="info-group">
+                    <div class="info-label">Localização:</div>
+                    <div class="info-value">São Paulo, SP</div>
+                </div>
+
+                <div class="info-group">
+                    <div class="info-label">Interesse Principal:</div>
+                    <div class="info-value">Tecnologia e Bem-estar</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== SECTIONS ========== -->
+        <div class="sections-grid">
+            <div class="section-card">
+                <h3>🔐 Segurança</h3>
+                <p>Proteja sua conta alterando sua senha regularmente.</p>
+                <a href="#" class="action-link" onclick="openPasswordModal(); return false;">
+                    Alterar Senha →
+                </a>
+            </div>
+
+            <div class="section-card">
+                <h3>🔔 Notificações</h3>
+                <p>Controle quais notificações você deseja receber.</p>
+                <a href="#" class="action-link" onclick="openNotificationsModal(); return false;">
+                    Gerenciar Notificações →
+                </a>
+            </div>
+
+            <div class="section-card">
+                <h3>📊 Meu Progresso</h3>
+                <p>Acompanhe seu progresso nos tutoriais e certificados conquistados.</p>
+                <a href="#" class="action-link">
+                    Ver Progresso →
+                </a>
+            </div>
+
+            <div class="section-card">
+                <h3>👥 Conexões</h3>
+                <p>Veja suas amizades e convide pessoas para o Conecta 60+.</p>
+                <a href="#" class="action-link">
+                    Gerenciar Conexões →
+                </a>
+            </div>
+
+            <div class="section-card">
+                <h3>⚙️ Preferências</h3>
+                <p>Customize a experiência de acordo com suas necessidades.</p>
+                <a href="#" class="action-link" onclick="openPreferencesModal(); return false;">
+                    Ajustar Preferências →
+                </a>
+            </div>
+
+            <div class="section-card">
+                <h3>❓ Ajuda</h3>
+                <p>Acesse perguntas frequentes e suporte técnico.</p>
+                <a href="#" class="action-link">
+                    Ir para Ajuda →
+                </a>
+            </div>
+        </div>
+
+        <div class="sections-grid" style="margin-top: 2rem;">
+            <div class="section-card" style="grid-column: 1 / -1;">
+                <h3 style="color: #d9534f;">🚪 Sair da Conta</h3>
+                <p>Desconecte-se de sua conta Conecta 60+. Você poderá fazer login novamente a qualquer hora.</p>
+                <a href="#" class="action-link" style="color: #d9534f;" onclick="logout(); return false;">
+                    Sair →
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- ========== MODALS ========== -->
+    
+    <!-- Edit Profile Modal -->
+    <div class="modal" id="editModal">
+        <div class="modal-content">
+            <div class="modal-header">✏️ Editar Perfil</div>
+            
+            <div class="form-group">
+                <label class="form-label">Nome Completo:</label>
+                <input type="text" class="form-input" value="João Silva">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Email:</label>
+                <input type="email" class="form-input" value="joao.silva@email.com">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Telefone:</label>
+                <input type="tel" class="form-input" value="(11) 98765-4321">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Interesse Principal:</label>
+                <select class="form-select">
+                    <option>Tecnologia e Bem-estar</option>
+                    <option>Artes e Cultura</option>
+                    <option>Esportes e Lazer</option>
+                    <option>Educação</option>
+                </select>
+            </div>
+
+            <div class="form-buttons">
+                <button class="btn-save" onclick="saveChanges()">Salvar Alterações</button>
+                <button class="btn-cancel" onclick="closeModal()">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Password Modal -->
+    <div class="modal" id="passwordModal">
+        <div class="modal-content">
+            <div class="modal-header">🔐 Alterar Senha</div>
+            
+            <div class="form-group">
+                <label class="form-label">Senha Atual:</label>
+                <input type="password" class="form-input" placeholder="Digite sua senha atual">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Nova Senha:</label>
+                <input type="password" class="form-input" placeholder="Digite a nova senha">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Confirmar Nova Senha:</label>
+                <input type="password" class="form-input" placeholder="Confirme a nova senha">
+            </div>
+
+            <div class="form-buttons">
+                <button class="btn-save" onclick="savePassword()">Atualizar Senha</button>
+                <button class="btn-cancel" onclick="closeModal()">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notifications Modal -->
+    <div class="modal" id="notificationsModal">
+        <div class="modal-content">
+            <div class="modal-header">🔔 Gerenciar Notificações</div>
+            
+            <div class="form-group" style="margin-bottom: 1.5rem;">
+                <label style="display: flex; align-items: center; gap: 0.8rem; cursor: pointer;">
+                    <input type="checkbox" checked style="width: 20px; height: 20px;">
+                    <span>Notificações de Novos Tutoriais</span>
+                </label>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 1.5rem;">
+                <label style="display: flex; align-items: center; gap: 0.8rem; cursor: pointer;">
+                    <input type="checkbox" checked style="width: 20px; height: 20px;">
+                    <span>Notificações de Amigos</span>
+                </label>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 1.5rem;">
+                <label style="display: flex; align-items: center; gap: 0.8rem; cursor: pointer;">
+                    <input type="checkbox" style="width: 20px; height: 20px;">
+                    <span>Notificações de Eventos</span>
+                </label>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 1.5rem;">
+                <label style="display: flex; align-items: center; gap: 0.8rem; cursor: pointer;">
+                    <input type="checkbox" checked style="width: 20px; height: 20px;">
+                    <span>Notificações do Assistente de IA</span>
+                </label>
+            </div>
+
+            <div class="form-buttons">
+                <button class="btn-save" onclick="saveNotifications()">Salvar Preferências</button>
+                <button class="btn-cancel" onclick="closeModal()">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Preferences Modal -->
+    <div class="modal" id="preferencesModal">
+        <div class="modal-content">
+            <div class="modal-header">⚙️ Preferências</div>
+            
+            <div class="form-group">
+                <label class="form-label">Tamanho da Fonte:</label>
+                <select class="form-select">
+                    <option>Pequeno</option>
+                    <option selected>Médio</option>
+                    <option>Grande</option>
+                    <option>Muito Grande</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Tema:</label>
+                <select class="form-select">
+                    <option selected>Claro</option>
+                    <option>Escuro</option>
+                    <option>Alto Contraste</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Idioma:</label>
+                <select class="form-select">
+                    <option selected>Português (Brasil)</option>
+                    <option>Português (Portugal)</option>
+                    <option>Espanhol</option>
+                    <option>Inglês</option>
+                </select>
+            </div>
+
+            <div class="form-buttons">
+                <button class="btn-save" onclick="savePreferences()">Salvar Preferências</button>
+                <button class="btn-cancel" onclick="closeModal()">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Modal Functions
+        function openEditModal() {
+            document.getElementById('editModal').classList.add('active');
+        }
+
+        function openPasswordModal() {
+            document.getElementById('passwordModal').classList.add('active');
+        }
+
+        function openNotificationsModal() {
+            document.getElementById('notificationsModal').classList.add('active');
+        }
+
+        function openPreferencesModal() {
+            document.getElementById('preferencesModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.querySelectorAll('.modal').forEach(modal => {
+                modal.classList.remove('active');
+            });
+        }
+
+        function saveChanges() {
+            alert('✅ Perfil atualizado com sucesso!');
+            closeModal();
+        }
+
+        function savePassword() {
+            alert('✅ Senha alterada com sucesso!');
+            closeModal();
+        }
+
+        function saveNotifications() {
+            alert('✅ Preferências de notificações salvas!');
+            closeModal();
+        }
+
+        function savePreferences() {
+            alert('✅ Preferências salvas com sucesso!');
+            closeModal();
+        }
+
+        function logout() {
+            if (confirm('Tem certeza que deseja sair?')) {
+                alert('Você foi desconectado. Até logo!');
+                // Redirecionar para login
+                // window.location.href = 'login.html';
+            }
+        }
+
+        // Close modal when clicking outside
+        window.addEventListener('click', (e) => {
+            const modals = document.querySelectorAll('.modal');
+            modals.forEach(modal => {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                }
+            });
+        });
+
+        // Mobile menu
+        const menuToggle = document.getElementById('menuToggle');
+        const sidebar = document.getElementById('sidebar');
+
+        if (menuToggle) {
+            menuToggle.addEventListener('click', () => {
+                sidebar.classList.toggle('active');
+            });
+        }
+
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                sidebar.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>

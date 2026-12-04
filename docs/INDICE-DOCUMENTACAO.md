@@ -8,7 +8,7 @@ Resumo executivo, checklist, próximas ações.
 ### 2️⃣ **README-VIDEOS.md** (5 min)
 Guia rápido de uso, exemplos, como adicionar vídeos.
 
-### 3️⃣ **EXEMPLO-INTEGRACAO-VIDEOS.js** (10 min)
+### 3️⃣ **../examples/EXEMPLO-INTEGRACAO-VIDEOS.js** (10 min)
 Código pronto para copiar ao app.js (5 linhas necessárias).
 
 ### 4️⃣ **TUTORIAL-VIDEOS-YOUTUBE.md** (15 min)
@@ -32,7 +32,7 @@ Relatório técnico detalhado, arquitetura, roadmap.
 
 - `README-VIDEOS.md` - Guia de início rápido
 - `TUTORIAL-VIDEOS-YOUTUBE.md` - Referência técnica
-- `EXEMPLO-INTEGRACAO-VIDEOS.js` - Exemplos de código
+- `../examples/EXEMPLO-INTEGRACAO-VIDEOS.js` - Exemplos de código
 - `IMPLEMENTACAO-VIDEOS-YOUTUBE.md` - Relatório técnico
 - `STATUS-IMPLEMENTACAO.md` - Este arquivo
 
@@ -60,7 +60,7 @@ console.log(video.title);
 
 ## 🚀 INTEGRAÇÃO AO APP (5 minutos)
 
-Consulte `EXEMPLO-INTEGRACAO-VIDEOS.js` para adicionar:
+Consulte `../examples/EXEMPLO-INTEGRACAO-VIDEOS.js` para adicionar:
 
 1. Uma linha ao state: `selectedVideo: null`
 2. Uma linha na renderização: `state.screen === 'videos' ? ...`
@@ -76,7 +76,7 @@ Consulte `EXEMPLO-INTEGRACAO-VIDEOS.js` para adicionar:
 → Veja `README-VIDEOS.md`
 
 ### Como Integrar ao App.js
-→ Veja `EXEMPLO-INTEGRACAO-VIDEOS.js`
+→ Veja `../examples/EXEMPLO-INTEGRACAO-VIDEOS.js`
 
 ### Como Adicionar Novo Vídeo
 → Veja `README-VIDEOS.md` ou `TUTORIAL-VIDEOS-YOUTUBE.md`
@@ -148,7 +148,7 @@ Consulte `EXEMPLO-INTEGRACAO-VIDEOS.js` para adicionar:
 | Pergunta | Resposta | Arquivo |
 |----------|----------|---------|
 | Como uso? | Veja guia rápido | `README-VIDEOS.md` |
-| Como integro? | Copie código | `EXEMPLO-INTEGRACAO-VIDEOS.js` |
+| Como integro? | Copie código | `../examples/EXEMPLO-INTEGRACAO-VIDEOS.js` |
 | Como adiciono vídeos? | Edite .js | `README-VIDEOS.md` |
 | Como customizo? | Edite CSS | `TUTORIAL-VIDEOS-YOUTUBE.md` |
 | Referência técnica? | Relatório completo | `IMPLEMENTACAO-VIDEOS-YOUTUBE.md` |
@@ -187,7 +187,7 @@ Consulte `EXEMPLO-INTEGRACAO-VIDEOS.js` para adicionar:
 Execute no console: `console.log(window.YOUTUBE_TUTORIALS)`
 
 **Rápido (5 min):**  
-Integre ao app.js: Veja `EXEMPLO-INTEGRACAO-VIDEOS.js`
+Integre ao app.js: Veja `../examples/EXEMPLO-INTEGRACAO-VIDEOS.js`
 
 **Completo (30 min):**  
 Leia toda documentação nesta ordem.
@@ -205,7 +205,7 @@ conecta 60 mais/
 ├── STATUS-IMPLEMENTACAO.md           ← Leia primeiro
 ├── README-VIDEOS.md                  ← Guia rápido
 ├── TUTORIAL-VIDEOS-YOUTUBE.md        ← Referência técnica
-├── EXEMPLO-INTEGRACAO-VIDEOS.js      ← Código pronto
+├── ../examples/EXEMPLO-INTEGRACAO-VIDEOS.js      ← Código pronto
 ├── IMPLEMENTACAO-VIDEOS-YOUTUBE.md   ← Relatório
 ├── INDICE-DOCUMENTACAO.md            ← Este arquivo
 └── tests/
