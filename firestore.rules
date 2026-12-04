@@ -1,0 +1,20 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /assinaturas/{userId} {
+      allow get: if request.auth != null && request.auth.uid == userId;
+      allow create: if request.auth != null && request.auth.uid == userId
+        && request.resource.data.keys().hasOnly(['plano', 'nome', 'celular', 'status', 'cobranca', 'criadaEm'])
+        && request.resource.data.keys().hasAll(['plano', 'nome', 'celular', 'status', 'cobranca', 'criadaEm'])
+        && request.resource.data.plano == 'familia'
+        && request.resource.data.status == 'registrada'
+        && request.resource.data.cobranca == 'nenhuma'
+        && request.resource.data.nome is string
+        && request.resource.data.nome.size() >= 2
+        && request.resource.data.nome.size() <= 100
+        && request.resource.data.celular is string
+        && request.resource.data.celular.matches('^[0-9]{10,11}$')
+        && request.resource.data.criadaEm == request.time;
+    }
+  }
+}

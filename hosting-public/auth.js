@@ -11,6 +11,7 @@ const email = document.getElementById('auth-email');
 const password = document.getElementById('auth-password');
 const message = document.getElementById('auth-message');
 const submit = document.getElementById('auth-submit');
+const google = document.getElementById('auth-google');
 const toggle = document.getElementById('auth-toggle');
 const close = document.getElementById('auth-close');
 const login = document.getElementById('auth-login');
@@ -25,6 +26,9 @@ let auth;
 let sdk;
 let busy = false;
 let setupError = '';
+let authReturnHash = '#cursos';
+let resolveAuthReady;
+const authReady = new Promise(resolve => { resolveAuthReady = resolve; });
 
 function openAuth(nextMode) {
   mode = nextMode;
@@ -47,7 +51,13 @@ function errorMessage(error) {
     'auth/user-not-found': 'E-mail ou senha incorretos.',
     'auth/weak-password': 'Escolha uma senha mais forte, com pelo menos 6 caracteres.',
     'auth/configuration-not-found': 'O Firebase Authentication ainda não foi configurado neste projeto.',
-    'auth/operation-not-allowed': 'O acesso por e-mail e senha ainda não está ativado no Firebase.',
+    'auth/operation-not-allowed': 'Este método de acesso ainda não está ativado no Firebase.',
+    'auth/unauthorized-domain': 'Este endereço não está autorizado para login no Firebase.',
+    'auth/operation-not-supported-in-this-environment': 'Abra o site por um endereço HTTP ou HTTPS para entrar com Google.',
+    'auth/popup-blocked': 'O navegador bloqueou a janela do Google. Permita janelas pop-up e tente novamente.',
+    'auth/popup-closed-by-user': 'A janela do Google foi fechada antes de concluir o acesso.',
+    'auth/cancelled-popup-request': 'A tentativa de acesso com Google foi cancelada.',
+    'auth/account-exists-with-different-credential': 'Já existe uma conta com este e-mail usando outro método de acesso.',
     'auth/network-request-failed': 'Não foi possível conectar. Confira sua internet e tente novamente.',
     'auth/too-many-requests': 'Muitas tentativas. Aguarde um pouco e tente novamente.'
   };
@@ -59,6 +69,7 @@ function errorMessage(error) {
 function setBusy(value) {
   busy = value;
   submit.disabled = value;
+  google.disabled = value;
   toggle.disabled = value;
   close.disabled = value;
 }
@@ -75,7 +86,52 @@ document.getElementById('free-signup').addEventListener('click', () => {
 toggle.addEventListener('click', () => openAuth(mode === 'login' ? 'signup' : 'login'));
 close.addEventListener('click', () => modal.close());
 modal.addEventListener('cancel', event => { if (busy) event.preventDefault(); });
-modal.addEventListener('close', () => { password.value = ''; });
+modal.addEventListener('close', () => { password.value = ''; authReturnHash = '#cursos'; });
+
+function completeSignIn() {
+  const destination = authReturnHash;
+  authReturnHash = '#cursos';
+  form.reset();
+  modal.close();
+  location.hash = destination;
+}
+
+window.ConectaSubscription = {
+  async currentUser() {
+    await authReady;
+    if (!auth) throw new Error(setupError || 'A autenticação não está disponível.');
+    await auth.authStateReady();
+    return auth.currentUser;
+  },
+  login() {
+    authReturnHash = '#planos';
+    openAuth('login');
+  },
+  async register(user, name, phone) {
+    if (!auth || auth.currentUser?.uid !== user.uid) {
+      throw new Error('Sua sessão mudou. Entre novamente para registrar a assinatura.');
+    }
+    const firestore = await import('https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js');
+    const db = firestore.getFirestore(auth.app);
+    const ref = firestore.doc(db, 'assinaturas', user.uid);
+    return firestore.runTransaction(db, async transaction => {
+      if (auth.currentUser?.uid !== user.uid) {
+        throw new Error('Sua sessão mudou. Entre novamente para registrar a assinatura.');
+      }
+      const existing = await transaction.get(ref);
+      if (existing.exists()) return false;
+      transaction.set(ref, {
+        plano: 'familia',
+        nome: name,
+        celular: phone,
+        status: 'registrada',
+        cobranca: 'nenhuma',
+        criadaEm: firestore.serverTimestamp()
+      });
+      return true;
+    });
+  }
+};
 
 form.addEventListener('submit', async event => {
   event.preventDefault();
@@ -96,9 +152,25 @@ form.addEventListener('submit', async event => {
     } else {
       await sdk.signInWithEmailAndPassword(auth, email.value.trim(), password.value);
     }
-    form.reset();
-    modal.close();
-    location.hash = 'cursos';
+    completeSignIn();
+  } catch (error) {
+    message.textContent = errorMessage(error);
+  } finally {
+    setBusy(false);
+  }
+});
+
+google.addEventListener('click', async () => {
+  if (busy) return;
+  if (!auth || !sdk) {
+    message.textContent = setupError || 'Aguarde a conexão com o Firebase e tente novamente.';
+    return;
+  }
+  setBusy(true);
+  message.textContent = 'Aguarde...';
+  try {
+    await sdk.signInWithPopup(auth, new sdk.GoogleAuthProvider());
+    completeSignIn();
   } catch (error) {
     message.textContent = errorMessage(error);
   } finally {
@@ -147,4 +219,6 @@ try {
   console.error('Falha ao carregar o Firebase:', error);
   setupError = 'Não foi possível carregar a autenticação. Confira sua conexão e tente novamente.';
   if (modal.open) message.textContent = setupError;
+} finally {
+  resolveAuthReady();
 }
