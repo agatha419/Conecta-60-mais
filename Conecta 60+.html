@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conecta 60+</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: acolhedor, claro, paciente — feito para quem tem 60+ e para a família.
+   IDEA: um aplicativo de celular amigável, com cartões grandes e botões que não deixam dúvida.
+   PICTURE: celular grande na capa mostrando uma aula em andamento, com balões e coração.
+   COLOUR and TYPE: azul royal da marca, céu claro, branco; verde só para "concluído". Nunito, letras grandes.
+   LAYOUT: página pública + área do aluno com menu lateral; tudo vira coluna única no celular. */
+:root{color-scheme:light dark;--bg:light-dark(#f3f7ff,#0a1330);--card:light-dark(#fff,#111c40);--ink:light-dark(#0f1d47,#e9efff);--muted:light-dark(#4d5b82,#a9b6db);--blue:light-dark(#1d4ed8,#6c98ff);--navy:light-dark(#0f2a7a,#cfdcff);--sky:light-dark(#e3ecff,#1a2a5c);--line:light-dark(#dbe4fb,#25356b);--ok:light-dark(#15a34a,#4ade80);--on:#fff;--sh:0 10px 30px -14px rgba(20,50,140,.35)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{font-size:100%;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:600 1.0625rem/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance;font-weight:900;color:var(--navy)}
+p{margin:0}a{color:inherit}
+button{font:inherit;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:48px;padding:.6em 1.3em;border-radius:999px;border:0;background:var(--blue);color:#fff;font-weight:800;text-decoration:none;white-space:nowrap}
+.btn.ghost{background:var(--card);color:var(--blue);border:2px solid var(--line)}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh)}
+.ic{width:1.3em;height:1.3em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.note{font-size:.8125rem;color:var(--muted);font-weight:600}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ===== MODAL DE AUTENTICAÇÃO ===== */
+dialog{padding:0;border:none;border-radius:20px;background:var(--card);box-shadow:var(--sh);max-width:420px;width:90vw}
+dialog::backdrop{background:rgba(15,29,71,.6);backdrop-filter:blur(2px)}
+#auth-modal{padding:2rem}
+#auth-modal h2{font-size:1.6rem;margin-bottom:1.5rem;text-align:center;color:var(--navy)}
+#auth-form{display:flex;flex-direction:column;gap:1rem}
+#auth-form input{width:100%;padding:.75rem 1rem;border:2px solid var(--line);border-radius:12px;font-size:1rem;font-family:inherit;background:var(--bg);color:var(--ink)}
+#auth-form label{font-weight:800}
+#auth-form input:focus{outline:none;border-color:var(--blue)}
+#auth-form button{padding:.8rem 1.5rem;background:var(--blue);color:#fff;border:none;border-radius:12px;font-size:1.05rem;font-weight:800;cursor:pointer;transition:all .2s}
+#auth-form button:hover{background:#1546a0;transform:translateY(-2px)}
+#auth-toggle{display:block;margin:1rem auto 0;border:0;background:none;text-align:center;color:var(--muted);cursor:pointer;text-decoration:underline;font-size:.95rem}
+#auth-toggle:hover{color:var(--blue)}
+#auth-message{color:var(--ink);min-height:1.5em}
+#auth-close{display:block;margin:1rem auto 0}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+ <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/></symbol>
+ <symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="4"/><path d="M12 4v4M9 14h.01M15 14h.01M2 13v3M22 13v3"/></symbol>
+ <symbol id="i-fam" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><circle cx="17" cy="8" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M14 14.5c3.5-.8 7 1.3 7 5.5"/></symbol>
+ <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+ <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.4 6.5 20.3l1-6.2L3 9.7l6.2-.9z"/></symbol>
+ <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+ <symbol id="i-out" viewBox="0 0 24 24"><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 17l-5-5 5-5M5 12h11"/></symbol>
+ <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></symbol>
+ <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></symbol>
+ <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+ <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2.5-6.5z"/></symbol>
+ <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 19l1.4-4A8 8 0 1 1 9 19.6z"/><path d="M9 10c.5 2 2.5 4 5 5l1.3-1.3"/></symbol>
+ <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></symbol>
+ <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10l5-3v10l-5-3"/></symbol>
+ <symbol id="i-apps" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></symbol>
+ <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18.5h2"/></symbol>
+ <symbol id="i-pix" viewBox="0 0 24 24"><path d="M12 3l9 9-9 9-9-9z"/><path d="M8 12h8"/></symbol>
+ <symbol id="i-text" viewBox="0 0 24 24"><path d="M4 19L9 5l5 14M6 14h6M15 19l3-8 3 8M16 17h4"/></symbol>
+ <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M12 9v12M3 13h18M12 9c-2-4-6-4-6-1.5S10 9 12 9c2 0 6 1 6-1.5S14 5 12 9"/></symbol>
+ <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></symbol>
+ <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 9l9-5 9 5zM5 10v8M10 10v8M14 10v8M19 10v8M3 21h18"/></symbol>
+ <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5M16 4.6a3.5 3.5 0 0 1 0 6.8M18 13.8c2 .8 3.5 3 3.5 6.2"/></symbol>
+ <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></symbol>
+ <symbol id="logo" viewBox="0 0 48 44"><path d="M24 42S3 29 3 14.5A11 11 0 0 1 24 8a11 11 0 0 1 21 6.5C45 29 24 42 24 42z" fill="var(--blue)"/><circle cx="17" cy="18" r="4.2" fill="#fff"/><circle cx="31" cy="18" r="4.2" fill="#fff"/><path d="M10 31c1.5-4.5 4-6.5 7-6.5s5.5 2 7 6.5M24 31c1.5-4.5 4-6.5 7-6.5s5.5 2 7 6.5" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+</svg>
+
+<!-- ============ PÁGINA PÚBLICA ============ -->
+<style>
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;padding:.8rem max(5vw,16px);background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:.55rem;font-weight:900;font-size:1.3rem;color:var(--navy);text-decoration:none}
+.brand svg{width:2.2rem;height:2rem}
+.top nav{display:flex;gap:1.3rem;margin-inline:auto;flex-wrap:wrap}
+.top nav a{text-decoration:none;font-weight:700;color:var(--muted)}.top nav a:hover{color:var(--blue)}
+.top .acts{display:flex;gap:.5rem;align-items:center}
+.fz{display:flex;border:2px solid var(--line);border-radius:999px;overflow:hidden}
+.fz button{border:0;background:var(--card);color:var(--navy);min-width:44px;min-height:40px;font-weight:900}
+.hero{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--card) 0%,var(--sky) 100%);padding:clamp(32px,5vw,72px) max(5vw,16px) clamp(70px,8vw,110px)}
+.hero-in{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(2.2rem,4.6vw,3.6rem);line-height:1.04}
+.hero p.lead{font-size:1.25rem;color:var(--muted);margin:1.1rem 0 1.6rem;max-width:30ch}
+.hero .cta{display:flex;gap:.7rem;flex-wrap:wrap}
+.hero .cta .btn:not(.ghost){color:light-dark(#fff,#0f1d47)}
+.btn.big{min-height:58px;font-size:1.15rem;padding:.8em 2em}
+.scene{position:relative;aspect-ratio:1/0.92}
+.blob{position:absolute;inset:6% 2% 0 8%;border-radius:46% 54% 42% 58%/52% 44% 56% 48%;background:radial-gradient(circle at 35% 30%,#9cc0ff,#3b6ff0 70%);opacity:.9}
+.phone{position:absolute;left:30%;top:4%;width:42%;aspect-ratio:9/18.5;border-radius:34px;background:#0c1638;padding:9px;box-shadow:0 30px 50px -20px rgba(10,30,90,.6);transform:rotate(-6deg)}
+.scr{height:100%;border-radius:26px;background:#f4f7ff;overflow:hidden;display:flex;flex-direction:column;color:#0f1d47;font-size:clamp(.55rem,1vw,.78rem)}
+.scr .bar{background:#1d4ed8;color:#fff;padding:1.1em .9em .8em;font-weight:900}
+.scr .msg{margin:.6em .7em 0;padding:.55em .75em;border-radius:12px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.08);max-width:85%}
+.scr .msg.me{align-self:flex-end;background:#d9fdd3}
+.scr .prog{margin:auto .7em .9em;background:#fff;border-radius:12px;padding:.6em .75em}
+.scr .prog i{display:block;height:7px;border-radius:9px;background:#dbe4fb;margin-top:.4em;overflow:hidden}.scr .prog i b{display:block;height:100%;width:72%;background:#15a34a}
+.bubble{position:absolute;background:var(--card);color:var(--navy);border-radius:18px;padding:.7rem 1rem;font-weight:800;box-shadow:var(--sh);display:flex;gap:.5rem;align-items:center;font-size:.95rem}
+.b1{left:0;top:22%}.b2{right:0;top:52%}.b3{left:6%;bottom:6%}
+.b1 .ic{color:#15a34a}.b2 .ic{color:#e11d48}.b3 .ic{color:var(--blue)}
+.float{animation:fl 5s ease-in-out infinite}.b2{animation-delay:-2s}.b3{animation-delay:-3.5s}
+@keyframes fl{50%{transform:translateY(-8px)}}
+.feats{max-width:1100px;margin:-60px auto 0;position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;padding:0 max(5vw,16px)}
+.feat{display:flex;flex-direction:column;align-items:center;gap:.6rem;padding:1.4rem 1rem;text-align:center;text-decoration:none;font-weight:800;color:var(--navy);font-size:1.1rem;transition:transform .2s}
+.feat:hover{transform:translateY(-4px)}
+.feat .ic{width:2.6rem;height:2.6rem;color:var(--blue)}
+.how{max-width:1240px;margin:auto;padding:clamp(48px,6vw,88px) max(5vw,16px)}
+.how h2{font-size:clamp(1.8rem,3vw,2.5rem);margin-bottom:.5rem}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;margin-top:1.8rem}
+.steps .card{padding:1.5rem}.steps h3{font-size:1.25rem;margin:.6rem 0 .4rem}
+.steps .n{width:2.6rem;height:2.6rem;border-radius:50%;display:grid;place-items:center;background:var(--sky);color:var(--blue);font-weight:900;font-size:1.2rem}
+.sobre{background:var(--blue);color:#fff;padding:clamp(40px,6vw,80px) max(5vw,16px)}
+.sobre-in{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:2rem;align-items:center}
+.sobre h2{color:#fff;font-size:clamp(1.8rem,3vw,2.5rem)}.sobre p{font-size:1.15rem;opacity:.92;margin-top:.8rem;max-width:56ch}
+.sobre ul{list-style:none;margin:0;padding:0;display:grid;gap:.7rem}
+.sobre li{display:flex;gap:.6rem;align-items:center;background:rgba(255,255,255,.12);padding:.9rem 1.1rem;border-radius:16px;font-weight:700}
+footer{padding:1.6rem max(5vw,16px);text-align:center;color:var(--muted);font-size:.95rem}
+@media(max-width:860px){.hero-in,.sobre-in{grid-template-columns:minmax(0,1fr)}.scene{max-width:460px;width:100%;margin:auto}.feats{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:minmax(0,1fr)}.top nav{order:3;width:100%;margin:0;justify-content:center}}
+</style>
+
+<div id="pub">
+ <header class="top">
+  <a class="brand" href="#inicio"><svg><use href="#logo"/></svg>Conecta 60+</a>
+  <nav aria-label="Principal"><a href="#inicio">Início</a><a href="#cursos">Cursos</a><a href="#planos">Planos</a><a href="#sobre-nos" data-scroll="sobre">Sobre</a></nav>
+  <div class="acts">
+   <div class="fz" role="group" aria-label="Tamanho da letra"><button data-fz="-1" aria-label="Diminuir letra">A−</button><button data-fz="1" aria-label="Aumentar letra">A+</button></div>
+   <span id="auth-user" hidden></span>
+   <button class="btn ghost" id="auth-login" type="button">Entrar</button>
+   <button class="btn" id="auth-signup" type="button">Cadastrar</button>
+   <button class="btn ghost" id="auth-logout" type="button" hidden>Sair</button>
+  </div>
+ </header>
+
+ <section class="hero">
+  <div class="hero-in">
+   <div>
+    <h1>Tecnologia que aproxima, ensina e transforma.</h1>
+    <p class="lead">Aprenda, se conecte e tenha mais autonomia no seu dia a dia!</p>
+    <div class="cta"><a class="btn big" href="#cursos"><svg class="ic"><use href="#i-play"/></svg>Começar agora</a><a class="btn big ghost" href="#assistente">Falar com o assistente</a></div>
+   </div>
+   <div class="scene" aria-hidden="true">
+    <div class="blob"></div>
+    <div class="phone"><div class="scr">
+     <div class="bar">Aula: WhatsApp</div>
+     <div class="msg">Oi, vó! Recebeu a foto? 📷</div>
+     <div class="msg me">Recebi sim! Que lindo! ❤</div>
+     <div class="msg">Agora a senhora já manda áudio também!</div>
+     <div class="prog">Seu progresso<i><b></b></i></div>
+    </div></div>
+    <div class="bubble b1 float"><svg class="ic"><use href="#i-check"/></svg>Aula concluída!</div>
+    <div class="bubble b2 float"><svg class="ic"><use href="#i-heart"/></svg>A família acompanha</div>
+    <div class="bubble b3 float"><svg class="ic"><use href="#i-bot"/></svg>Tire dúvidas a qualquer hora</div>
+   </div>
+  </div>
+ </section>
+
+ <div class="feats">
+  <a class="card feat" href="#cursos"><svg class="ic"><use href="#i-cap"/></svg>Cursos e Tutoriais</a>
+  <a class="card feat" href="#assistente"><svg class="ic"><use href="#i-bot"/></svg>Assistente de IA</a>
+  <a class="card feat" href="#familia"><svg class="ic"><use href="#i-fam"/></svg>Área da Família</a>
+  <a class="card feat" href="#cursos" data-cat="Segurança"><svg class="ic"><use href="#i-shield"/></svg>Segurança e Apoio</a>
+ </div>
+
+ <section class="how">
+  <h2>Como funciona</h2>
+  <p style="color:var(--muted);font-size:1.15rem">Sem pressa, sem palavras difíceis. Um passo de cada vez.</p>
+  <div class="steps">
+   <div class="card"><div class="n">1</div><h3>Escolha uma aula</h3><p>Aulas curtas, de 10 a 20 minutos, sobre o que você usa no dia a dia: WhatsApp, Pix, videochamada.</p></div>
+   <div class="card"><div class="n">2</div><h3>Pratique no seu ritmo</h3><p>Pode pausar, repetir e voltar quando quiser. Letras grandes e botões fáceis de tocar.</p></div>
+   <div class="card"><div class="n">3</div><h3>Pergunte sem vergonha</h3><p>O assistente responde suas dúvidas, e a família acompanha cada conquista.</p></div>
+  </div>
+ </section>
+
+ <section class="sobre" id="sobre">
+  <div class="sobre-in">
+   <div><h2>Sobre o Conecta 60+</h2><p>Uma plataforma feita para quem tem 60 anos ou mais aprender a usar o celular e a internet com segurança e confiança, com o apoio de quem ama.</p></div>
+   <ul>
+    <li><svg class="ic"><use href="#i-text"/></svg>Letras grandes e linguagem simples</li>
+    <li><svg class="ic"><use href="#i-shield"/></svg>Aulas para se proteger de golpes</li>
+    <li><svg class="ic"><use href="#i-fam"/></svg>Família junto em cada passo</li>
+   </ul>
+  </div>
+ </section>
+ <footer>© 2026 Conecta 60+ · Tecnologia que aproxima.</footer>
+</div>
+
+<!-- ============ ÁREA DO ALUNO ============ -->
+<style>
+.app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
+.side{background:var(--card);border-right:1px solid var(--line);padding:1.2rem .9rem;display:flex;flex-direction:column;gap:.3rem;position:sticky;top:0;height:100vh}
+.side .brand{padding:.2rem .5rem 1.2rem}
+.side a{display:flex;align-items:center;gap:.75rem;padding:.75rem .9rem;border-radius:14px;text-decoration:none;font-weight:700;color:var(--ink);min-height:48px}
+.side a:hover{background:var(--sky)}
+.side a.on{background:var(--blue);color:#fff}
+.side .sep{flex:1}
+.main{padding:0 0 3rem}
+.bar2{display:flex;align-items:center;gap:.8rem;justify-content:flex-end;padding:.9rem max(3vw,16px);border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:10}
+.bar2 .brand{margin-right:auto;display:none}
+.iconbtn{width:46px;height:46px;border-radius:50%;border:0;background:var(--sky);color:var(--navy);display:grid;place-items:center;position:relative}
+.iconbtn .dot{position:absolute;top:9px;right:10px;width:9px;height:9px;border-radius:50%;background:#ef4444;border:2px solid var(--card)}
+.av{width:46px;height:46px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:900}
+.view{padding:clamp(20px,3vw,40px) max(3vw,16px);max-width:1180px}
+.vh{display:flex;align-items:center;gap:1rem;margin-bottom:1.4rem;flex-wrap:wrap}
+.vh h1{font-size:clamp(1.8rem,3vw,2.4rem)}.vh p{color:var(--muted);font-size:1.1rem}
+.vh .ico{width:3.4rem;height:3.4rem;border-radius:18px;background:var(--sky);color:var(--blue);display:grid;place-items:center}.vh .ico .ic{width:2rem;height:2rem}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}.side{position:sticky;top:73px;z-index:11;height:auto;flex-direction:row;overflow-x:auto;padding:.5rem;border-right:0;border-bottom:1px solid var(--line)}.side .brand,.side .sep{display:none}.side a{flex:none;white-space:nowrap}.bar2 .brand{display:flex}}
+</style>
+
+<div id="appv" class="app" hidden>
+ <aside class="side" aria-label="Menu">
+  <a class="brand" href="#inicio"><svg><use href="#logo"/></svg>Conecta 60+</a>
+  <a href="#inicio"><svg class="ic"><use href="#i-home"/></svg>Início</a>
+  <a href="#cursos"><svg class="ic"><use href="#i-cap"/></svg>Cursos</a>
+  <a href="#assistente"><svg class="ic"><use href="#i-bot"/></svg>Assistente de IA</a>
+  <a href="#familia"><svg class="ic"><use href="#i-fam"/></svg>Área da Família</a>
+  <a href="#planos"><svg class="ic"><use href="#i-star"/></svg>Planos</a>
+  <a href="#admin"><svg class="ic"><use href="#i-chart"/></svg>Painel Admin</a>
+  <span class="sep"></span>
+  <a href="#inicio" id="side-logout"><svg class="ic"><use href="#i-out"/></svg><span>Voltar ao início</span></a>
+ </aside>
+ <main class="main">
+  <div class="bar2">
+   <a class="brand" href="#inicio"><svg><use href="#logo"/></svg>Conecta 60+</a>
+   <div class="fz" role="group" aria-label="Tamanho da letra"><button data-fz="-1" aria-label="Diminuir letra">A−</button><button data-fz="1" aria-label="Aumentar letra">A+</button></div>
+   <button class="iconbtn" data-open="notif" aria-label="Notificações"><svg class="ic"><use href="#i-bell"/></svg><span class="dot"></span></button>
+   <div class="av" aria-label="Perfil">A</div>
+  </div>
+
+  <!-- CURSOS -->
+  <style>
+  .srch{display:flex;align-items:center;gap:.6rem;padding:0 1.1rem;border-radius:16px;border:2px solid var(--line);background:var(--card);max-width:620px}
+  .srch input{flex:1;border:0;background:none;color:var(--ink);font:inherit;font-size:1.05rem;min-height:54px;outline:none}
+  .chips{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0 1.5rem}
+  .chips button{min-height:44px;padding:0 1.1rem;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700}
+  .chips button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1.1rem}
+  .course{overflow:hidden;display:flex;flex-direction:column}
+  .thumb{aspect-ratio:16/9;display:grid;place-items:center;color:#fff;position:relative}
+  .thumb .ic{width:30%;height:auto;aspect-ratio:1;stroke-width:1.6;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}
+  .thumb .done{position:absolute;top:.6rem;right:.6rem;background:#fff;color:#15803d;border-radius:999px;padding:.15rem .7rem;font-size:.85rem;font-weight:900}
+  .course .bd{padding:1rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
+  .course h3{font-size:1.15rem}
+  .course .meta{color:var(--muted);font-size:.95rem}
+  .course .btn{margin-top:auto;align-self:flex-start}
+  .empty{padding:2rem;text-align:center;color:var(--muted)}
+  </style>
+  <section class="view" data-view="cursos" hidden>
+   <div class="vh"><div><h1>Cursos e Tutoriais</h1><p>Aprenda no seu ritmo, de forma simples e prática!</p></div></div>
+   <label class="srch"><svg class="ic" style="color:var(--muted)"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Buscar curso…" aria-label="Buscar curso"></label>
+   <div class="chips" id="chips"></div>
+   <div class="grid" id="courses"></div>
+  </section>
+
+  <!-- ASSISTENTE -->
+  <style>
+  .chat{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:1.5rem;align-items:start}
+  .robot{padding:1.5rem;text-align:center;background:linear-gradient(170deg,var(--card),var(--sky))}
+  .robot svg{width:100%;max-width:200px;height:auto}
+  .robot p{font-weight:800;color:var(--navy);margin-top:.6rem}
+  .box{display:flex;flex-direction:column;min-height:520px;overflow:hidden}
+  .log{flex:1;padding:1.3rem;display:flex;flex-direction:column;gap:.8rem;overflow-y:auto;max-height:60vh}
+  .m{max-width:82%;padding:.85rem 1.1rem;border-radius:20px;font-size:1.08rem;line-height:1.5}
+  .m.bot{background:var(--sky);color:var(--ink);border-bottom-left-radius:6px}
+  .m.me{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:6px}
+  .m ol,.m ul{margin:.4rem 0 0;padding-left:1.3rem}
+  .sugs{display:flex;flex-wrap:wrap;gap:.55rem;padding:0 1.3rem 1rem}
+  .sugs button{display:flex;align-items:center;gap:.5rem;min-height:48px;padding:.4rem 1rem;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--navy);font-weight:700;text-align:left}
+  .sugs .ic{color:var(--blue)}
+  .ask{display:flex;gap:.6rem;padding:1rem 1.3rem;border-top:1px solid var(--line)}
+  .ask input{flex:1;min-height:56px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:0 1.3rem;font:inherit;font-size:1.05rem}
+  .ask button{width:56px;height:56px;border-radius:50%;border:0;background:var(--blue);color:#fff;display:grid;place-items:center}
+  @media(max-width:860px){.chat{grid-template-columns:minmax(0,1fr)}.robot{display:flex;align-items:center;gap:1rem;text-align:left;padding:1rem}.robot svg{width:90px}.robot p{margin:0}}
+  </style>
+  <section class="view" data-view="assistente" hidden>
+   <div class="vh"><div class="ico"><svg class="ic"><use href="#i-bot"/></svg></div><div><h1>Assistente de IA</h1><p>Pergunte o que quiser, quantas vezes quiser.</p></div></div>
+   <div class="chat">
+    <div class="card robot">
+     <svg viewBox="0 0 200 220" aria-hidden="true">
+      <ellipse cx="100" cy="210" rx="60" ry="8" fill="#000" opacity=".12"/>
+      <rect x="55" y="120" width="90" height="80" rx="34" fill="#fff" stroke="#c9d6f7" stroke-width="3"/>
+      <circle cx="100" cy="158" r="16" fill="#1d4ed8"/><circle cx="95" cy="152" r="5" fill="#9cc0ff"/>
+      <rect x="28" y="40" width="144" height="92" rx="44" fill="#fff" stroke="#c9d6f7" stroke-width="3"/>
+      <rect x="46" y="56" width="108" height="62" rx="30" fill="#0c1638"/>
+      <path d="M72 84q8-10 16 0M112 84q8-10 16 0" stroke="#5ee1ff" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M86 98q14 12 28 0" stroke="#5ee1ff" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <rect x="16" y="70" width="16" height="34" rx="8" fill="#1d4ed8"/><rect x="168" y="70" width="16" height="34" rx="8" fill="#1d4ed8"/>
+      <line x1="100" y1="40" x2="100" y2="22" stroke="#c9d6f7" stroke-width="4"/><circle cx="100" cy="18" r="8" fill="#1d4ed8"/>
+      <g class="wave"><path d="M148 130q26-6 34-34" stroke="#fff" stroke-width="16" stroke-linecap="round" fill="none"/><path d="M148 130q26-6 34-34" stroke="#c9d6f7" stroke-width="3" stroke-linecap="round" fill="none" opacity=".6"/></g>
+     </svg>
+     <p>Olá! Eu sou o assistente do Conecta 60+.</p>
+    </div>
+    <div class="card box">
+     <div class="log" id="log" aria-live="polite"></div>
+     <div class="sugs" id="sugs">
+      <button data-q="Como usar o WhatsApp?"><svg class="ic"><use href="#i-chat"/></svg>Como usar o WhatsApp?</button>
+      <button data-q="Me explique o Pix"><svg class="ic"><use href="#i-pix"/></svg>Me explique o Pix</button>
+      <button data-q="Me ajude a aumentar a letra do celular"><svg class="ic"><use href="#i-text"/></svg>Aumentar a letra do celular</button>
+      <button data-q="Quero ver um tutorial"><svg class="ic"><use href="#i-play"/></svg>Quero ver um tutorial</button>
+      <button data-q="Como saber se é golpe?"><svg class="ic"><use href="#i-shield"/></svg>Como saber se é golpe?</button>
+     </div>
+     <form class="ask" id="ask"><input id="msg" placeholder="Digite sua pergunta aqui…" aria-label="Sua pergunta" autocomplete="off"><button aria-label="Enviar"><svg class="ic"><use href="#i-send"/></svg></button></form>
+    </div>
+   </div>
+   <p class="note" style="margin-top:.8rem">Demonstração: o assistente usa respostas prontas para os temas mais comuns. Uma IA de verdade pode ser conectada depois.</p>
+  </section>
+
+  <!-- FAMÍLIA -->
+  <style>
+  .fam{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem}
+  .fam .card{padding:1.4rem}
+  .who{display:flex;gap:1.1rem;align-items:center}
+  .who .ph{width:92px;height:92px;border-radius:50%;flex:none;background:linear-gradient(140deg,#fbcfe8,#f9a8d4);display:grid;place-items:center;font-size:2.2rem;font-weight:900;color:#9d174d}
+  .who h3{font-size:1.35rem}.pill{display:inline-block;margin-top:.4rem;background:#dcfce7;color:#166534;border-radius:999px;padding:.15rem .8rem;font-weight:800;font-size:.9rem}
+  .big{font-size:clamp(2.4rem,5vw,3.2rem);font-weight:900;color:var(--blue);line-height:1}
+  .meter{height:14px;border-radius:9px;background:var(--sky);overflow:hidden;margin-top:.9rem}.meter b{display:block;height:100%;background:var(--blue);border-radius:9px}
+  .fam h4{margin:0 0 .8rem;font-size:1.1rem;display:flex;justify-content:space-between;color:var(--navy)}
+  .lst{list-style:none;margin:0;padding:0;display:grid;gap:.75rem}
+  .lst li{display:flex;gap:.7rem;align-items:flex-start}
+  .lst .ok{width:28px;height:28px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;flex:none}
+  .lst .ok.no{background:var(--line);color:var(--muted)}
+  .lst small{display:block;color:var(--muted);font-size:.9rem}
+  .cheer{grid-column:1/-1;display:flex;gap:.7rem;align-items:center;justify-content:center;background:var(--sky);font-weight:800;color:var(--navy);text-align:center}
+  .cheer .ic{color:var(--blue)}
+  @media(max-width:700px){.fam{grid-template-columns:minmax(0,1fr)}}
+  </style>
+  <section class="view" data-view="familia" hidden>
+   <div class="vh"><div class="ico"><svg class="ic"><use href="#i-fam"/></svg></div><div><h1>Área da Família</h1><p>Acompanhe o progresso de quem você ama!</p></div></div>
+   <div class="fam">
+    <div class="card who"><div class="ph">MA</div><div><h3>Maria Aparecida</h3><p style="color:var(--muted)">68 anos</p><span class="pill">● Online</span></div></div>
+    <div class="card"><h4>Progresso geral</h4><div class="big" id="pg">75%</div><div class="meter"><b id="pgb" style="width:75%"></b></div></div>
+    <div class="card"><h4>Cursos concluídos <span id="cc">3 de 5</span></h4><ul class="lst" id="famdone"></ul></div>
+    <div class="card"><h4>Atividades recentes</h4><ul class="lst">
+     <li><span class="ok" style="background:var(--blue)"><svg class="ic" style="width:.9em"><use href="#i-play"/></svg></span><div>Assistiu: Navegando na Internet<small>Hoje · 16h</small></div></li>
+     <li><span class="ok" style="background:#f59e0b"><svg class="ic" style="width:.9em"><use href="#i-star"/></svg></span><div>Concluiu: Videochamadas<small>Ontem · 14h</small></div></li>
+     <li><span class="ok" style="background:#8b5cf6"><svg class="ic" style="width:.9em"><use href="#i-bot"/></svg></span><div>Perguntou ao assistente sobre o Pix<small>Ontem · 10h</small></div></li>
+    </ul></div>
+    <div class="card cheer"><svg class="ic"><use href="#i-heart"/></svg>Você está fazendo a diferença na vida dela!<svg class="ic"><use href="#i-heart"/></svg></div>
+   </div>
+   <p class="note" style="margin-top:.8rem">Perfil e atividades de exemplo.</p>
+  </section>
+
+  <!-- PLANOS -->
+  <style>
+  .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;align-items:stretch;margin-top:1rem}
+  .plan{padding:1.8rem 1.5rem;display:flex;flex-direction:column;gap:.5rem;text-align:center;position:relative}
+  .plan .ic.top{width:3rem;height:3rem;color:var(--blue);margin:0 auto .3rem}
+  .plan h3{font-size:1.45rem}
+  .plan .price{font-size:1.7rem;font-weight:900;color:var(--navy);white-space:nowrap}.plan .price small{font-size:1rem;color:var(--muted)}
+  .plan ul{list-style:none;padding:0;margin:.8rem 0 1.2rem;display:grid;gap:.65rem;text-align:left}
+  .plan li{display:flex;gap:.6rem;align-items:center}
+  .plan li .ic{color:var(--ok)}
+  .plan .btn{margin-top:auto;width:100%}
+  .plan.best{border:3px solid var(--blue);transform:translateY(-10px)}
+  .tag{position:absolute;top:-16px;left:50%;transform:translateX(-50%);background:var(--blue);color:#fff;border-radius:999px;padding:.2rem 1rem;font-weight:800;font-size:.9rem;white-space:nowrap}
+  @media(max-width:860px){.plans{grid-template-columns:minmax(0,1fr)}.plan.best{transform:none;margin-top:10px}}
+  </style>
+  <section class="view" data-view="planos" hidden>
+   <div style="text-align:center;margin-bottom:1.6rem"><h1 style="font-size:clamp(1.8rem,3.2vw,2.5rem)">Escolha o plano ideal para você</h1><p style="color:var(--muted);font-size:1.15rem;margin-top:.5rem">Mais recursos, mais apoio e ainda mais aprendizado!</p></div>
+   <div class="plans">
+    <div class="card plan"><svg class="ic top"><use href="#i-gift"/></svg><h3>Plano Gratuito</h3><div class="price">R$ 0</div><p style="color:var(--muted)">Acesso básico para começar.</p>
+     <ul><li><svg class="ic"><use href="#i-check"/></svg>Cursos essenciais</li><li><svg class="ic"><use href="#i-check"/></svg>Assistente de IA</li><li><svg class="ic"><use href="#i-check"/></svg>Dicas de segurança</li></ul>
+     <button class="btn" id="free-signup" type="button">Começar grátis</button></div>
+    <div class="card plan best"><span class="tag">Mais escolhido</span><svg class="ic top"><use href="#i-heart"/></svg><h3>Plano Família</h3><div class="price">R$ 19,90<small>/mês</small></div><p style="color:var(--muted)">Para aprender junto com quem você ama.</p>
+     <ul><li><svg class="ic"><use href="#i-check"/></svg>Tudo do plano gratuito</li><li><svg class="ic"><use href="#i-check"/></svg>Todos os cursos e tutoriais</li><li><svg class="ic"><use href="#i-check"/></svg>Área da Família</li><li><svg class="ic"><use href="#i-check"/></svg>Assistente de IA por voz</li><li><svg class="ic"><use href="#i-check"/></svg>Suporte prioritário</li></ul>
+     <button class="btn" data-plan="Família">Assinar agora</button></div>
+    <div class="card plan"><svg class="ic top"><use href="#i-bank"/></svg><h3>Plano Institucional</h3><div class="price">Sob consulta</div><p style="color:var(--muted)">Ideal para grupos e instituições.</p>
+     <ul><li><svg class="ic"><use href="#i-check"/></svg>Treinamentos em grupo</li><li><svg class="ic"><use href="#i-check"/></svg>Relatórios de uso</li><li><svg class="ic"><use href="#i-check"/></svg>Painel administrativo</li><li><svg class="ic"><use href="#i-check"/></svg>Suporte dedicado</li></ul>
+     <button class="btn ghost" data-plan="Institucional">Falar com a equipe</button></div>
+   </div>
+  </section>
+
+  <!-- ADMIN -->
+  <style>
+  .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+  .kpi{padding:1.3rem;display:flex;gap:1rem;align-items:center}
+  .kpi .ico{width:3.2rem;height:3.2rem;border-radius:16px;display:grid;place-items:center;flex:none}
+  .kpi .ico .ic{width:1.8rem;height:1.8rem}
+  .kpi b{display:block;font-size:clamp(1.6rem,3vw,2.1rem);font-weight:900;color:var(--navy);line-height:1.1}
+  .kpi span{color:var(--muted);font-size:.95rem}
+  .kpi em{font-style:normal;color:var(--ok);font-size:.88rem;font-weight:800}
+  .adm{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:1rem;margin-top:1rem}
+  .adm .card{padding:1.3rem}
+  .adm h4{margin:0 0 .6rem;color:var(--navy);font-size:1.1rem}
+  .fig{position:relative;min-height:280px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+  .act{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
+  .act li{display:flex;gap:.8rem;align-items:center}
+  .act .a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff;flex:none}
+  .act small{display:block;color:var(--muted);font-size:.9rem}
+  table{width:100%;border-collapse:collapse;margin-top:.4rem}
+  th,td{text-align:left;padding:.7rem .5rem;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:.9rem}
+  .st{border-radius:999px;padding:.1rem .7rem;font-size:.85rem;font-weight:800;white-space:nowrap}
+  @media(max-width:860px){.kpis,.adm{grid-template-columns:minmax(0,1fr)}}
+  @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--muted)}}
+  </style>
+  <section class="view" data-view="admin" hidden>
+   <div class="vh"><div><h1>Dashboard</h1><p>Visão geral da plataforma.</p></div></div>
+   <div class="kpis">
+    <div class="card kpi"><div class="ico" style="background:var(--sky);color:var(--blue)"><svg class="ic"><use href="#i-users"/></svg></div><div><span>Total de usuários</span><b>2.480</b><em>+380 em maio</em></div></div>
+    <div class="card kpi"><div class="ico" style="background:#dcfce7;color:#15803d"><svg class="ic"><use href="#i-check"/></svg></div><div><span>Assinaturas ativas</span><b>820</b><em>33% dos usuários</em></div></div>
+    <div class="card kpi"><div class="ico" style="background:#ede9fe;color:#7c3aed"><svg class="ic"><use href="#i-play"/></svg></div><div><span>Cursos assistidos</span><b>12.350</b><em>5 por usuário</em></div></div>
+   </div>
+   <div class="adm">
+    <div class="card"><h4>Evolução de usuários</h4><div class="fig"><svg id="chart" role="img" aria-label="Usuários de janeiro a maio: 950, 1.300, 1.720, 2.100 e 2.480"></svg></div></div>
+    <div class="card"><h4>Últimas atividades</h4><ul class="act">
+     <li><span class="a" style="background:#ec4899">MS</span><div>Maria Silva<small>Concluiu o curso de Segurança Digital · 2h</small></div></li>
+     <li><span class="a" style="background:#0ea5e9">JP</span><div>João Pereira<small>Assinou o Plano Família · 3h</small></div></li>
+     <li><span class="a" style="background:#f59e0b">AC</span><div>Ana Costa<small>Usou o assistente de IA · 4h</small></div></li>
+     <li><span class="a" style="background:#10b981">RS</span><div>Roberto Santos<small>Criou uma conta · 5h</small></div></li>
+    </ul></div>
+   </div>
+   <div class="card" style="padding:1.3rem;margin-top:1rem"><h4 style="margin:0 0 .4rem;color:var(--navy)">Usuários recentes</h4>
+    <table class="stack"><thead><tr><th>Nome</th><th>Plano</th><th>Progresso</th><th>Status</th></tr></thead><tbody id="users"></tbody></table>
+   </div>
+   <p class="note" style="margin-top:.8rem">Números e nomes de exemplo, para demonstração do painel.</p>
+  </section>
+ </main>
+</div>
+
+<!-- ============ JANELAS ============ -->
+<style>
+.ov{position:fixed;inset:0;background:rgba(8,18,50,.55);display:grid;place-items:center;padding:16px;z-index:50}
+.dlg{width:min(620px,100%);max-height:90vh;overflow:auto;padding:1.6rem}
+.dlg h2{font-size:1.6rem;margin-bottom:.4rem}
+.vid{aspect-ratio:16/9;border-radius:18px;display:grid;place-items:center;color:#fff;margin:1rem 0;text-align:center;font-weight:800;gap:.3rem}
+.dlg ol{padding-left:1.4rem;display:grid;gap:.6rem;font-size:1.08rem}
+.row{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.3rem}
+.dlg label{display:block;font-weight:800;margin-top:.9rem}
+.dlg input{width:100%;min-height:52px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:0 1rem;font:inherit;font-size:1rem;margin-top:.3rem}
+</style>
+<div class="ov" id="ov" hidden><div class="card dlg" role="dialog" aria-modal="true" id="dlg"></div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('c60-'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('c60-'+k,JSON.stringify(v))}catch(e){}}};
+
+/* ---- tamanho da letra ---- */
+const sizes=[100,112.5,125,140];let fz=store.get('fz',0);
+const applyFz=()=>{document.documentElement.style.fontSize=sizes[fz]+'%'};applyFz();
+const setFz=d=>{fz=Math.max(0,Math.min(sizes.length-1,fz+d));store.set('fz',fz);applyFz()};
+$$('[data-fz]').forEach(b=>b.addEventListener('click',()=>setFz(+b.dataset.fz)));
+
+/* ---- cursos ---- */
+const C=[
+ {t:'Como usar o WhatsApp',c:'WhatsApp',m:15,i:'i-chat',g:'#22c55e,#0f766e',s:['Toque no ícone verde do WhatsApp para abrir.','Toque no nome da pessoa na lista de conversas.','Escreva a mensagem no campo de baixo e toque na setinha verde para enviar.','Para mandar áudio, segure o microfone enquanto fala e solte para enviar.']},
+ {t:'Navegando na Internet',c:'Internet',m:20,i:'i-globe',g:'#3b82f6,#1e3a8a',s:['Abra o navegador (Chrome ou Safari).','Toque na barra de cima e escreva o que procura.','Toque em "Ir" ou na lupa.','Toque no resultado que quiser ler. Para voltar, use a seta de voltar.']},
+ {t:'Segurança Digital',c:'Segurança',m:18,i:'i-shield',g:'#0ea5e9,#0c4a6e',s:['Nunca passe códigos que chegam por SMS para ninguém.','Desconfie de mensagens com pressa ou ameaça.','Crie senhas diferentes para cada aplicativo.','Na dúvida, ligue para a pessoa ou para o banco pelo número oficial.']},
+ {t:'Videochamadas (como fazer?)',c:'WhatsApp',m:12,i:'i-video',g:'#6366f1,#312e81',s:['Abra a conversa da pessoa no WhatsApp.','Toque no ícone de câmera no alto da tela.','Espere a pessoa atender e segure o celular na altura do rosto.','Para desligar, toque no botão vermelho.']},
+ {t:'Aplicativos úteis',c:'Celular',m:16,i:'i-apps',g:'#f59e0b,#b45309',s:['Abra a Play Store (Android) ou App Store (iPhone).','Busque o nome do aplicativo, como "Gov.br" ou do seu banco.','Confira se é o aplicativo oficial antes de instalar.','Toque em "Instalar" e aguarde.']},
+ {t:'Dicas para usar seu celular',c:'Celular',m:14,i:'i-phone',g:'#ec4899,#9d174d',s:['Aumente a letra nas configurações de tela.','Deixe o brilho mais alto para enxergar melhor.','Coloque os aplicativos que mais usa na primeira tela.','Carregue o celular toda noite.']},
+ {t:'Facebook sem medo',c:'Redes Sociais',m:17,i:'i-users',g:'#2563eb,#172554',s:['Abra o Facebook e role a tela para ver as novidades.','Toque em "Curtir" para mostrar que gostou.','Para comentar, toque em "Comentar" e escreva.','Aceite amizade só de quem você conhece.']},
+ {t:'Pix com segurança',c:'Segurança',m:10,i:'i-pix',g:'#14b8a6,#115e59',s:['Abra o aplicativo do seu banco e toque em "Pix".','Escolha "Pagar" ou "Transferir" e digite a chave.','Confira o nome de quem vai receber antes de confirmar.','Se alguém pedir Pix com pressa, desconfie e ligue para a pessoa.']}
+];
+const cats=['Todos','Celular','WhatsApp','Internet','Redes Sociais','Segurança'];
+let cat='Todos',done=new Set(store.get('done',[]));
+$('#chips').innerHTML=cats.map(c=>`<button data-c="${c}">${c}</button>`).join('');
+const renderCourses=()=>{
+ const q=$('#q').value.trim().toLowerCase();
+ $$('#chips button').forEach(b=>b.classList.toggle('on',b.dataset.c===cat));
+ const L=C.map((c,k)=>({...c,k})).filter(c=>(cat==='Todos'||c.c===cat)&&c.t.toLowerCase().includes(q));
+ $('#courses').innerHTML=L.length?L.map(c=>{const [a,b]=c.g.split(',');return `<article class="card course"><div class="thumb" style="background:linear-gradient(135deg,${a},${b})"><svg class="ic"><use href="#${c.i}"/></svg>${done.has(c.k)?'<span class="done">✓ Concluído</span>':''}</div><div class="bd"><h3>${esc(c.t)}</h3><p class="meta">Iniciante · ${c.m} min</p><button class="btn" data-k="${c.k}"><svg class="ic"><use href="#i-play"/></svg>Assistir</button></div></article>`}).join(''):'<div class="empty card">Nenhum curso encontrado. Tente outra palavra.</div>';
+ renderFam();
+};
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cat=b.dataset.c;renderCourses()}});
+$('#q').addEventListener('input',renderCourses);
+$('#courses').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)openLesson(+b.dataset.k)});
+
+/* ---- janelas ---- */
+const ov=$('#ov'),dlg=$('#dlg');let lastFocus=null;
+const open=html=>{lastFocus=document.activeElement;dlg.innerHTML=html;ov.hidden=false;dlg.querySelector('button,input')?.focus()};
+const close=()=>{ov.hidden=true;lastFocus?.focus?.()};
+ov.addEventListener('click',e=>{if(e.target===ov||e.target.closest('[data-close]'))close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)close()});
+const openLesson=k=>{const c=C[k],[a,b]=c.g.split(',');
+ open(`<h2>${esc(c.t)}</h2><p class="meta" style="color:var(--muted)">Iniciante · ${c.m} min</p><div class="vid" style="background:linear-gradient(135deg,${a},${b})"><div><svg class="ic" style="width:3rem;height:3rem"><use href="#i-play"/></svg><div>Espaço do vídeo da aula</div></div></div><h3 style="font-size:1.2rem">Passo a passo</h3><ol>${c.s.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><div class="row"><button class="btn" id="mk">${done.has(k)?'Desmarcar aula':'✓ Marcar como concluída'}</button><button class="btn ghost" data-close>Fechar</button></div>`);
+ $('#mk').addEventListener('click',()=>{done.has(k)?done.delete(k):done.add(k);store.set('done',[...done]);renderCourses();close()});
+};
+$$('[data-open="notif"]').forEach(b=>b.addEventListener('click',()=>open(`<h2>Notificações</h2><ul class="lst" style="margin-top:1rem"><li><span class="ok"><svg class="ic" style="width:.9em"><use href="#i-check"/></svg></span><div>Nova aula disponível: Pix com segurança<small>Hoje</small></div></li><li><span class="ok" style="background:#ec4899"><svg class="ic" style="width:.9em"><use href="#i-heart"/></svg></span><div>Sua neta mandou um parabéns pela aula concluída!<small>Ontem</small></div></li></ul><div class="row"><button class="btn" data-close>Ok</button></div>`)));
+$$('[data-plan]').forEach(b=>b.addEventListener('click',()=>{const p=b.dataset.plan;open(`<h2>${p==='Institucional'?'Falar com a equipe':'Plano '+esc(p)}</h2><p style="color:var(--muted)">${p==='Institucional'?'Deixe seu contato e retornamos com uma proposta para seu grupo.':'Crie sua conta para começar.'}</p><form id="pf"><label>Nome<input required autocomplete="name"></label><label>Celular com DDD<input required inputmode="tel" autocomplete="tel"></label><div class="row"><button class="btn">Continuar</button><button type="button" class="btn ghost" data-close>Voltar</button></div><p class="note" style="margin-top:.8rem">Demonstração: cadastro e pagamento ainda não estão conectados.</p></form>`);$('#pf').addEventListener('submit',e=>{e.preventDefault();dlg.innerHTML=`<h2>Tudo certo! 🎉</h2><p style="font-size:1.1rem;margin-top:.5rem">Na versão final, aqui entra a confirmação do cadastro${p==='Família'?' e o pagamento':''}.</p><div class="row"><a class="btn" href="#cursos" data-close>Ver os cursos</a></div>`})}));
+
+/* ---- assistente ---- */
+const A=[
+ [/whats|zap|mensagem|áudio|audio/i,`Vamos lá! Para mandar mensagem no WhatsApp:<ol><li>Toque no ícone verde do WhatsApp.</li><li>Toque no nome da pessoa.</li><li>Escreva embaixo e toque na <b>setinha verde</b>.</li></ol>Para mandar áudio, <b>segure o microfone</b> enquanto fala e solte para enviar. Quer ver a aula completa? <a href="#cursos">Abrir cursos</a>`],
+ [/pix/i,`O Pix é um jeito de mandar dinheiro na hora, a qualquer dia e horário, pelo aplicativo do banco.<ul><li>Você usa uma <b>chave</b>: CPF, celular, e-mail ou um código.</li><li>Antes de confirmar, <b>confira o nome</b> de quem vai receber.</li><li>Se alguém pedir Pix com pressa, mesmo dizendo ser parente, <b>ligue para a pessoa antes</b>.</li></ul>`],
+ [/letra|fonte|enxerg|tamanho/i,`Claro! No celular:<ul><li><b>Android:</b> Configurações → Tela → Tamanho da fonte.</li><li><b>iPhone:</b> Ajustes → Tela e Brilho → Tamanho do Texto.</li></ul>Aqui no site eu já aumentei a letra para você. Use os botões <b>A+</b> e <b>A−</b> lá em cima quando quiser.`,()=>setFz(1)],
+ [/tutorial|aula|curso|vídeo|video/i,`Temos aulas curtinhas para você! As mais procuradas são <b>Como usar o WhatsApp</b> e <b>Segurança Digital</b>. <a href="#cursos">Ver todos os cursos</a>`],
+ [/golpe|segur|senha|código|codigo|fraude/i,`Sinais de golpe:<ul><li>Pedem <b>código</b> que chegou por SMS.</li><li>Têm <b>pressa</b> ou fazem ameaça.</li><li>Pessoa "conhecida" com <b>número novo</b> pedindo dinheiro.</li><li>Links estranhos prometendo prêmios.</li></ul>Na dúvida, não clique e ligue para a pessoa ou para o banco pelo número oficial.`],
+ [/videochamada|chamada de vídeo|câmera|camera/i,`Para fazer videochamada no WhatsApp: abra a conversa da pessoa e toque no ícone da <b>câmera</b> no alto da tela. Para desligar, toque no botão <b>vermelho</b>.`],
+ [/^(oi|olá|ola|bom dia|boa tarde|boa noite)/i,`Olá! Que bom ter você aqui. Pode me perguntar sobre WhatsApp, Pix, golpes, videochamada ou como aumentar a letra.`]
+];
+const log=$('#log');
+const say=(h,me)=>{const d=document.createElement('div');d.className='m '+(me?'me':'bot');if(me)d.textContent=h;else d.innerHTML=h;log.appendChild(d);log.scrollTop=log.scrollHeight};
+say('Olá! Eu sou o assistente do Conecta 60+. Como posso te ajudar hoje?');
+const ask=q=>{q=q.trim();if(!q)return;say(q,true);const r=A.find(([re])=>re.test(q));setTimeout(()=>{if(r){say(r[1]);r[2]?.()}else say('Ainda estou aprendendo sobre isso. Posso ajudar com <b>WhatsApp</b>, <b>Pix</b>, <b>golpes</b>, <b>videochamada</b> ou <b>tamanho da letra</b>.')},450)};
+$('#sugs').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b)ask(b.dataset.q)});
+$('#ask').addEventListener('submit',e=>{e.preventDefault();ask($('#msg').value);$('#msg').value=''});
+
+/* ---- família ---- */
+function renderFam(){
+ const base=[0,2,3],set=new Set([...base,...done]),show=[0,2,3,1,5];
+ const n=show.filter(k=>set.has(k)).length;
+ $('#cc').textContent=n+' de 5';
+ const pct=Math.round(60+n*5);$('#pg').textContent=pct+'%';$('#pgb').style.width=pct+'%';
+ $('#famdone').innerHTML=show.map(k=>`<li><span class="ok ${set.has(k)?'':'no'}"><svg class="ic" style="width:.9em"><use href="#i-check"/></svg></span><div>${esc(C[k].t)}</div></li>`).join('');
+}
+
+/* ---- admin ---- */
+const U=[['Maria Aparecida','Família',75,'Ativa'],['João Pereira','Família',40,'Ativo'],['Ana Costa','Gratuito',20,'Ativa'],['Roberto Santos','Gratuito',5,'Novo'],['Lar Bem Viver','Institucional',62,'Ativo']];
+$('#users').innerHTML=U.map(u=>`<tr><td>${esc(u[0])}</td><td>${esc(u[1])}</td><td>${u[2]}%</td><td><span class="st" style="background:${u[3]==='Novo'?'#fef3c7;color:#92400e':'#dcfce7;color:#166534'}">${esc(u[3])}</span></td></tr>`).join('');
+const D=[['Jan',950],['Fev',1300],['Mar',1720],['Abr',2100],['Mai',2480]],s=$('#chart');
+const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W)return;const l=40,r=16,t=16,b=30,max=3000;
+ const x=i=>l+(W-l-r)*i/(D.length-1),y=v=>t+(H-t-b)*(1-v/max);
+ let g='';[0,1000,2000,3000].forEach(v=>{g+=`<line x1="${l}" x2="${W-r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${l-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--muted)">${v?v/1000+'k':0}</text>`});
+ const pts=D.map((d,i)=>`${x(i)},${y(d[1])}`).join(' ');
+ g+=`<polygon points="${l},${y(0)} ${pts} ${W-r},${y(0)}" fill="var(--blue)" opacity=".12"/><polyline points="${pts}" fill="none" stroke="var(--blue)" stroke-width="3.5" stroke-linejoin="round"/>`;
+ D.forEach((d,i)=>{g+=`<circle cx="${x(i)}" cy="${y(d[1])}" r="6" fill="var(--card)" stroke="var(--blue)" stroke-width="3"/><text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--muted)">${d[0]}</text>`;if(W>420)g+=`<text x="${x(i)}" y="${y(d[1])-12}" text-anchor="middle" font-size="12" font-weight="800" fill="var(--navy)">${d[1].toLocaleString('pt-BR')}</text>`});
+ s.innerHTML=g};
+const ro=new ResizeObserver(draw);ro.observe(s);
+
+/* ---- rotas ---- */
+const views=['cursos','assistente','familia','planos','admin'];
+const route=()=>{const h=location.hash.slice(1);
+ if(h==='sobre-nos'){location.hash='inicio';setTimeout(()=>$('#sobre').scrollIntoView({behavior:'smooth'}),50);return}
+ const v=views.includes(h)?h:null;
+ $('#pub').hidden=!!v;$('#appv').hidden=!v;
+ $$('[data-view]').forEach(s=>s.hidden=s.dataset.view!==v);
+ $$('.side a').forEach(a=>a.classList.toggle('on',v&&a.getAttribute('href')==='#'+v));
+ if(v==='admin')draw();
+ window.scrollTo(0,0)};
+$$('[data-cat]').forEach(a=>a.addEventListener('click',()=>{cat=a.dataset.cat;renderCourses()}));
+addEventListener('hashchange',route);
+renderCourses();route();
+}
+</script>
+
+<!-- ===== MODAL DE AUTENTICAÇÃO ===== -->
+<dialog id="auth-modal" aria-labelledby="auth-form-title">
+  <h2 id="auth-form-title">Entrar</h2>
+  <form id="auth-form">
+    <label for="auth-email">E-mail</label>
+    <input type="email" id="auth-email" autocomplete="email" required>
+    <label for="auth-password">Senha</label>
+    <input type="password" id="auth-password" autocomplete="current-password" required>
+    <p id="auth-message" role="status" aria-live="polite"></p>
+    <button type="submit" id="auth-submit">Entrar</button>
+  </form>
+  <button type="button" id="auth-toggle">Não tem conta? Cadastre-se</button>
+  <button type="button" class="btn ghost" id="auth-close">Fechar</button>
+</dialog>
+
+<script type="module" src="auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "hosting": {
+    "public": "hosting-public",
+    "predeploy": "node build-hosting.js"
+  }
+}

@@ -1,6 +1,17 @@
 {
   "hosting": {
     "public": "hosting-public",
-    "predeploy": "node build-hosting.js"
+    "predeploy": "node build-hosting.js",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
   }
 }

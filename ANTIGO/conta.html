@@ -54,6 +54,17 @@
             text-align: center;
             margin-bottom: 1rem;
             line-height: 1.2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .logo-sidebar img {
+            width: 50px;
+            height: 50px;
+            border-radius: 8px;
+            object-fit: cover;
         }
 
         .logo-sidebar .plus {
@@ -305,7 +316,165 @@
             color: #0052a3;
         }
 
-        /* ========== MODAL ========== */
+        /* ========== PRICING SECTION ========== */
+        .pricing-section {
+            margin: 3rem 0;
+            padding: 3rem;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            border-radius: 20px;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .pricing-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+            color: var(--white);
+        }
+
+        .pricing-section p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .pricing-card {
+            background: var(--white);
+            color: var(--dark-gray);
+            padding: 2.5rem 2rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #d4af37 0%, #c99f27 100%);
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+        }
+
+        .pricing-card.featured {
+            border: 2px solid #d4af37;
+            transform: scale(1.05);
+        }
+
+        .pricing-card.featured:hover {
+            transform: scale(1.05) translateY(-10px);
+        }
+
+        .pricing-card .badge {
+            position: absolute;
+            top: 20px;
+            right: -40px;
+            background: #d4af37;
+            color: #1e3c72;
+            padding: 0.5rem 2rem;
+            transform: rotate(45deg);
+            font-weight: 700;
+            font-size: 0.75rem;
+        }
+
+        .pricing-card .plan-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1e3c72;
+            margin-bottom: 1rem;
+        }
+
+        .pricing-card .plan-description {
+            font-size: 0.95rem;
+            color: var(--medium-gray);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .pricing-card .price {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #1e3c72;
+            margin-bottom: 0.5rem;
+        }
+
+        .pricing-card .price-period {
+            font-size: 0.9rem;
+            color: var(--medium-gray);
+            margin-bottom: 2rem;
+        }
+
+        .pricing-features {
+            text-align: left;
+            margin-bottom: 2rem;
+        }
+
+        .pricing-features li {
+            list-style: none;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 0.95rem;
+            color: var(--dark-gray);
+        }
+
+        .pricing-features li:last-child {
+            border-bottom: none;
+        }
+
+        .pricing-features li::before {
+            content: '✓ ';
+            color: #27ae60;
+            font-weight: 700;
+            margin-right: 0.8rem;
+        }
+
+        .pricing-btn {
+            width: 100%;
+            padding: 1.2rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .pricing-btn.primary {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: var(--white);
+        }
+
+        .pricing-btn.primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(30, 60, 114, 0.3);
+        }
+
+        .pricing-btn.secondary {
+            background: var(--light-gray);
+            color: #1e3c72;
+            border: 2px solid #1e3c72;
+        }
+
+        .pricing-btn.secondary:hover {
+            background: #1e3c72;
+            color: var(--white);
+        }
         .modal {
             display: none;
             position: fixed;
@@ -514,7 +683,10 @@
     <!-- ========== SIDEBAR ========== -->
     <aside class="sidebar" id="sidebar">
         <div class="logo-sidebar">
-            Conecta <span class="plus">60+</span>
+            <img src="img/istockphoto-1413583709-612x612.jpg" alt="Conecta 60+">
+            <div>
+                Conecta <span class="plus">60+</span>
+            </div>
         </div>
         
         <nav class="nav-links">
@@ -598,6 +770,71 @@
                 <div class="info-group">
                     <div class="info-label">Interesse Principal:</div>
                     <div class="info-value">Tecnologia e Bem-estar</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== PRICING SECTION ========== -->
+        <div class="pricing-section">
+            <h2>Escolha Seu Plano 💎</h2>
+            <p>Desbloqueie mais recursos e experiências com o Conecta 60+</p>
+            
+            <div class="pricing-cards">
+                <!-- Plano Básico -->
+                <div class="pricing-card">
+                    <div class="plan-name">📱 Básico</div>
+                    <div class="plan-description">Perfeito para começar sua jornada</div>
+                    <div class="price">Grátis</div>
+                    <div class="price-period">para sempre</div>
+                    
+                    <ul class="pricing-features">
+                        <li>Acesso a tutoriais básicos</li>
+                        <li>Comunidade de aprendizado</li>
+                        <li>1 certificado por mês</li>
+                        <li>Suporte por email</li>
+                        <li>App móvel limitado</li>
+                    </ul>
+                    
+                    <button class="pricing-btn secondary">Plano Atual</button>
+                </div>
+
+                <!-- Plano Premium -->
+                <div class="pricing-card featured">
+                    <div class="badge">POPULAR</div>
+                    <div class="plan-name">⭐ Premium</div>
+                    <div class="plan-description">Mais recursos e benefícios</div>
+                    <div class="price">R$ 29,90</div>
+                    <div class="price-period">/mês</div>
+                    
+                    <ul class="pricing-features">
+                        <li>Acesso a todos os tutoriais</li>
+                        <li>Comunidade premium exclusiva</li>
+                        <li>Certificados ilimitados</li>
+                        <li>Suporte prioritário 24/7</li>
+                        <li>App móvel completo</li>
+                        <li>Webinars ao vivo mensais</li>
+                    </ul>
+                    
+                    <button class="pricing-btn primary">Assinar Agora</button>
+                </div>
+
+                <!-- Plano Profissional -->
+                <div class="pricing-card">
+                    <div class="plan-name">👑 Profissional</div>
+                    <div class="plan-description">Máxima experiência e exclusividade</div>
+                    <div class="price">R$ 59,90</div>
+                    <div class="price-period">/mês</div>
+                    
+                    <ul class="pricing-features">
+                        <li>Tudo do plano Premium</li>
+                        <li>Mentoria personalizada</li>
+                        <li>Acesso antecipado a novos cursos</li>
+                        <li>Certificados premium customizados</li>
+                        <li>Networking VIP com especialistas</li>
+                        <li>Workshops exclusivos</li>
+                    </ul>
+                    
+                    <button class="pricing-btn primary">Conhecer Mais</button>
                 </div>
             </div>
         </div>

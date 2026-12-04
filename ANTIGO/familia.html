@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Área da Família - Conecta 60+">
+    <meta name="theme-color" content="#003d7a">
+    <title>Área da Família - Conecta 60+</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #003d7a;
+            --primary-blue: #0066cc;
+            --accent-blue: #4a90e2;
+            --light-blue: #e8f1ff;
+            --white: #ffffff;
+            --dark-gray: #2c3e50;
+            --medium-gray: #7f8c8d;
+            --light-gray: #ecf0f1;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #f0f4f8 0%, #ffffff 100%);
+            color: var(--dark-gray);
+        }
+
+        /* ========== HEADER ========== */
+        header {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-blue) 100%);
+            color: var(--white);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow-lg);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-weight: 800;
+            font-size: 1.3rem;
+            cursor: pointer;
+        }
+
+        .logo img {
+            width: 45px;
+            height: 45px;
+            border-radius: 8px;
+        }
+
+        .logo .plus {
+            color: #d4af37;
+        }
+
+        .nav-top {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-top a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-top a:hover, .nav-top a.active {
+            color: #d4af37;
+        }
+
+        .nav-top button {
+            background: #d4af37;
+            color: var(--primary-dark);
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 20px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .nav-top button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 1rem;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        /* ========== CONTAINER ========== */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* ========== PAGE HEADER ========== */
+        .page-header {
+            background: var(--light-blue);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+        }
+
+        .page-header h1 {
+            font-size: 2rem;
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            color: var(--medium-gray);
+        }
+
+        /* ========== GRID LAYOUT ========== */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* ========== PROFILE CARD ========== */
+        .profile-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--accent-blue) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            margin: 0 auto 1.5rem;
+            border: 4px solid var(--white);
+            box-shadow: 0 4px 15px rgba(0, 102, 204, 0.2);
+        }
+
+        .profile-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-status {
+            color: var(--success);
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .progress-info {
+            background: var(--light-gray);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+        }
+
+        .progress-info h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-dark);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: var(--light-gray);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-blue) 0%, var(--accent-blue) 100%);
+            width: 75%;
+            border-radius: 10px;
+        }
+
+        .progress-text {
+            font-size: 0.9rem;
+            color: var(--medium-gray);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-box {
+            background: var(--light-blue);
+            padding: 1rem;
+            border-radius: 10px;
+        }
+
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--medium-gray);
+        }
+
+        /* ========== INFO CARDS ========== */
+        .info-cards {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .info-cards h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-dark);
+        }
+
+        .info-group {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .info-group:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            font-weight: 700;
+            color: var(--primary-blue);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-value {
+            color: var(--dark-gray);
+            font-size: 1rem;
+        }
+
+        /* ========== CONNECTIONS ========== */
+        .connections-section {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .connections-section h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-dark);
+        }
+
+        .connection-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            border-radius: 10px;
+            background: var(--light-blue);
+            margin-bottom: 1rem;
+        }
+
+        .connection-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary-blue);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-right: 1rem;
+        }
+
+        .connection-info h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .connection-info p {
+            font-size: 0.85rem;
+            color: var(--medium-gray);
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-top {
+                display: none;
+            }
+
+            .page-header h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ========== HEADER ========== -->
+    <header>
+        <div class="logo" onclick="goTo('index.html')">
+            <img src="img/istockphoto-1413583709-612x612.jpg" alt="Conecta 60+">
+            <span>Conecta <span class="plus">60+</span></span>
+        </div>
+        
+        <nav class="nav-top">
+            <a href="index.html">Início</a>
+            <a href="tutoriais.html">Cursos e Tutoriais</a>
+            <a href="assistente.html">Assistente IA</a>
+            <a href="familia.html" class="active">Área da Família</a>
+            <a href="planos.html">Planos</a>
+            <button onclick="goTo('conta.html')">Minha Conta</button>
+        </nav>
+
+        <div class="header-icons">
+            <span>🔔</span>
+            <span onclick="goTo('conta.html')">👤</span>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- ========== PAGE HEADER ========== -->
+        <div class="page-header">
+            <h1>👥 Área da Família</h1>
+            <p>Conecte-se com seus familiares e amigos no Conecta 60+</p>
+        </div>
+
+        <!-- ========== CONTENT GRID ========== -->
+        <div class="content-grid">
+            <!-- PROFILE CARD -->
+            <div class="profile-card">
+                <div class="profile-avatar">👨‍🦳</div>
+                <div class="profile-name">João Silva</div>
+                <div class="profile-status">✅ Perfil Completo</div>
+
+                <div class="progress-info">
+                    <h3>Progresso Geral</h3>
+                    <div class="progress-bar">
+                        <div class="progress-bar-fill"></div>
+                    </div>
+                    <div class="progress-text">75% completo</div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div class="stat-number">12</div>
+                        <div class="stat-label">Cursos</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">5</div>
+                        <div class="stat-label">Certificados</div>
+                    </div>
+                </div>
+
+                <button style="width: 100%; padding: 0.8rem; background: var(--primary-blue); color: var(--white); border: none; border-radius: 10px; font-weight: 700; cursor: pointer;">
+                    ✏️ Editar Perfil
+                </button>
+            </div>
+
+            <!-- INFO CARDS -->
+            <div>
+                <div class="info-cards">
+                    <h2>📋 Informações Pessoais</h2>
+
+                    <div class="info-group">
+                        <div class="info-label">Email:</div>
+                        <div class="info-value">joao.silva@email.com</div>
+                    </div>
+
+                    <div class="info-group">
+                        <div class="info-label">Telefone:</div>
+                        <div class="info-value">(11) 98765-4321</div>
+                    </div>
+
+                    <div class="info-group">
+                        <div class="info-label">Data de Nascimento:</div>
+                        <div class="info-value">15 de Março de 1960</div>
+                    </div>
+
+                    <div class="info-group">
+                        <div class="info-label">Localização:</div>
+                        <div class="info-value">São Paulo, SP</div>
+                    </div>
+
+                    <div class="info-group">
+                        <div class="info-label">Interesse Principal:</div>
+                        <div class="info-value">Tecnologia e Bem-estar</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== CONNECTIONS ========== -->
+        <div class="connections-section">
+            <h2>👨‍👩‍👦 Seus Contatos (8 pessoas)</h2>
+
+            <div class="connection-item">
+                <div class="connection-avatar">👩‍🦰</div>
+                <div class="connection-info">
+                    <h3>Maria Silva</h3>
+                    <p>Filha - Online agora</p>
+                </div>
+            </div>
+
+            <div class="connection-item">
+                <div class="connection-avatar">👨</div>
+                <div class="connection-info">
+                    <h3>Carlos Silva</h3>
+                    <p>Filho - Visto há 2 dias</p>
+                </div>
+            </div>
+
+            <div class="connection-item">
+                <div class="connection-avatar">👵</div>
+                <div class="connection-info">
+                    <h3>Dóra Silva</h3>
+                    <p>Amiga - Online agora</p>
+                </div>
+            </div>
+
+            <div class="connection-item">
+                <div class="connection-avatar">👴</div>
+                <div class="connection-info">
+                    <h3>Pedro Costa</h3>
+                    <p>Amigo - Visto há 1 hora</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function goTo(page) {
+            window.location.href = page;
+        }
+    </script>
+</body>
+</html>

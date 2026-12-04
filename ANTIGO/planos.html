@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Planos e Assinaturas - Conecta 60+">
+    <meta name="theme-color" content="#003d7a">
+    <title>Planos - Conecta 60+</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #003d7a;
+            --primary-blue: #0066cc;
+            --accent-blue: #4a90e2;
+            --light-blue: #e8f1ff;
+            --white: #ffffff;
+            --dark-gray: #2c3e50;
+            --medium-gray: #7f8c8d;
+            --light-gray: #ecf0f1;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #f0f4f8 0%, #ffffff 100%);
+            color: var(--dark-gray);
+        }
+
+        /* ========== HEADER ========== */
+        header {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-blue) 100%);
+            color: var(--white);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow-lg);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-weight: 800;
+            font-size: 1.3rem;
+            cursor: pointer;
+        }
+
+        .logo img {
+            width: 45px;
+            height: 45px;
+            border-radius: 8px;
+        }
+
+        .logo .plus {
+            color: #d4af37;
+        }
+
+        .nav-top {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-top a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-top a:hover, .nav-top a.active {
+            color: #d4af37;
+        }
+
+        .nav-top button {
+            background: #d4af37;
+            color: var(--primary-dark);
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 20px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .nav-top button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 1rem;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        /* ========== CONTAINER ========== */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* ========== PAGE HEADER ========== */
+        .page-header {
+            background: var(--light-blue);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 2rem;
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            color: var(--medium-gray);
+        }
+
+        /* ========== ADMIN DASHBOARD ========== */
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .admin-header h2 {
+            font-size: 1.8rem;
+            color: var(--primary-dark);
+        }
+
+        /* ========== STATS GRID ========== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow-lg);
+            border-top: 4px solid var(--primary-blue);
+        }
+
+        .stat-card.orange {
+            border-top-color: #f39c12;
+        }
+
+        .stat-card.green {
+            border-top-color: #27ae60;
+        }
+
+        .stat-card.purple {
+            border-top-color: #9b59b6;
+        }
+
+        .stat-card-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card.orange .stat-card-number {
+            color: #f39c12;
+        }
+
+        .stat-card.green .stat-card-number {
+            color: #27ae60;
+        }
+
+        .stat-card.purple .stat-card-number {
+            color: #9b59b6;
+        }
+
+        .stat-card-label {
+            color: var(--medium-gray);
+            font-weight: 600;
+        }
+
+        /* ========== PRICING CARDS ========== */
+        .pricing-section {
+            margin-bottom: 3rem;
+        }
+
+        .pricing-title {
+            font-size: 1.8rem;
+            color: var(--primary-dark);
+            margin-bottom: 2rem;
+        }
+
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .pricing-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+        }
+
+        .pricing-card.featured {
+            border: 3px solid #d4af37;
+            transform: scale(1.05);
+        }
+
+        .pricing-card.featured:hover {
+            transform: scale(1.05) translateY(-10px);
+        }
+
+        .pricing-badge {
+            position: absolute;
+            top: 20px;
+            right: -40px;
+            background: #d4af37;
+            color: var(--primary-dark);
+            padding: 0.5rem 2rem;
+            transform: rotate(45deg);
+            font-weight: 700;
+            font-size: 0.75rem;
+        }
+
+        .pricing-header {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-blue) 100%);
+            color: var(--white);
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .pricing-header h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .pricing-header p {
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .pricing-body {
+            padding: 2rem;
+        }
+
+        .price {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .price-period {
+            color: var(--medium-gray);
+            margin-bottom: 1.5rem;
+        }
+
+        .features-list {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .features-list li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid var(--light-gray);
+            color: var(--dark-gray);
+        }
+
+        .features-list li:last-child {
+            border-bottom: none;
+        }
+
+        .features-list li::before {
+            content: '✓ ';
+            color: var(--success);
+            font-weight: 700;
+            margin-right: 0.8rem;
+        }
+
+        .pricing-button {
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .pricing-button.primary {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-blue) 100%);
+            color: var(--white);
+        }
+
+        .pricing-button.primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 102, 204, 0.3);
+        }
+
+        .pricing-button.secondary {
+            background: var(--light-blue);
+            color: var(--primary-blue);
+            border: 2px solid var(--primary-blue);
+        }
+
+        .pricing-button.secondary:hover {
+            background: var(--primary-blue);
+            color: var(--white);
+        }
+
+        /* ========== CHART ========== */
+        .chart-section {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .chart-section h2 {
+            font-size: 1.5rem;
+            color: var(--primary-dark);
+            margin-bottom: 1.5rem;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .nav-top {
+                display: none;
+            }
+
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+
+            .pricing-card.featured:hover {
+                transform: translateY(-10px);
+            }
+
+            .pricing-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-header h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ========== HEADER ========== -->
+    <header>
+        <div class="logo" onclick="goTo('index.html')">
+            <img src="img/istockphoto-1413583709-612x612.jpg" alt="Conecta 60+">
+            <span>Conecta <span class="plus">60+</span></span>
+        </div>
+        
+        <nav class="nav-top">
+            <a href="index.html">Início</a>
+            <a href="tutoriais.html">Cursos e Tutoriais</a>
+            <a href="assistente.html">Assistente IA</a>
+            <a href="familia.html">Área da Família</a>
+            <a href="planos.html" class="active">Planos</a>
+            <button onclick="goTo('conta.html')">Minha Conta</button>
+        </nav>
+
+        <div class="header-icons">
+            <span>🔔</span>
+            <span onclick="goTo('conta.html')">👤</span>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- ========== PAGE HEADER ========== -->
+        <div class="page-header">
+            <h1>📊 Painel Administrativo</h1>
+            <p>Monitore seu progresso e escolha o melhor plano para você</p>
+        </div>
+
+        <!-- ========== ADMIN HEADER ========== -->
+        <div class="admin-header">
+            <h2>Dashboard</h2>
+        </div>
+
+        <!-- ========== STATS GRID ========== -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-card-number">2.480</div>
+                <div class="stat-card-label">Usuários Ativos</div>
+            </div>
+            <div class="stat-card orange">
+                <div class="stat-card-number">820</div>
+                <div class="stat-card-label">Cursos Concluídos</div>
+            </div>
+            <div class="stat-card green">
+                <div class="stat-card-number">12.350</div>
+                <div class="stat-card-label">Horas de Aprendizado</div>
+            </div>
+            <div class="stat-card purple">
+                <div class="stat-card-number">450</div>
+                <div class="stat-card-label">Certificados Emitidos</div>
+            </div>
+        </div>
+
+        <!-- ========== CHART ========== -->
+        <div class="chart-section" style="margin-bottom: 3rem;">
+            <h2>📈 Crescimento Mensal</h2>
+            <div class="chart-container">
+                <canvas id="myChart"></canvas>
+            </div>
+        </div>
+
+        <!-- ========== PRICING SECTION ========== -->
+        <div class="pricing-section">
+            <h2 class="pricing-title">💎 Escolha Seu Plano</h2>
+            
+            <div class="pricing-cards">
+                <!-- Plano Padrão -->
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>📱 Padrão</h3>
+                        <p>Perfeito para começar</p>
+                    </div>
+                    <div class="pricing-body">
+                        <div class="price">Grátis</div>
+                        <div class="price-period">para sempre</div>
+                        
+                        <ul class="features-list">
+                            <li>Acesso a tutoriais básicos</li>
+                            <li>Comunidade de aprendizado</li>
+                            <li>1 certificado por mês</li>
+                            <li>Suporte por email</li>
+                            <li>App móvel limitado</li>
+                        </ul>
+                        
+                        <button class="pricing-button secondary">Plano Atual</button>
+                    </div>
+                </div>
+
+                <!-- Plano Premium -->
+                <div class="pricing-card featured">
+                    <div class="pricing-badge">POPULAR</div>
+                    <div class="pricing-header" style="background: linear-gradient(135deg, #d4af37 0%, #c99f27 100%);">
+                        <h3 style="color: var(--primary-dark);">⭐ Premium</h3>
+                        <p style="color: rgba(0, 0, 0, 0.8);">Mais recursos e benefícios</p>
+                    </div>
+                    <div class="pricing-body">
+                        <div class="price" style="color: #d4af37;">R$ 29,90</div>
+                        <div class="price-period">/mês</div>
+                        
+                        <ul class="features-list">
+                            <li>Acesso a todos os tutoriais</li>
+                            <li>Comunidade premium exclusiva</li>
+                            <li>Certificados ilimitados</li>
+                            <li>Suporte prioritário 24/7</li>
+                            <li>App móvel completo</li>
+                            <li>Webinars ao vivo mensais</li>
+                        </ul>
+                        
+                        <button class="pricing-button primary" onclick="subscribe('premium')">Assinar Agora</button>
+                    </div>
+                </div>
+
+                <!-- Plano Profissional -->
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>👑 Profissional</h3>
+                        <p>Máxima experiência</p>
+                    </div>
+                    <div class="pricing-body">
+                        <div class="price">R$ 59,90</div>
+                        <div class="price-period">/mês</div>
+                        
+                        <ul class="features-list">
+                            <li>Tudo do plano Premium</li>
+                            <li>Mentoria personalizada</li>
+                            <li>Acesso antecipado a novos cursos</li>
+                            <li>Certificados premium customizados</li>
+                            <li>Networking VIP com especialistas</li>
+                            <li>Workshops exclusivos</li>
+                        </ul>
+                        
+                        <button class="pricing-button primary" onclick="subscribe('profissional')">Conhecer Mais</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Chart.js Graph
+        const ctx = document.getElementById('myChart').getContext('2d');
+        const myChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'],
+                datasets: [{
+                    label: 'Usuários Ativos',
+                    data: [1200, 1400, 1300, 1600, 1800, 2000, 2200, 2300, 2400, 2420, 2450, 2480],
+                    borderColor: '#0066cc',
+                    backgroundColor: 'rgba(0, 102, 204, 0.1)',
+                    borderWidth: 3,
+                    tension: 0.4,
+                    fill: true,
+                    pointBackgroundColor: '#0066cc',
+                    pointRadius: 6,
+                    pointHoverRadius: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: true,
+                        labels: {
+                            font: { size: 14 },
+                            color: '#2c3e50'
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: '#ecf0f1' }
+                    },
+                    x: {
+                        grid: { color: '#ecf0f1' }
+                    }
+                }
+            }
+        });
+
+        function goTo(page) {
+            window.location.href = page;
+        }
+
+        function subscribe(plan) {
+            alert(`Você selecionou o plano ${plan}! Redirecionando para pagamento...`);
+            // Aqui você integraria com seu sistema de pagamento
+        }
+    </script>
+</body>
+</html>

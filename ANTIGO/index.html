@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Conecta 60+ - Tecnologia que aproxima, ensina e transforma">
+    <meta name="theme-color" content="#003d7a">
+    <title>Conecta 60+ - Página Inicial</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #003d7a;
+            --primary-blue: #0066cc;
+            --accent-blue: #4a90e2;
+            --light-blue: #e8f1ff;
+            --white: #ffffff;
+            --dark-gray: #2c3e50;
+            --medium-gray: #7f8c8d;
+            --light-gray: #ecf0f1;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #f0f4f8 0%, #ffffff 100%);
+            color: var(--dark-gray);
+        }
+
+        /* ========== HEADER ========== */
+        header {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-blue) 100%);
+            color: var(--white);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow-lg);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-weight: 800;
+            font-size: 1.3rem;
+        }
+
+        .logo img {
+            width: 45px;
+            height: 45px;
+            border-radius: 8px;
+        }
+
+        .logo .plus {
+            color: #d4af37;
+        }
+
+        .nav-top {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-top a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-top a:hover {
+            color: #d4af37;
+        }
+
+        .nav-top button {
+            background: #d4af37;
+            color: var(--primary-dark);
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 20px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .nav-top button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 1rem;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        /* ========== CONTAINER ========== */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* ========== HERO SECTION ========== */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            margin-bottom: 4rem;
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .hero-content h1 {
+            font-size: 2.8rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            color: var(--primary-dark);
+        }
+
+        .hero-content h1 strong {
+            color: var(--primary-blue);
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            color: var(--medium-gray);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-blue) 100%);
+            color: var(--white);
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 102, 204, 0.3);
+        }
+
+        .hero-image {
+            text-align: center;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 15px;
+        }
+
+        /* ========== FEATURES GRID ========== */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+            color: var(--primary-dark);
+        }
+
+        .feature-card p {
+            font-size: 0.95rem;
+            color: var(--medium-gray);
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 1.5rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .nav-top {
+                display: none;
+            }
+
+            .header-icons {
+                gap: 0.5rem;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ========== HEADER ========== -->
+    <header>
+        <div class="logo">
+            <img src="img/istockphoto-1413583709-612x612.jpg" alt="Conecta 60+">
+            <span>Conecta <span class="plus">60+</span></span>
+        </div>
+        
+        <nav class="nav-top">
+            <a href="index.html">Início</a>
+            <a href="tutoriais.html">Cursos e Tutoriais</a>
+            <a href="assistente.html">Assistente IA</a>
+            <a href="familia.html">Área da Família</a>
+            <a href="planos.html">Planos</a>
+            <button onclick="goTo('conta.html')">Minha Conta</button>
+        </nav>
+
+        <div class="header-icons">
+            <span>🔔</span>
+            <span onclick="goTo('conta.html')">👤</span>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- ========== HERO SECTION ========== -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Tecnologia que <strong>aproxima, ensina</strong> e <strong>transforma.</strong></h1>
+                <p>A terceira idade é o melhor momento para aprender e conectar com outras pessoas. Oferecemos tecnologia acessível, tutoriais simples e comunidade acolhedora.</p>
+                <button class="cta-button" onclick="goTo('tutoriais.html')">
+                    🚀 Começar Agora
+                </button>
+            </div>
+            <div class="hero-image">
+                <div style="font-size: 8rem;">👩‍🦳</div>
+            </div>
+        </section>
+
+        <!-- ========== FEATURES ========== -->
+        <section class="features-grid">
+            <div class="feature-card" onclick="goTo('tutoriais.html')">
+                <div class="feature-icon">📚</div>
+                <h3>Cursos e Tutoriais</h3>
+                <p>Aprenda no seu ritmo com conteúdo simples e direto</p>
+            </div>
+
+            <div class="feature-card" onclick="goTo('assistente.html')">
+                <div class="feature-icon">🤖</div>
+                <h3>Assistente de IA</h3>
+                <p>Faça perguntas e receba respostas personalizadas</p>
+            </div>
+
+            <div class="feature-card" onclick="goTo('familia.html')">
+                <div class="feature-icon">👥</div>
+                <h3>Área da Família</h3>
+                <p>Conecte-se com familiares e amigos</p>
+            </div>
+
+            <div class="feature-card" onclick="goTo('planos.html')">
+                <div class="feature-icon">🛡️</div>
+                <h3>Segurança e Ajuda</h3>
+                <p>Dicas de segurança digital para você</p>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        function goTo(page) {
+            window.location.href = page;
+        }
+    </script>
+</body>
+</html>
